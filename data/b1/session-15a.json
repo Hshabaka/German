@@ -1,0 +1,612 @@
+{
+  "id": "15a",
+  "level": "b1",
+  "title": "Episode 15a: Adjective endings, masculine (Adjektivdeklination)",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=biyOIGfbuJU",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel (part 1 of 3)",
+    "open_url": "https://www.youtube.com/watch?v=biyOIGfbuJU"
+  },
+  "vocab": [
+    {
+      "id": "nomen",
+      "label": "Masculine nouns (der)",
+      "words": [
+        {
+          "de": "Pullover",
+          "ar": "البلوفر",
+          "audio": "audio/b1/s15a/vocab/01-pullover.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Mantel",
+          "ar": "البالطو",
+          "audio": "audio/b1/s15a/vocab/02-mantel.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Anzug",
+          "ar": "البدلة",
+          "audio": "audio/b1/s15a/vocab/03-anzug.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Gürtel",
+          "ar": "الحزام",
+          "audio": "audio/b1/s15a/vocab/04-guertel.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Schal",
+          "ar": "الوشاح / الكوفية",
+          "audio": "audio/b1/s15a/vocab/05-schal.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Schlafanzug",
+          "ar": "البيجامة",
+          "audio": "audio/b1/s15a/vocab/06-schlafanzug.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Schmuck",
+          "ar": "المجوهرات",
+          "audio": "audio/b1/s15a/vocab/07-schmuck.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Ring",
+          "ar": "الخاتم",
+          "audio": "audio/b1/s15a/vocab/08-ring.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Rucksack",
+          "ar": "شنطة الظهر",
+          "audio": "audio/b1/s15a/vocab/09-rucksack.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Regenschirm",
+          "ar": "الشمسية",
+          "audio": "audio/b1/s15a/vocab/10-regenschirm.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Stoff",
+          "ar": "القماش",
+          "audio": "audio/b1/s15a/vocab/11-stoff.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Kassenbon",
+          "ar": "الفاتورة / الإيصال",
+          "audio": "audio/b1/s15a/vocab/12-kassenbon.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Verkäufer",
+          "ar": "البائع",
+          "audio": "audio/b1/s15a/vocab/13-verkaeufer.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Kunde",
+          "ar": "الزبون",
+          "audio": "audio/b1/s15a/vocab/14-kunde.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Termin",
+          "ar": "الموعد",
+          "audio": "audio/b1/s15a/vocab/15-termin.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Vertrag",
+          "ar": "العقد",
+          "audio": "audio/b1/s15a/vocab/16-vertrag.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Laptop",
+          "ar": "اللابتوب",
+          "audio": "audio/b1/s15a/vocab/17-laptop.mp3",
+          "article": "der"
+        }
+      ]
+    },
+    {
+      "id": "adj",
+      "label": "Adjectives",
+      "words": [
+        {
+          "de": "hochwertig",
+          "ar": "عالي الجودة",
+          "audio": "audio/b1/s15a/vocab/18-hochwertig.mp3"
+        },
+        {
+          "de": "preiswert",
+          "ar": "سعر مناسب",
+          "audio": "audio/b1/s15a/vocab/19-preiswert.mp3"
+        },
+        {
+          "de": "günstig",
+          "ar": "رخيص",
+          "audio": "audio/b1/s15a/vocab/20-guenstig.mp3"
+        },
+        {
+          "de": "teuer",
+          "ar": "غالي (teure عند التصريف)",
+          "audio": "audio/b1/s15a/vocab/21-teuer.mp3"
+        },
+        {
+          "de": "bequem",
+          "ar": "مريح",
+          "audio": "audio/b1/s15a/vocab/22-bequem.mp3"
+        },
+        {
+          "de": "eng",
+          "ar": "ضيق",
+          "audio": "audio/b1/s15a/vocab/23-eng.mp3"
+        },
+        {
+          "de": "weit",
+          "ar": "واسع",
+          "audio": "audio/b1/s15a/vocab/24-weit.mp3"
+        },
+        {
+          "de": "gestreift",
+          "ar": "مخطط",
+          "audio": "audio/b1/s15a/vocab/25-gestreift.mp3"
+        },
+        {
+          "de": "kariert",
+          "ar": "كاروهات",
+          "audio": "audio/b1/s15a/vocab/26-kariert.mp3"
+        },
+        {
+          "de": "elegant",
+          "ar": "أنيق",
+          "audio": "audio/b1/s15a/vocab/27-elegant.mp3"
+        },
+        {
+          "de": "altmodisch",
+          "ar": "موضة قديمة",
+          "audio": "audio/b1/s15a/vocab/28-altmodisch.mp3"
+        },
+        {
+          "de": "passend",
+          "ar": "مناسب",
+          "audio": "audio/b1/s15a/vocab/29-passend.mp3"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Ich möchte den blauen Pullover umtauschen, weil er mir leider zu eng ist.",
+      "ar": "عايز أبدل البلوفر الأزرق لأنه للأسف ضيق عليا.",
+      "audio": "audio/b1/s15a/s01-ich-moechte-den-blauen-pullover-umtauschen-w.mp3"
+    },
+    {
+      "de": "Ich glaube, dass ein guter Anzug sehr wichtig für das Vorstellungsgespräch ist.",
+      "ar": "أعتقد إن البدلة الكويسة مهمة جدًا لمقابلة العمل.",
+      "audio": "audio/b1/s15a/s02-ich-glaube-dass-ein-guter-anzug-sehr-wichtig.mp3"
+    },
+    {
+      "de": "Wenn der teure Mantel im Angebot ist, werde ich ihn sofort kaufen.",
+      "ar": "لو البالطو الغالي في العرض، هشتريه على طول.",
+      "audio": "audio/b1/s15a/s03-wenn-der-teure-mantel-im-angebot-ist-werde-i.mp3"
+    },
+    {
+      "de": "Herr Müller hat am Telefon gesagt, dass er leider keinen passenden Termin für uns gefunden hat.",
+      "ar": "الأستاذ مولر قال في التليفون إنه للأسف ملقاش لينا موعد مناسب.",
+      "audio": "audio/b1/s15a/s04-herr-mueller-hat-am-telefon-gesagt-dass-er-l.mp3"
+    },
+    {
+      "de": "Der Chef kommt heute Abend mit einem großen Blumenstrauß zu Besuch.",
+      "ar": "المدير جاي النهارده بالليل ومعاه باقة ورد كبيرة.",
+      "audio": "audio/b1/s15a/s05-der-chef-kommt-heute-abend-mit-einem-grossen.mp3"
+    },
+    {
+      "de": "Der junge Mann sucht einen warmen Schal.",
+      "ar": "الشاب بيدور على وشاح دافي.",
+      "audio": "audio/b1/s15a/s06-der-junge-mann-sucht-einen-warmen-schal.mp3"
+    },
+    {
+      "de": "Hast du den karierten Schlafanzug gesehen?",
+      "ar": "شفت البيجامة الكاروهات؟",
+      "audio": "audio/b1/s15a/s07-hast-du-den-karierten-schlafanzug-gesehen.mp3"
+    },
+    {
+      "de": "Wir sind mit dem gelben Regenschirm nach Hause gegangen.",
+      "ar": "رحنا البيت بالشمسية الصفرا.",
+      "audio": "audio/b1/s15a/s08-wir-sind-mit-dem-gelben-regenschirm-nach-hau.mp3"
+    },
+    {
+      "de": "Ein schicker Gürtel aus Leder kann jedes Outfit sofort verbessern.",
+      "ar": "الحزام الشيك الجلد ممكن يحسن أي لبس على طول.",
+      "audio": "audio/b1/s15a/s09-ein-schicker-guertel-aus-leder-kann-jedes-ou.mp3"
+    },
+    {
+      "de": "Obwohl ich mit meinem alten Laptop sehr zufrieden bin, brauche ich einen neuen Computer für die Arbeit.",
+      "ar": "رغم إني راضي جدًا عن اللابتوب القديم، محتاج كمبيوتر جديد للشغل.",
+      "audio": "audio/b1/s15a/s10-obwohl-ich-mit-meinem-alten-laptop-sehr-zufr.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Pullover",
+      "ar": "البلوفر",
+      "audio": "audio/b1/s15a/vocab/01-pullover.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Mantel",
+      "ar": "البالطو",
+      "audio": "audio/b1/s15a/vocab/02-mantel.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Anzug",
+      "ar": "البدلة",
+      "audio": "audio/b1/s15a/vocab/03-anzug.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Gürtel",
+      "ar": "الحزام",
+      "audio": "audio/b1/s15a/vocab/04-guertel.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Schal",
+      "ar": "الوشاح / الكوفية",
+      "audio": "audio/b1/s15a/vocab/05-schal.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Schlafanzug",
+      "ar": "البيجامة",
+      "audio": "audio/b1/s15a/vocab/06-schlafanzug.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Schmuck",
+      "ar": "المجوهرات",
+      "audio": "audio/b1/s15a/vocab/07-schmuck.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Ring",
+      "ar": "الخاتم",
+      "audio": "audio/b1/s15a/vocab/08-ring.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Rucksack",
+      "ar": "شنطة الظهر",
+      "audio": "audio/b1/s15a/vocab/09-rucksack.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Regenschirm",
+      "ar": "الشمسية",
+      "audio": "audio/b1/s15a/vocab/10-regenschirm.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Stoff",
+      "ar": "القماش",
+      "audio": "audio/b1/s15a/vocab/11-stoff.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Kassenbon",
+      "ar": "الفاتورة / الإيصال",
+      "audio": "audio/b1/s15a/vocab/12-kassenbon.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Verkäufer",
+      "ar": "البائع",
+      "audio": "audio/b1/s15a/vocab/13-verkaeufer.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Kunde",
+      "ar": "الزبون",
+      "audio": "audio/b1/s15a/vocab/14-kunde.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Termin",
+      "ar": "الموعد",
+      "audio": "audio/b1/s15a/vocab/15-termin.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Vertrag",
+      "ar": "العقد",
+      "audio": "audio/b1/s15a/vocab/16-vertrag.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Laptop",
+      "ar": "اللابتوب",
+      "audio": "audio/b1/s15a/vocab/17-laptop.mp3",
+      "article": "der"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Ich möchte den _______ (blau) Pullover umtauschen.",
+      "options": [
+        "blauen",
+        "blaue",
+        "blauer"
+      ],
+      "answer": 0,
+      "why": "مذكر معرفة في الأكوزاتيف = دايمًا en.",
+      "ar": "عايز أبدل البلوفر الأزرق."
+    },
+    {
+      "prompt": "Ich glaube, dass ein _______ (gut) Anzug wichtig ist.",
+      "options": [
+        "guter",
+        "gute",
+        "guten"
+      ],
+      "answer": 0,
+      "why": "مذكر نكرة في الفاعل = er.",
+      "ar": "أعتقد إن البدلة الكويسة مهمة."
+    },
+    {
+      "prompt": "Wenn der _______ (teuer) Mantel im Angebot ist, werde ich ihn kaufen.",
+      "options": [
+        "teure",
+        "teurer",
+        "teuren"
+      ],
+      "answer": 0,
+      "why": "مذكر معرفة في الفاعل = e، وteuer بتحذف حرف الـ e.",
+      "ar": "لو البالطو الغالي في العرض، هشتريه."
+    },
+    {
+      "prompt": "Er hat leider keinen _______ (passend) Termin gefunden.",
+      "options": [
+        "passenden",
+        "passender",
+        "passende"
+      ],
+      "answer": 0,
+      "why": "أكوزاتيف مع kein = دايمًا en.",
+      "ar": "للأسف ملقاش موعد مناسب."
+    },
+    {
+      "prompt": "Der Chef kommt mit einem _______ (groß) Blumenstrauß.",
+      "options": [
+        "großen",
+        "großer",
+        "große"
+      ],
+      "answer": 0,
+      "why": "داتيف بعد mit = دايمًا en.",
+      "ar": "المدير جاي ومعاه باقة ورد كبيرة."
+    },
+    {
+      "prompt": "Der _______ (jung) Mann sucht einen warmen Schal.",
+      "options": [
+        "junge",
+        "junger",
+        "jungen"
+      ],
+      "answer": 0,
+      "why": "مذكر معرفة في الفاعل = e.",
+      "ar": "الشاب بيدور على وشاح دافي."
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١٥ أ من B1: نهايات الصفة مع الأسماء المذكرة. الزتونة: فاعل معرفة e ونكرة er، والأكوزاتيف والداتيف دايمًا en. مع 17 اسم مذكر وأهم صفات الملابس والتسوق."
+  },
+  "grammar": [
+    {
+      "title": "الزتونة للمذكر",
+      "rule": "الفاعل: معرفة = e (der schöne)، نكرة = er (ein schöner). الأكوزاتيف: دايمًا en. الداتيف: دايمًا en.",
+      "forms": [
+        "der schöne - ein schöner",
+        "den/einen schönen",
+        "dem/einem schönen"
+      ],
+      "examples": [
+        {
+          "de": "Der schöne Pullover ist sehr hochwertig.",
+          "ar": "البلوفر الحلو جودته عالية."
+        },
+        {
+          "de": "Ich möchte den blauen Pullover umtauschen.",
+          "ar": "عايز أبدل البلوفر الأزرق."
+        }
+      ]
+    },
+    {
+      "title": "الأكوزاتيف والداتيف: en دايمًا",
+      "rule": "مع den/einen/keinen/meinen وdem/einem/meinem الصفة ثابتة: en. مفيش تفكير.",
+      "forms": [
+        "einen neuen Computer",
+        "mit einem großen Blumenstrauß",
+        "keinen passenden Termin"
+      ],
+      "examples": [
+        {
+          "de": "Der junge Mann sucht einen warmen Schal.",
+          "ar": "الشاب بيدور على وشاح دافي."
+        }
+      ]
+    },
+    {
+      "title": "تريكة teuer",
+      "rule": "عند التصريف بتحذف حرف الـ e من teuer عشان النطق: der teure Mantel مش der teuere.",
+      "forms": [
+        "teuer - der teure Mantel"
+      ],
+      "examples": [
+        {
+          "de": "Wenn der teure Mantel im Angebot ist, werde ich ihn sofort kaufen.",
+          "ar": "لو البالطو الغالي في العرض، هشتريه فورًا."
+        }
+      ]
+    },
+    {
+      "title": "التحدي: المذكر في 3 حالات",
+      "rule": "نفس الكلمة في الجمل الثلاث: der neue Anzug (فاعل) - den neuen Anzug (مفعول) - mit dem neuen Anzug (مجرور).",
+      "forms": [
+        "der neue Anzug",
+        "den neuen Anzug",
+        "mit dem neuen Anzug"
+      ],
+      "examples": [
+        {
+          "de": "Der neue Anzug ist toll. Ich kaufe den neuen Anzug. Ich gehe mit dem neuen Anzug zur Party.",
+          "ar": "البدلة الجديدة رائعة. هشتري البدلة الجديدة. هروح بالبدلة الجديدة الحفلة."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "möchte",
+          "den blauen Pullover",
+          "Ich",
+          "umtauschen."
+        ],
+        "answer": "Ich möchte den blauen Pullover umtauschen.",
+        "ar": "عايز أبدل البلوفر الأزرق."
+      },
+      {
+        "tiles": [
+          "glaube,",
+          "Ich",
+          "dass ein guter Anzug",
+          "sehr wichtig ist."
+        ],
+        "answer": "Ich glaube, dass ein guter Anzug sehr wichtig ist.",
+        "ar": "أعتقد إن البدلة الكويسة مهمة جدًا."
+      },
+      {
+        "tiles": [
+          "sucht",
+          "einen warmen Schal.",
+          "Der junge Mann"
+        ],
+        "answer": "Der junge Mann sucht einen warmen Schal.",
+        "ar": "الشاب بيدور على وشاح دافي."
+      },
+      {
+        "tiles": [
+          "kommt",
+          "mit einem großen Blumenstrauß",
+          "Der Chef",
+          "zu Besuch."
+        ],
+        "answer": "Der Chef kommt mit einem großen Blumenstrauß zu Besuch.",
+        "ar": "المدير جاي ومعاه باقة ورد كبيرة."
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Der schöne Pullover ist sehr hochwertig.",
+          "Der schöner Pullover ist sehr hochwertig."
+        ],
+        "answer": 0,
+        "why": "مذكر معرفة في الفاعل = e مش er (الـ er للنكرة بس).",
+        "ar": "البلوفر الحلو جودته عالية."
+      },
+      {
+        "options": [
+          "Ein schöner Pullover passt zu allem.",
+          "Ein schöne Pullover passt zu allem."
+        ],
+        "answer": 0,
+        "why": "مذكر نكرة في الفاعل = er.",
+        "ar": "البلوفر الحلو بيناسب أي حاجة."
+      },
+      {
+        "options": [
+          "Ich kaufe den schönen Pullover.",
+          "Ich kaufe den schöner Pullover."
+        ],
+        "answer": 0,
+        "why": "في الأكوزاتيف الصفة دايمًا en مهما كانت الأداة.",
+        "ar": "هشتري البلوفر الحلو."
+      },
+      {
+        "options": [
+          "Ich gehe mit dem eleganten Mantel aus dem Haus.",
+          "Ich gehe mit dem eleganter Mantel aus dem Haus."
+        ],
+        "answer": 0,
+        "why": "في الداتيف الصفة دايمًا en مهما كانت الأداة.",
+        "ar": "خارج من البيت بالبالطو الأنيق."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "عايز أبدل البلوفر الأزرق لأنه ضيق عليا.",
+        "de": "Ich möchte den blauen Pullover umtauschen, weil er mir zu eng ist.",
+        "audio": "audio/b1/s15a/tr1.mp3"
+      },
+      {
+        "ar": "أعتقد أن البدلة الجيدة مهمة جدًا لمقابلة العمل.",
+        "de": "Ich glaube, dass ein guter Anzug sehr wichtig für das Vorstellungsgespräch ist.",
+        "audio": "audio/b1/s15a/tr2.mp3"
+      },
+      {
+        "ar": "لو البالطو الغالي في العرض، هشتريه فورًا.",
+        "de": "Wenn der teure Mantel im Angebot ist, werde ich ihn sofort kaufen.",
+        "audio": "audio/b1/s15a/tr3.mp3"
+      },
+      {
+        "ar": "الشاب يبحث عن وشاح دافئ يناسب معطفه الرمادي.",
+        "de": "Der junge Mann sucht einen warmen Schal, der zu seinem grauen Mantel passt.",
+        "audio": "audio/b1/s15a/tr4.mp3"
+      }
+    ]
+  }
+}
