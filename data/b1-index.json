@@ -1,0 +1,227 @@
+{
+ "level": "B1",
+ "sessions": [
+  {
+   "sid": "1",
+   "dir": "b1/s01",
+   "code": "B1-S01",
+   "route": "b1/s01/",
+   "title": "Episode 1: Sentence connectors (Nebensätze und Hauptsätze)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=cOGCH6tJ1Xc"
+   ]
+  },
+  {
+   "sid": "2",
+   "dir": "b1/s02",
+   "code": "B1-S02",
+   "route": "b1/s02/",
+   "title": "Episode 2: Two verbs in one sentence (infinitive with zu)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=hJ2hRRY4tzQ"
+   ]
+  },
+  {
+   "sid": "3",
+   "dir": "b1/s03",
+   "code": "B1-S03",
+   "route": "b1/s03/",
+   "title": "Episode 3: A second verb in the sentence (Infinitiv mit zu)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=7ogofcP0OGw"
+   ]
+  },
+  {
+   "sid": "4",
+   "dir": "b1/s04",
+   "code": "B1-S04",
+   "route": "b1/s04/",
+   "title": "Episode 4: Saying \"in order to\" (um ... zu / damit)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=XTuHDywWZc0"
+   ]
+  },
+  {
+   "sid": "5",
+   "dir": "b1/s05",
+   "code": "B1-S05",
+   "route": "b1/s05/",
+   "title": "Episode 5 part 1: lassen (leave, let, quit)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=VTkR7CJonvc"
+   ]
+  },
+  {
+   "sid": "5p2",
+   "dir": "b1/s5p2",
+   "code": "B1-S05p2",
+   "route": "b1/s5p2/",
+   "title": "Episode 5 part 2: lassen in the past (Perfekt and Präteritum)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=8fWZpW-kqns"
+   ]
+  },
+  {
+   "sid": "6",
+   "dir": "b1/s06",
+   "code": "B1-S06",
+   "route": "b1/s06/",
+   "title": "Episode 6: Wishes, advice and regret (Konjunktiv II)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=X75P57-PzlE"
+   ]
+  },
+  {
+   "sid": "7",
+   "dir": "b1/s07",
+   "code": "B1-S07",
+   "route": "b1/s07/",
+   "title": "Episode 7: Verbs with fixed prepositions",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=trFCjssqE-A",
+    "https://www.youtube.com/watch?v=kcu-l-uhaQQ",
+    "https://www.youtube.com/watch?v=akVLp0R-hiU"
+   ]
+  },
+  {
+   "sid": "8",
+   "dir": "b1/s08",
+   "code": "B1-S08",
+   "route": "b1/s08/",
+   "title": "Episode 8: One word instead of a preposition (Pronominaladverbien)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=-sPST_wpZDc"
+   ]
+  },
+  {
+   "sid": "9",
+   "dir": "b1/s09",
+   "code": "B1-S09",
+   "route": "b1/s09/",
+   "title": "Episode 9: A verb with a person and a thing (Dativ + Akkusativ)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=r8zKGMoivLA"
+   ]
+  },
+  {
+   "sid": "10",
+   "dir": "b1/s10",
+   "code": "B1-S10",
+   "route": "b1/s10/",
+   "title": "Episode 10: Two events in the past (Plusquamperfekt, bevor)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=Hl2K71es6d4"
+   ]
+  },
+  {
+   "sid": "11",
+   "dir": "b1/s11",
+   "code": "B1-S11",
+   "route": "b1/s11/",
+   "title": "Episode 11: After that (nachdem and time order)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=gIvUFzTZ-pc"
+   ]
+  },
+  {
+   "sid": "12",
+   "dir": "b1/s12",
+   "code": "B1-S12",
+   "route": "b1/s12/",
+   "title": "Episode 12: Indirect questions (Indirekte Fragen)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=WoH7T9Cnamg"
+   ]
+  },
+  {
+   "sid": "13",
+   "dir": "b1/s13",
+   "code": "B1-S13",
+   "route": "b1/s13/",
+   "title": "Episode 13: Childhood and school memories (Präteritum)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=JkoJWqTG9LI"
+   ]
+  },
+  {
+   "sid": "14",
+   "dir": "b1/s14",
+   "code": "B1-S14",
+   "route": "b1/s14/",
+   "title": "Episode 14: Time connectors (als, während, sobald ...)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=3AX5dh7LRXg"
+   ]
+  },
+  {
+   "sid": "15a",
+   "dir": "b1/s15a",
+   "code": "B1-S15a",
+   "route": "b1/s15a/",
+   "title": "Episode 15a: Adjective endings, masculine (Adjektivdeklination)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=biyOIGfbuJU"
+   ]
+  },
+  {
+   "sid": "15b",
+   "dir": "b1/s15b",
+   "code": "B1-S15b",
+   "route": "b1/s15b/",
+   "title": "Episode 15b: Adjective endings, feminine and neutral",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=M4zmEAF0DLs"
+   ]
+  },
+  {
+   "sid": "15c",
+   "dir": "b1/s15c",
+   "code": "B1-S15c",
+   "route": "b1/s15c/",
+   "title": "Episode 15c: Adjective endings, plural and spelling traps",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=mY7J86fxUEI"
+   ]
+  },
+  {
+   "sid": "16",
+   "dir": "b1/s16",
+   "code": "B1-S16",
+   "route": "b1/s16/",
+   "title": "Episode 16: Adjectives without an article (Nullartikel)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=TIle93r6ol0"
+   ]
+  },
+  {
+   "sid": "17",
+   "dir": "b1/s17",
+   "code": "B1-S17",
+   "route": "b1/s17/",
+   "title": "Episode 17: Relative clauses (Relativsaetze)",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=L9oUu_fSXvk"
+   ]
+  },
+  {
+   "sid": "18",
+   "dir": "b1/s18",
+   "code": "B1-S18",
+   "route": "b1/s18/",
+   "title": "Episode 18: Relative clauses with prepositions, wo and was",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=5xs1IDx0QxA"
+   ]
+  },
+  {
+   "sid": "rev",
+   "dir": "b1/srev",
+   "code": "B1-Srev",
+   "route": "b1/srev/",
+   "title": "B1 Review: Nominativ vs Akkusativ vs Dativ",
+   "video_urls": [
+    "https://www.youtube.com/watch?v=m_4BqV0xBiA"
+   ]
+  }
+ ]
+}
