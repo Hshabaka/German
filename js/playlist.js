@@ -16,9 +16,9 @@
     var L = res[0].levels.a1.lessons, A = {}; ((res[1] && res[1].a1) || []).forEach(function (x) { A[x.n] = x; });
     var T = L.map(function (x) { return { n: x.n, title: x.title, e: A[x.n] || null, src: null }; });
     T.forEach(function (t) { t.src = t.e ? true : null; });
-    function resolve(t) { var e = t.e; if (e.src) return Promise.resolve(e.src); if (!t.p) t.p = Promise.all(e.parts.map(function (q) { return fetch(q).then(function (r) { if (!r.ok) throw new Error('part'); return r.text(); }); })).then(function (x) { var bin = atob(x.join('').replace(/\\s+/g, '')), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([u], { type: e.mime || 'audio/mp4' })); }); return t.p; }
-    T.forEach(function (t) { if (t.e && !t.e.src) resolve(t).catch(function () {}); });
-    var cur = -1;
+    function resolve(t, prog) { var e = t.e; if (e.src) return Promise.resolve(e.src); if (!t.p) { var dn = 0, tot = e.parts.length; t.p = Promise.all(e.parts.map(function (q) { return fetch(q).then(function (r) { if (!r.ok) throw new Error('part'); return r.text(); }).then(function (x) { dn++; if (prog) prog(dn, tot); return x; }); })).then(function (x) { var bin = atob(x.join('').replace(/\\s+/g, '')), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); var u = URL.createObjectURL(new Blob([u8], { type: e.mime || 'audio/mp4' })); t.u = u; return u; }); t.p.catch(function () { t.p = null; t.u = null; }); } return t.p; }
+    function prefetch(i) { var j = avail(i, 1); if (j >= 0) resolve(T[j]); }
+    var cur = -1, auReady = false;
     var au = el('audio', { preload: 'none', 'aria-label': 'Playlist player' });
     var now = el('p', { class: 'pl-now' }, ['Pick a lesson; the next one plays automatically']);
     var sub = el('p', { class: 'pl-sub' }, []);
@@ -37,13 +37,17 @@
       sub.textContent = c + ' of ' + T.length + ' lessons ready with audio';
     }
     function go(i, play) {
-      if (i < 0 || !T[i].src) return; cur = i; now.textContent = T[i].title; var tk = T[i], pl = play; resolve(tk).then(function (u) { if (cur !== i) return; au.src = u; if (pl) { var q = au.play(); if (q && q.catch) q.catch(function () {}); } }); play = false; rg.value = 0; tc.textContent = '0:00'; td.textContent = '0:00';
+      if (i < 0 || !T[i].src) return; var moved = cur >= 0 && cur !== i; cur = i; now.textContent = T[i].title; var tk = T[i]; tk.wantPlay = !!play; rg.value = 0; tc.textContent = '0:00'; td.textContent = '0:00';
+      if (moved) { au.src = ''; auReady = false; }
+      var keep = avail(i, 1); T.forEach(function (t, j) { if (j !== i && j !== keep && t.u) { try { URL.revokeObjectURL(t.u); } catch (e) {} t.u = null; t.p = null; } });
+      if (tk.e && !tk.e.src && !tk.u) sub.textContent = tk.p ? 'Preparing audio...' : 'Preparing audio - part 0/' + tk.e.parts.length;
+      resolve(tk, function (dn, tot) { if (cur === i) sub.textContent = 'Preparing audio - part ' + dn + '/' + tot; }).then(function (u) { if (cur !== i) return; paint(); au.src = u; auReady = true; if (tk.wantPlay) { var q = au.play(); if (q && q.catch) q.catch(function () {}); } prefetch(i); }).catch(function () { if (cur === i) sub.textContent = 'Could not load the audio - tap the lesson to retry'; });
       if ('mediaSession' in navigator) {
         try { navigator.mediaSession.metadata = new MediaMetadata({ title: T[i].title, artist: 'Deutsch by Barbary', album: 'A1' }); } catch (e) {}
         navigator.mediaSession.setActionHandler('nexttrack', function () { nxt(true); });
         navigator.mediaSession.setActionHandler('previoustrack', function () { prv(true); });
       }
-      paint(); if (play) { var p = au.play(); if (p && p.catch) p.catch(function () {}); }
+      paint();
     }
     function nxt(p) { var j = avail(cur < 0 ? -1 : cur, 1); if (j >= 0) go(j, p); }
     function prv(p) { var j = avail(cur, -1); if (j >= 0) go(j, p); }
@@ -54,8 +58,8 @@
         el('span', { class: 'n' }, [String(t.n)]), el('span', { class: 'tt' }, [EN_T[t.n - 1] || '']), s]);
       rows.push(b); ul.appendChild(el('li', {}, [b]));
     });
-    bA.onclick = function () { if (cur < 0) { var j = avail(-1, 1); if (j >= 0) go(j, true); } else if (au.paused) { var p = au.play(); if (p && p.catch) p.catch(function () {}); } else au.pause(); };
-    bS.onclick = function () { au.pause(); au.currentTime = 0; };
+    bA.onclick = function () { if (cur < 0) { var j = avail(-1, 1); if (j >= 0) go(j, true); } else if (!au.paused) { au.pause(); } else { T[cur].wantPlay = true; if (!auReady) { go(cur, true); } else { var p = au.play(); if (p && p.catch) p.catch(function () {}); } } };
+    bS.onclick = function () { if (cur >= 0) T[cur].wantPlay = false; au.pause(); au.currentTime = 0; };
     bN.onclick = function () { nxt(true); }; bP.onclick = function () { prv(true); };
     au.addEventListener('play', function () { setIcon(bA, 'pause', 30); }); au.addEventListener('pause', function () { setIcon(bA, 'play', 30); });
     au.addEventListener('timeupdate', function () { if (!rg.dragging && au.duration) rg.value = Math.round(au.currentTime / au.duration * 1000); tc.textContent = fmt(au.currentTime); td.textContent = fmt(au.duration); });
