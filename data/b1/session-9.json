@@ -1,0 +1,455 @@
+{
+  "id": 9,
+  "level": "b1",
+  "title": "Episode 9: A verb with a person and a thing (Dativ + Akkusativ)",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=r8zKGMoivLA",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel",
+    "open_url": "https://www.youtube.com/watch?v=r8zKGMoivLA"
+  },
+  "vocab": [
+    {
+      "id": "verben",
+      "label": "Greedy verbs (person + thing)",
+      "words": [
+        {
+          "de": "geben",
+          "ar": "يعطي",
+          "audio": "audio/b1/s09/vocab/01-geben.mp3"
+        },
+        {
+          "de": "schenken",
+          "ar": "يهدي (يعطي هدية)",
+          "audio": "audio/b1/s09/vocab/02-schenken.mp3"
+        },
+        {
+          "de": "zeigen",
+          "ar": "يري / يوضح",
+          "audio": "audio/b1/s09/vocab/03-zeigen.mp3"
+        },
+        {
+          "de": "erklären",
+          "ar": "يشرح",
+          "audio": "audio/b1/s09/vocab/04-erklaeren.mp3"
+        },
+        {
+          "de": "schicken",
+          "ar": "يرسل",
+          "audio": "audio/b1/s09/vocab/05-schicken.mp3"
+        },
+        {
+          "de": "bringen",
+          "ar": "يحضر",
+          "audio": "audio/b1/s09/vocab/06-bringen.mp3"
+        },
+        {
+          "de": "empfehlen",
+          "ar": "يرشح / يوصي بـ",
+          "audio": "audio/b1/s09/vocab/07-empfehlen.mp3"
+        },
+        {
+          "de": "wünschen",
+          "ar": "يتمنى لشخص",
+          "audio": "audio/b1/s09/vocab/08-wuenschen.mp3"
+        },
+        {
+          "de": "leihen",
+          "ar": "يسلف / يعير",
+          "audio": "audio/b1/s09/vocab/09-leihen.mp3"
+        }
+      ]
+    },
+    {
+      "id": "woerter",
+      "label": "Nouns",
+      "words": [
+        {
+          "de": "Empfehlung",
+          "ar": "التوصية",
+          "audio": "audio/b1/s09/vocab/10-empfehlung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Ratschlag",
+          "ar": "النصيحة",
+          "audio": "audio/b1/s09/vocab/11-ratschlag.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Paket",
+          "ar": "الطرد",
+          "audio": "audio/b1/s09/vocab/12-paket.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Wahrheit",
+          "ar": "الحقيقة",
+          "audio": "audio/b1/s09/vocab/13-wahrheit.mp3",
+          "article": "die"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Ich gebe dem Mann das Buch.",
+      "ar": "بدي الراجل الكتاب.",
+      "audio": "audio/b1/s09/s01-ich-gebe-dem-mann-das-buch.mp3"
+    },
+    {
+      "de": "Der Lehrer erklärt den Schülern die Grammatik.",
+      "ar": "المعلم بيشرح للطلاب القواعد.",
+      "audio": "audio/b1/s09/s02-der-lehrer-erklaert-den-schuelern-die-gramma.mp3"
+    },
+    {
+      "de": "Ich wünsche dir viel Erfolg.",
+      "ar": "بتمنالك نجاح كتير.",
+      "audio": "audio/b1/s09/s03-ich-wuensche-dir-viel-erfolg.mp3"
+    },
+    {
+      "de": "Kannst du mir deinen Stift leihen?",
+      "ar": "ممكن تسلفني قلمك؟",
+      "audio": "audio/b1/s09/s04-kannst-du-mir-deinen-stift-leihen.mp3"
+    },
+    {
+      "de": "Er hat mir ein Buch geschenkt.",
+      "ar": "هداني كتاب.",
+      "audio": "audio/b1/s09/s05-er-hat-mir-ein-buch-geschenkt.mp3"
+    },
+    {
+      "de": "Er hat es mir geschenkt.",
+      "ar": "هداهولي.",
+      "audio": "audio/b1/s09/s06-er-hat-es-mir-geschenkt.mp3"
+    },
+    {
+      "de": "Ich zeige dem Kind den Hund.",
+      "ar": "بوري الطفل الكلب.",
+      "audio": "audio/b1/s09/s07-ich-zeige-dem-kind-den-hund.mp3"
+    },
+    {
+      "de": "Ich zeige es dem Kind.",
+      "ar": "بوريه للطفل.",
+      "audio": "audio/b1/s09/s08-ich-zeige-es-dem-kind.mp3"
+    },
+    {
+      "de": "Ich zeige es ihm.",
+      "ar": "بوريهوله.",
+      "audio": "audio/b1/s09/s09-ich-zeige-es-ihm.mp3"
+    },
+    {
+      "de": "Der Kellner bringt den Gästen gleich das Essen.",
+      "ar": "الجرسون هيجيب للضيوف الأكل حالًا.",
+      "audio": "audio/b1/s09/s10-der-kellner-bringt-den-gaesten-gleich-das-es.mp3"
+    },
+    {
+      "de": "Bitte sag mir sofort die Wahrheit!",
+      "ar": "قولي الحقيقة حالًا!",
+      "audio": "audio/b1/s09/s11-bitte-sag-mir-sofort-die-wahrheit.mp3"
+    },
+    {
+      "de": "Wir wünschen euch ein frohes neues Jahr!",
+      "ar": "بنتمنالكم سنة جديدة سعيدة!",
+      "audio": "audio/b1/s09/s12-wir-wuenschen-euch-ein-frohes-neues-jahr.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Empfehlung",
+      "ar": "التوصية",
+      "audio": "audio/b1/s09/vocab/10-empfehlung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Ratschlag",
+      "ar": "النصيحة",
+      "audio": "audio/b1/s09/vocab/11-ratschlag.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Paket",
+      "ar": "الطرد",
+      "audio": "audio/b1/s09/vocab/12-paket.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Wahrheit",
+      "ar": "الحقيقة",
+      "audio": "audio/b1/s09/vocab/13-wahrheit.mp3",
+      "article": "die"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Zum Geburtstag schenke ich _______ ein neues Handy.",
+      "options": [
+        "meinem Bruder",
+        "meinen Bruder",
+        "meines Bruders"
+      ],
+      "answer": 0,
+      "why": "أخويا شخص بيستقبل الهدية = Dativ مذكر: meinem.",
+      "ar": "في عيد الميلاد ههدي أخويا موبايل جديد."
+    },
+    {
+      "prompt": "Entschuldigung, können Sie _______ bitte den Weg zum Bahnhof erklären?",
+      "options": [
+        "mir",
+        "mich",
+        "mein"
+      ],
+      "answer": 0,
+      "why": "أنا الشخص اللي هيتشرحلي = Dativ من ich: mir.",
+      "ar": "ممكن تشرحلي الطريق لمحطة القطر؟"
+    },
+    {
+      "prompt": "Der Kellner bringt _______ gleich das Essen.",
+      "options": [
+        "den Gästen",
+        "die Gäste",
+        "der Gäste"
+      ],
+      "answer": 0,
+      "why": "الضيوف عاقل جمع: den + n للاسم.",
+      "ar": "الجرسون هيجيب للضيوف الأكل حالًا."
+    },
+    {
+      "prompt": "Ich brauche Hilfe. Kannst du _______ einen guten Arzt empfehlen?",
+      "options": [
+        "mir",
+        "mich",
+        "ich"
+      ],
+      "answer": 0,
+      "why": "ترشح لي أنا = Dativ: mir.",
+      "ar": "ممكن ترشحلي دكتور كويس؟"
+    },
+    {
+      "prompt": "Hast du deinem Freund das Buch gegeben? - Ja, ich habe _______ gegeben.",
+      "options": [
+        "es ihm",
+        "ihm es",
+        "ihn es"
+      ],
+      "answer": 0,
+      "why": "فخ B1: لو الاتنين ضمائر، الأكوزاتيف es ييجي قبل الداتيف ihm.",
+      "ar": "إيوه، اديتهوله."
+    },
+    {
+      "prompt": "Wir wünschen _______ ein frohes neues Jahr!",
+      "options": [
+        "euch",
+        "ihr",
+        "euer"
+      ],
+      "answer": 0,
+      "why": "نتمنى لكم = Dativ من ihr: euch.",
+      "ar": "بنتمنالكم سنة جديدة سعيدة!"
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ٩ من B1: الأفعال اللي بتاخد شخص وشيء (Verben mit Dativ und Akkusativ). الشخص Dativ والشيء Akkusativ، وقواعد ترتيب المكعبات لما ييجي ضمير أو ضميرين."
+  },
+  "grammar": [
+    {
+      "title": "القاعدة الذهبية: شخص + شيء",
+      "rule": "الأفعال الطماعة محتاجة مفعولين: الشخص (العاقل) ياخد Dativ والشيء ياخد Akkusativ.",
+      "forms": [
+        "dem Mann (Dativ) - das Buch (Akkusativ)"
+      ],
+      "examples": [
+        {
+          "de": "Ich gebe dem Mann das Buch.",
+          "ar": "بدي الراجل الكتاب."
+        },
+        {
+          "de": "Ich wünsche dir viel Erfolg.",
+          "ar": "بتمنالك نجاح كتير."
+        }
+      ]
+    },
+    {
+      "title": "ترتيب المكعبات",
+      "rule": "اسمين؟ الداتيف الأول. ضمير واحد؟ الضمير يكسب وييجي الأول. ضميرين؟ الأكوزاتيف قبل الداتيف.",
+      "forms": [
+        "dem Kind den Hund",
+        "es dem Kind",
+        "es ihm"
+      ],
+      "examples": [
+        {
+          "de": "Ich zeige es ihm.",
+          "ar": "بوريهوله."
+        },
+        {
+          "de": "Er hat es mir geschenkt.",
+          "ar": "هداهولي."
+        }
+      ]
+    },
+    {
+      "title": "الأفعال الطماعة التسعة",
+      "rule": "geben وschenken وzeigen وerklären وschicken وbringen وempfehlen وwünschen وleihen - كلها بتاخد شخص (Dativ) وشيء (Akkusativ).",
+      "forms": [
+        "jemandem etwas geben",
+        "jemandem etwas empfehlen"
+      ],
+      "examples": [
+        {
+          "de": "Kannst du mir deinen Stift leihen?",
+          "ar": "ممكن تسلفني قلمك؟"
+        }
+      ]
+    },
+    {
+      "title": "فخاخ الامتحان",
+      "rule": "الجمع في الداتيف den + n (den Gästen)، والمؤنث der (der Kollegin)، وeuch داتيف ihr في التمنيات.",
+      "forms": [
+        "den Gästen",
+        "der Chefin",
+        "euch"
+      ],
+      "examples": [
+        {
+          "de": "Wir wünschen euch ein frohes neues Jahr!",
+          "ar": "بنتمنالكم سنة جديدة سعيدة!"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "gebe",
+          "dem Mann",
+          "das Buch.",
+          "Ich"
+        ],
+        "answer": "Ich gebe dem Mann das Buch.",
+        "ar": "بدي الراجل الكتاب."
+      },
+      {
+        "tiles": [
+          "erklärt",
+          "den Schülern",
+          "Der Lehrer",
+          "die Grammatik."
+        ],
+        "answer": "Der Lehrer erklärt den Schülern die Grammatik.",
+        "ar": "المعلم بيشرح للطلاب القواعد."
+      },
+      {
+        "tiles": [
+          "hat",
+          "es ihm",
+          "geschenkt.",
+          "Er"
+        ],
+        "answer": "Er hat es ihm geschenkt.",
+        "ar": "هداهوله."
+      },
+      {
+        "tiles": [
+          "wünschen",
+          "euch",
+          "ein frohes neues Jahr!",
+          "Wir"
+        ],
+        "answer": "Wir wünschen euch ein frohes neues Jahr!",
+        "ar": "بنتمنالكم سنة جديدة سعيدة!"
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Ich schicke dir morgen die Fotos.",
+          "Ich schicke die Fotos morgen dir."
+        ],
+        "answer": 0,
+        "why": "لو فيه ضمير، الضمير هو اللي يكسب وييجي الأول.",
+        "ar": "هبعتلك الصور بكرة."
+      },
+      {
+        "options": [
+          "Ja, ich gebe ihn Ihnen.",
+          "Ja, ich gebe Ihnen ihn."
+        ],
+        "answer": 0,
+        "why": "ضميرين؟ الأكوزاتيف (der Ausweis - ihn) قبل الداتيف.",
+        "ar": "أيوه، هديهولك."
+      },
+      {
+        "options": [
+          "Kannst du mir einen guten Arzt empfehlen?",
+          "Kannst du mich einen guten Arzt empfehlen?"
+        ],
+        "answer": 0,
+        "why": "الشخص المستقبل دايمًا Dativ: mir مش mich.",
+        "ar": "ممكن ترشحلي دكتور كويس؟"
+      },
+      {
+        "options": [
+          "Der Vater zeigt seinem Sohn das neue Auto.",
+          "Der Vater zeigt seinen Sohn das neue Auto."
+        ],
+        "answer": 0,
+        "why": "الابن شخص عاقل = Dativ: seinem.",
+        "ar": "الأب بوري ابنه العربية الجديدة."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "أنا بدي الراجل الكتاب.",
+        "de": "Ich gebe dem Mann das Buch.",
+        "audio": "audio/b1/s09/tr1.mp3"
+      },
+      {
+        "ar": "هل يمكنك أن تعيرني قلمك؟",
+        "de": "Kannst du mir deinen Stift leihen?",
+        "audio": "audio/b1/s09/tr2.mp3"
+      },
+      {
+        "ar": "أتمنى لك الكثير من النجاح.",
+        "de": "Ich wünsche dir viel Erfolg.",
+        "audio": "audio/b1/s09/tr3.mp3"
+      },
+      {
+        "ar": "سأرسل لك الصور غدًا.",
+        "de": "Ich schicke dir morgen die Fotos.",
+        "audio": "audio/b1/s09/tr4.mp3"
+      }
+    ]
+  }
+}
