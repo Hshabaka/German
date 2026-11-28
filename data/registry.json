@@ -508,6 +508,383 @@
      ]
     }
    ]
+  },
+  "a2": {
+   "code": "A2",
+   "path": "a2/",
+   "lessons": [
+    {
+     "sid": "1",
+     "code": "A2-S01",
+     "route": "a2/s01/",
+     "title": "Session 1: Morning routine and reflexive verbs",
+     "n": 1,
+     "youtube": "https://www.youtube.com/watch?v=BAaqfxrvtn4",
+     "notion_row_id": "425e697c-9519-818a-8451-ef2aafeb267c",
+     "notion_lesson_label": "الحلقة 1 — Der Morgen"
+    },
+    {
+     "sid": "2",
+     "code": "A2-S02",
+     "route": "a2/s02/",
+     "title": "Session 2: My packed schedule (appointments and modal verbs)",
+     "n": 2,
+     "youtube": "https://www.youtube.com/watch?v=yzEfK7ZPBzE",
+     "notion_row_id": "425e697c-9519-811a-a50d-d409b2c507a8",
+     "notion_lesson_label": "الحلقة 2 — Mein Terminplan"
+    },
+    {
+     "sid": "3",
+     "code": "A2-S03",
+     "route": "a2/s03/",
+     "title": "Session 3: Plans cancelled (simple connectors)",
+     "n": 3,
+     "youtube": "https://www.youtube.com/watch?v=fEscykc1s18",
+     "notion_row_id": "425e697c-9519-813c-b9fd-df25220d88a1",
+     "notion_lesson_label": "الحلقة 3 — Konnektoren"
+    },
+    {
+     "sid": "4",
+     "code": "A2-S04",
+     "route": "a2/s04/",
+     "title": "Session 4: This one or which one? (demonstratives and pronouns)",
+     "n": 4,
+     "youtube": "https://www.youtube.com/watch?v=BvRUU_T8Xfk",
+     "notion_row_id": "425e697c-9519-81f9-9d19-f73100d62d80",
+     "notion_lesson_label": "الحلقة 4 — Dieser oder Welcher"
+    },
+    {
+     "sid": "5",
+     "code": "A2-S05",
+     "route": "a2/s05/",
+     "title": "Session 5: My family and my things (possessives)",
+     "n": 5,
+     "youtube": "https://www.youtube.com/watch?v=-w4yDJ5muGc",
+     "notion_row_id": "425e697c-9519-8132-b419-f98bbbfb5b4e",
+     "notion_lesson_label": "الحلقة 5 — Meine Familie"
+    },
+    {
+     "sid": "6",
+     "code": "A2-S06",
+     "route": "a2/s06/",
+     "title": "Sessions 6+7: What did you do yesterday? (Perfekt without ge-)",
+     "n": 6,
+     "youtube": "https://www.youtube.com/watch?v=sLagWE-CZyQ",
+     "notion_row_id": "425e697c-9519-8115-ab0d-e1420a60cdc5",
+     "notion_lesson_label": "الحلقة 6 و 7 — Was hast du gestern gemacht"
+    },
+    {
+     "sid": "8",
+     "code": "A2-S08",
+     "route": "a2/s08/",
+     "title": "Sessions 8+9: My childhood (simple past and als)",
+     "n": 8,
+     "youtube": "https://www.youtube.com/watch?v=OV-YNgG31Ic",
+     "notion_row_id": "425e697c-9519-81fd-8d3c-f53cdd178af4",
+     "notion_lesson_label": "الحلقة 8 و 9 — Meine Kindheit"
+    },
+    {
+     "sid": "10",
+     "code": "A2-S10",
+     "route": "a2/s10/",
+     "title": "Session 10: deshalb and trotzdem (strong connectors)",
+     "n": 10,
+     "youtube": "https://www.youtube.com/watch?v=tgGlfOusotY",
+     "notion_row_id": "425e697c-9519-813d-a9a4-cd77ed652bd1",
+     "notion_lesson_label": "الحلقة 10 — Deshalb / Trotzdem"
+    },
+    {
+     "sid": "11",
+     "code": "A2-S11",
+     "route": "a2/s11/",
+     "title": "Session 11: weil and dass (subordinate clauses)",
+     "n": 11,
+     "youtube": "https://www.youtube.com/watch?v=QHNftQD-2HE",
+     "notion_row_id": "425e697c-9519-8117-b8f1-fb9f105847b7",
+     "notion_lesson_label": "الحلقة 11 — Weil / Dass"
+    },
+    {
+     "sid": "12",
+     "n": 12,
+     "code": "A2-S12",
+     "route": "a2/s12/",
+     "title": "Episode 12: Medical basics (At the doctor)",
+     "youtube": "https://www.youtube.com/watch?v=NQHN4liV6RQ",
+     "notion_row_id": "425e697c-9519-8108-8e94-eb99f30d1afd",
+     "notion_lesson_label": "الدرس 12 مصطلحات ألمانية طبية مهمة",
+     "provenance": "video-sourced, German written form not verbatim-verified"
+    },
+    {
+     "sid": "13",
+     "n": 13,
+     "code": "A2-S13",
+     "route": "a2/s13/",
+     "title": "Episode 13: Reason connectors weil and denn",
+     "youtube": "https://www.youtube.com/watch?v=6q9NdP5Aegc",
+     "notion_row_id": "425e697c-9519-811f-9ad4-f1a74515e6db",
+     "notion_lesson_label": "الدرس 13 (روابط السبب والتعليل — weil/denn)",
+     "provenance": "video-sourced, German written form not verbatim-verified"
+    },
+    {
+     "sid": "14",
+     "n": 14,
+     "code": "A2-S14",
+     "route": "a2/s14/",
+     "title": "Episode 14: Condition and indirect question ob and wenn",
+     "youtube": "https://www.youtube.com/watch?v=VpuF2D7uheg",
+     "notion_row_id": "425e697c-9519-813a-b99f-fd30707bc806",
+     "notion_lesson_label": "الدرس 14 (الشرط والسؤال غير المباشر — ob/wenn)",
+     "provenance": "video-sourced, German written form not verbatim-verified"
+    },
+    {
+     "sid": "15",
+     "code": "A2-S15",
+     "route": "a2/s15/",
+     "title": "Session 15: Where is the key? (Wechselpräpositionen 1+2)",
+     "n": 15,
+     "youtube": "https://www.youtube.com/watch?v=D6RZP-Y79xY",
+     "notion_row_id": "425e697c-9519-810c-b233-d4f3002d3440",
+     "notion_lesson_label": "الدرس 15 (حروف الجر المزدوجة — Wechselpräpositionen)"
+    },
+    {
+     "sid": "rev",
+     "code": "A2-Srev",
+     "route": "a2/srev/",
+     "title": "Review: Goethe Station 1 (Lessons 1-5)",
+     "youtube": "https://www.youtube.com/watch?v=TVAKhcR3Shw",
+     "notion_row_id": "425e697c-9519-8178-9949-d043c75327db",
+     "notion_lesson_label": "مراجعة المرحلة الأولى — Goethe Station 1"
+    }
+   ]
+  },
+  "b1": {
+   "code": "B1",
+   "path": "b1/",
+   "lessons": [
+    {
+     "sid": "1",
+     "code": "B1-S01",
+     "route": "b1/s01/",
+     "title": "Episode 1: Sentence connectors (Nebensätze und Hauptsätze)",
+     "n": 1,
+     "youtube": "https://www.youtube.com/watch?v=cOGCH6tJ1Xc",
+     "notion_row_id": "425e697c-9519-81a6-84f2-e3fb0eb3404e",
+     "notion_lesson_label": "الحلقة 1"
+    },
+    {
+     "sid": "2",
+     "n": 2,
+     "code": "B1-S02",
+     "route": "b1/s02/",
+     "title": "Episode 2: Two verbs in one sentence (infinitive with zu)",
+     "youtube": "https://www.youtube.com/watch?v=hJ2hRRY4tzQ",
+     "notion_row_id": "425e697c-9519-81f4-b90c-f21a2b7b44bf",
+     "notion_lesson_label": "الحلقة 2 (فعلين في جملة واحدة)",
+     "provenance": "video-sourced, German written form not verbatim-verified; teacher references a PDF on Barbary (not uploaded here)"
+    },
+    {
+     "sid": "3",
+     "code": "B1-S03",
+     "route": "b1/s03/",
+     "title": "Episode 3: A second verb in the sentence (Infinitiv mit zu)",
+     "n": 3,
+     "youtube": "https://www.youtube.com/watch?v=7ogofcP0OGw",
+     "notion_row_id": "425e697c-9519-811b-ae4d-eac58e510d28",
+     "notion_lesson_label": "الحلقة 3"
+    },
+    {
+     "sid": "4",
+     "code": "B1-S04",
+     "route": "b1/s04/",
+     "title": "Episode 4: Saying \"in order to\" (um ... zu / damit)",
+     "n": 4,
+     "youtube": "https://www.youtube.com/watch?v=XTuHDywWZc0",
+     "notion_row_id": "425e697c-9519-810f-93b9-e98ec667bb35",
+     "notion_lesson_label": "الحلقة 4"
+    },
+    {
+     "sid": "5",
+     "code": "B1-S05",
+     "route": "b1/s05/",
+     "title": "Episode 5 part 1: lassen (leave, let, quit)",
+     "n": 5,
+     "youtube": "https://www.youtube.com/watch?v=VTkR7CJonvc",
+     "notion_row_id": "425e697c-9519-81ff-a38e-fe7fd6d76462",
+     "notion_lesson_label": "الحلقة 5 جزء ١ (فعل الترك والسماح)"
+    },
+    {
+     "sid": "5p2",
+     "code": "B1-S05p2",
+     "route": "b1/s5p2/",
+     "title": "Episode 5 part 2: lassen in the past (Perfekt and Präteritum)",
+     "youtube": "https://www.youtube.com/watch?v=8fWZpW-kqns",
+     "notion_row_id": "425e697c-9519-81be-b5a8-df783171e90f",
+     "notion_lesson_label": "الحلقة 5 جزء ٢ (لاسن في الماضي)",
+     "provenance": "video-sourced, German written form not verbatim-verified; teacher references a PDF on Barbary (not uploaded here)"
+    },
+    {
+     "sid": "6",
+     "code": "B1-S06",
+     "route": "b1/s06/",
+     "title": "Episode 6: Wishes, advice and regret (Konjunktiv II)",
+     "n": 6,
+     "youtube": "https://www.youtube.com/watch?v=X75P57-PzlE",
+     "notion_row_id": "425e697c-9519-811a-b060-fac6833a7062",
+     "notion_lesson_label": "الحلقة 6"
+    },
+    {
+     "sid": "7",
+     "n": 7,
+     "code": "B1-S07",
+     "route": "b1/s07/",
+     "title": "Episode 7: Verbs with fixed prepositions",
+     "youtube": "https://www.youtube.com/watch?v=trFCjssqE-A",
+     "youtube_all": [
+      "https://www.youtube.com/watch?v=trFCjssqE-A",
+      "https://www.youtube.com/watch?v=kcu-l-uhaQQ",
+      "https://www.youtube.com/watch?v=akVLp0R-hiU"
+     ],
+     "notion_row_id": "425e697c-9519-81c4-8631-fc4c6ed49af1",
+     "notion_lesson_label": "الحلقة 7 — أفعال مع حروف الجر",
+     "provenance": "video-sourced (3 videos, one row), German written form not verbatim-verified; teacher references an exercise PDF on Barbary (not uploaded here)"
+    },
+    {
+     "sid": "8",
+     "code": "B1-S08",
+     "route": "b1/s08/",
+     "title": "Episode 8: One word instead of a preposition (Pronominaladverbien)",
+     "n": 8,
+     "youtube": "https://www.youtube.com/watch?v=-sPST_wpZDc",
+     "notion_row_id": "425e697c-9519-81a8-85d5-f76fabcb73f2",
+     "notion_lesson_label": "الحلقة 8 — ظروف حروف الجر"
+    },
+    {
+     "sid": "9",
+     "code": "B1-S09",
+     "route": "b1/s09/",
+     "title": "Episode 9: A verb with a person and a thing (Dativ + Akkusativ)",
+     "n": 9,
+     "youtube": "https://www.youtube.com/watch?v=r8zKGMoivLA",
+     "notion_row_id": "425e697c-9519-816d-a481-dcc4fc1230b5",
+     "notion_lesson_label": "الحلقة 9 — Verben mit Dativ und Akkusativ"
+    },
+    {
+     "sid": "10",
+     "code": "B1-S10",
+     "route": "b1/s10/",
+     "title": "Episode 10: Two events in the past (Plusquamperfekt, bevor)",
+     "n": 10,
+     "youtube": "https://www.youtube.com/watch?v=Hl2K71es6d4",
+     "notion_row_id": "425e697c-9519-8164-8605-f16fd489952b",
+     "notion_lesson_label": "الحلقة 10 — Das Plusquamperfekt وقاعدة bevor"
+    },
+    {
+     "sid": "11",
+     "code": "B1-S11",
+     "route": "b1/s11/",
+     "title": "Episode 11: After that (nachdem and time order)",
+     "n": 11,
+     "youtube": "https://www.youtube.com/watch?v=gIvUFzTZ-pc",
+     "notion_row_id": "425e697c-9519-8114-82b2-c1fb3c26314b",
+     "notion_lesson_label": "الحلقة 11 — مراجعة (Die Zusammenfassung)"
+    },
+    {
+     "sid": "12",
+     "code": "B1-S12",
+     "route": "b1/s12/",
+     "title": "Episode 12: Indirect questions (Indirekte Fragen)",
+     "n": 12,
+     "youtube": "https://www.youtube.com/watch?v=WoH7T9Cnamg",
+     "notion_row_id": "425e697c-9519-8102-b0d7-c2d5af3af60d",
+     "notion_lesson_label": "الحلقة 12 — Indirekte Fragen"
+    },
+    {
+     "sid": "13",
+     "code": "B1-S13",
+     "route": "b1/s13/",
+     "title": "Episode 13: Childhood and school memories (Präteritum)",
+     "n": 13,
+     "youtube": "https://www.youtube.com/watch?v=JkoJWqTG9LI",
+     "notion_row_id": "425e697c-9519-81d4-9eb0-d927c191fa59",
+     "notion_lesson_label": "الحلقة 13 (الطفولة والمدرسة)"
+    },
+    {
+     "sid": "14",
+     "code": "B1-S14",
+     "route": "b1/s14/",
+     "title": "Episode 14: Time connectors (als, während, sobald ...)",
+     "n": 14,
+     "youtube": "https://www.youtube.com/watch?v=3AX5dh7LRXg",
+     "notion_row_id": "425e697c-9519-8171-be5e-efd3bec12fc7",
+     "notion_lesson_label": "الحلقة 14 (الروابط الزمنية)"
+    },
+    {
+     "sid": "15a",
+     "code": "B1-S15a",
+     "route": "b1/s15a/",
+     "title": "Episode 15a: Adjective endings, masculine (Adjektivdeklination)",
+     "youtube": "https://www.youtube.com/watch?v=biyOIGfbuJU",
+     "notion_row_id": "425e697c-9519-8197-a7f2-ec629f42ea92",
+     "notion_lesson_label": "الحلقة 15 أ (نهايات الصفة، المذكر)"
+    },
+    {
+     "sid": "15b",
+     "code": "B1-S15b",
+     "route": "b1/s15b/",
+     "title": "Episode 15b: Adjective endings, feminine and neutral",
+     "youtube": "https://www.youtube.com/watch?v=M4zmEAF0DLs",
+     "notion_row_id": "425e697c-9519-81e5-8175-c10e75defa43",
+     "notion_lesson_label": "الحلقة 15 ب (المؤنث والمحايد)"
+    },
+    {
+     "sid": "15c",
+     "code": "B1-S15c",
+     "route": "b1/s15c/",
+     "title": "Episode 15c: Adjective endings, plural and spelling traps",
+     "youtube": "https://www.youtube.com/watch?v=mY7J86fxUEI",
+     "notion_row_id": "425e697c-9519-81a3-8733-e5c7fc6d237a",
+     "notion_lesson_label": "الحلقة 15 ج (الجمع وأكثر من صفة)"
+    },
+    {
+     "sid": "16",
+     "code": "B1-S16",
+     "route": "b1/s16/",
+     "title": "Episode 16: Adjectives without an article (Nullartikel)",
+     "n": 16,
+     "youtube": "https://www.youtube.com/watch?v=TIle93r6ol0",
+     "notion_row_id": "425e697c-9519-81c1-9af3-e642aea51d2e",
+     "notion_lesson_label": "الحلقة 16 — Nullartikel"
+    },
+    {
+     "sid": "17",
+     "code": "B1-S17",
+     "route": "b1/s17/",
+     "title": "Episode 17: Relative clauses (Relativsaetze)",
+     "n": 17,
+     "youtube": "https://www.youtube.com/watch?v=L9oUu_fSXvk",
+     "notion_row_id": "425e697c-9519-8154-96e8-fc1192363781",
+     "notion_lesson_label": "الحلقة 17 — Relativsätze"
+    },
+    {
+     "sid": "18",
+     "code": "B1-S18",
+     "route": "b1/s18/",
+     "title": "Episode 18: Relative clauses with prepositions, wo and was",
+     "n": 18,
+     "youtube": "https://www.youtube.com/watch?v=5xs1IDx0QxA",
+     "notion_row_id": "425e697c-9519-818c-b538-d0a9b22808ec",
+     "notion_lesson_label": "الحلقة 18 — Relativsätze mit Präpositionen"
+    },
+    {
+     "sid": "rev",
+     "code": "B1-Srev",
+     "route": "b1/srev/",
+     "title": "B1 Review: Nominativ vs Akkusativ vs Dativ",
+     "youtube": "https://www.youtube.com/watch?v=m_4BqV0xBiA",
+     "notion_row_id": "425e697c-9519-8150-8f04-c1259704f96a",
+     "notion_lesson_label": "مراجعة: الفرق بين Nominativ و Akkusativ و Dativ"
+    }
+   ]
   }
  },
  "video": {
