@@ -1,0 +1,420 @@
+{
+  "id": 10,
+  "level": "b1",
+  "title": "Episode 10: Two events in the past (Plusquamperfekt, bevor)",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=Hl2K71es6d4",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel",
+    "open_url": "https://www.youtube.com/watch?v=Hl2K71es6d4"
+  },
+  "vocab": [
+    {
+      "id": "verben",
+      "label": "Verbs",
+      "words": [
+        {
+          "de": "einschlafen",
+          "ar": "يغفو (ist eingeschlafen)",
+          "audio": "audio/b1/s10/vocab/01-einschlafen.mp3"
+        },
+        {
+          "de": "aufwachen",
+          "ar": "يستيقظ (ist aufgewacht)",
+          "audio": "audio/b1/s10/vocab/02-aufwachen.mp3"
+        },
+        {
+          "de": "verlassen",
+          "ar": "يغادر (hat verlassen)",
+          "audio": "audio/b1/s10/vocab/03-verlassen.mp3"
+        },
+        {
+          "de": "abschließen",
+          "ar": "يقفل بالمفتاح / ينهي",
+          "audio": "audio/b1/s10/vocab/04-abschliessen.mp3"
+        },
+        {
+          "de": "bemerken",
+          "ar": "يلاحظ",
+          "audio": "audio/b1/s10/vocab/05-bemerken.mp3"
+        },
+        {
+          "de": "vergessen",
+          "ar": "ينسى",
+          "audio": "audio/b1/s10/vocab/06-vergessen.mp3"
+        }
+      ]
+    },
+    {
+      "id": "woerter",
+      "label": "Nouns",
+      "words": [
+        {
+          "de": "Büro",
+          "ar": "المكتب",
+          "audio": "audio/b1/s10/vocab/07-buero.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Schlüssel",
+          "ar": "المفتاح",
+          "audio": "audio/b1/s10/vocab/08-schluessel.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Bahnhof",
+          "ar": "محطة القطر",
+          "audio": "audio/b1/s10/vocab/09-bahnhof.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Besprechung",
+          "ar": "الاجتماع",
+          "audio": "audio/b1/s10/vocab/10-besprechung.mp3",
+          "article": "die"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Ich hatte das Ticket gekauft, bevor ich in den Zug eingestiegen bin.",
+      "ar": "كنت قد اشتريت التذكرة قبل ما أركب القطر.",
+      "audio": "audio/b1/s10/s01-ich-hatte-das-ticket-gekauft-bevor-ich-in-de.mp3"
+    },
+    {
+      "de": "Bevor es geregnet hat, war er nach Hause gegangen.",
+      "ar": "قبل ما تمطر، كان خلاص راح البيت.",
+      "audio": "audio/b1/s10/s02-bevor-es-geregnet-hat-war-er-nach-hause-gega.mp3"
+    },
+    {
+      "de": "Ich hatte das Auto repariert, bevor ich zur Arbeit gefahren bin.",
+      "ar": "كنت قد صلحت العربية قبل ما أروح الشغل.",
+      "audio": "audio/b1/s10/s03-ich-hatte-das-auto-repariert-bevor-ich-zur-a.mp3"
+    },
+    {
+      "de": "Bevor wir den Film gesehen haben, hatten wir die Tickets online gebucht.",
+      "ar": "قبل ما نشوف الفيلم، كنا حجزنا التذاكر أونلاين.",
+      "audio": "audio/b1/s10/s04-bevor-wir-den-film-gesehen-haben-hatten-wir-.mp3"
+    },
+    {
+      "de": "Er hatte den Schlüssel vergessen, bevor er die Tür geschlossen hat.",
+      "ar": "كان قد نسي المفتاح قبل ما يقفل الباب.",
+      "audio": "audio/b1/s10/s05-er-hatte-den-schluessel-vergessen-bevor-er-d.mp3"
+    },
+    {
+      "de": "Wir waren schon abgefahren, bevor Sarah am Bahnhof angekommen ist.",
+      "ar": "كنا خلاص سافرنا قبل ما سارة توصل المحطة.",
+      "audio": "audio/b1/s10/s06-wir-waren-schon-abgefahren-bevor-sarah-am-ba.mp3"
+    },
+    {
+      "de": "Bevor ich das Haus verlassen habe, hatte ich das Fenster zugemacht.",
+      "ar": "قبل ما أسيب البيت، كنت قفلت الشباك.",
+      "audio": "audio/b1/s10/s07-bevor-ich-das-haus-verlassen-habe-hatte-ich-.mp3"
+    },
+    {
+      "de": "Bevor ich zur Schule gegangen bin, hatte ich gefrühstückt.",
+      "ar": "قبل ما أروح المدرسة، كنت فطرت.",
+      "audio": "audio/b1/s10/s08-bevor-ich-zur-schule-gegangen-bin-hatte-ich-.mp3"
+    },
+    {
+      "de": "Wir hatten die Hausaufgaben gemacht, bevor wir ferngesehen haben.",
+      "ar": "كنا عملنا الواجب قبل ما نتفرج على التلفزيون.",
+      "audio": "audio/b1/s10/s09-wir-hatten-die-hausaufgaben-gemacht-bevor-wi.mp3"
+    },
+    {
+      "de": "Ich hatte stundenlang gelernt, bevor ich die Prüfung geschrieben habe.",
+      "ar": "كنت ذاكرت ساعات قبل ما أكتب الامتحان.",
+      "audio": "audio/b1/s10/s10-ich-hatte-stundenlang-gelernt-bevor-ich-die-.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Büro",
+      "ar": "المكتب",
+      "audio": "audio/b1/s10/vocab/07-buero.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Schlüssel",
+      "ar": "المفتاح",
+      "audio": "audio/b1/s10/vocab/08-schluessel.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Bahnhof",
+      "ar": "محطة القطر",
+      "audio": "audio/b1/s10/vocab/09-bahnhof.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Besprechung",
+      "ar": "الاجتماع",
+      "audio": "audio/b1/s10/vocab/10-besprechung.mp3",
+      "article": "die"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Ich _______ das Auto repariert, bevor ich zur Arbeit gefahren bin.",
+      "options": [
+        "hatte",
+        "habe",
+        "war"
+      ],
+      "answer": 0,
+      "why": "إصلاح العربية هو الحدث الأقدم = Plusquamperfekt بـ hatte.",
+      "ar": "كنت قد صلحت العربية قبل الشغل."
+    },
+    {
+      "prompt": "Bevor wir den Film gesehen haben, _______ wir die Tickets online gebucht.",
+      "options": [
+        "hatten",
+        "haben",
+        "waren"
+      ],
+      "answer": 0,
+      "why": "حجز التذاكر أقدم، والفعل بياخد hatte: hatten.",
+      "ar": "كنا حجزنا التذاكر قبل الفيلم."
+    },
+    {
+      "prompt": "Er hatte den Schlüssel vergessen, bevor er die Tür _______.",
+      "options": [
+        "geschlossen hat",
+        "geschlossen hatte",
+        "schließt"
+      ],
+      "answer": 0,
+      "why": "قفل الباب هو الحدث الأحدث بعد bevor = Perfekt عادي.",
+      "ar": "نسي المفتاح قبل ما يقفل الباب."
+    },
+    {
+      "prompt": "Wir _______ schon abgefahren, bevor Sarah am Bahnhof angekommen ist.",
+      "options": [
+        "waren",
+        "hatten",
+        "sind"
+      ],
+      "answer": 0,
+      "why": "abfahren فعل حركة: ياخد war في الماضي التام.",
+      "ar": "كنا سافرنا قبل ما توصل."
+    },
+    {
+      "prompt": "_______ sie eingeschlafen ist, hatte sie ein Buch gelesen.",
+      "options": [
+        "Bevor",
+        "Nachdem",
+        "Wenn"
+      ],
+      "answer": 0,
+      "why": "قراءة الكتاب أقدم (hatte gelesen) والنوم أحدث: قبل أن = bevor.",
+      "ar": "قبل ما تنام، كانت قريت كتاب."
+    },
+    {
+      "prompt": "Bevor ich das Haus _______, hatte ich das Fenster zugemacht.",
+      "options": [
+        "verlassen habe",
+        "verlassen hatte",
+        "verlasse"
+      ],
+      "answer": 0,
+      "why": "المغادرة بعد bevor = الحدث الأحدث = Perfekt.",
+      "ar": "قبل ما أسيب البيت، قفلت الشباك."
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١٠ من B1: حدثين في الماضي. الماضي التام (Plusquamperfekt) بـ hatte/war + التصريف التالت للحدث الأقدم، وقاعدة bevor (قبل أن) وترتيب الأحداث."
+  },
+  "grammar": [
+    {
+      "title": "حدثين في الماضي: الأقدم يرجع خطوة",
+      "rule": "لما حدثين حصلوا وانتهوا، الأقدم ياخد Plusquamperfekt والأحدث ماضي عادي (Perfekt/Präteritum).",
+      "forms": [
+        "hatte/war + Partizip II"
+      ],
+      "examples": [
+        {
+          "de": "Ich hatte das Ticket gekauft, bevor ich in den Zug eingestiegen bin.",
+          "ar": "كنت اشتريت التذكرة قبل ما أركب القطر."
+        }
+      ]
+    },
+    {
+      "title": "التكوين: hatte وال war؟",
+      "rule": "زي الـ Perfekt بالظبط بس في الماضي: hatte للأفعال العادية وwar للحركة والانتقال.",
+      "forms": [
+        "hatte gelernt",
+        "war gegangen",
+        "waren abgefahren"
+      ],
+      "examples": [
+        {
+          "de": "Er war nach Hause gegangen.",
+          "ar": "كان راح البيت."
+        },
+        {
+          "de": "Wir waren schon abgefahren.",
+          "ar": "كنا خلاص سافرنا."
+        }
+      ]
+    },
+    {
+      "title": "bevor: قبل أن",
+      "rule": "bevor بترمي الفعل في آخر جملتها، والحدث اللي وراها هو الأحدث. لو بدأنا بيها، الجملة التانية تبدأ بالفعل (فعل، فعل).",
+      "forms": [
+        "..., bevor ich ... habe.",
+        "Bevor ..., hatte ich ..."
+      ],
+      "examples": [
+        {
+          "de": "Bevor ich geschlafen habe, hatte ich Kaffee getrunken.",
+          "ar": "قبل ما أنام، كنت شربت قهوة."
+        }
+      ]
+    },
+    {
+      "title": "فخ الامتحان: مين الأقدم؟",
+      "rule": "في القراءة دوّر على hatte/war: اللي واخدها هو اللي حصل أولًا، حتى لو ترتيب الجمل عكس كده.",
+      "forms": [
+        "hatte angerufen = حصل الأول"
+      ],
+      "examples": [
+        {
+          "de": "Bevor ich ein neues Ticket gekauft habe, hatte ich meinen Chef angerufen.",
+          "ar": "قبل ما أشتري تذكرة جديدة، كنت اتصلت بمديري."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "hatte das Ticket gekauft,",
+          "Ich",
+          "bevor ich in den Zug eingestiegen bin."
+        ],
+        "answer": "Ich hatte das Ticket gekauft, bevor ich in den Zug eingestiegen bin.",
+        "ar": "كنت اشتريت التذكرة قبل ما أركب."
+      },
+      {
+        "tiles": [
+          "Bevor es geregnet hat,",
+          "war er",
+          "nach Hause gegangen."
+        ],
+        "answer": "Bevor es geregnet hat, war er nach Hause gegangen.",
+        "ar": "قبل ما تمطر، كان راح البيت."
+      },
+      {
+        "tiles": [
+          "hatten die Hausaufgaben gemacht,",
+          "Wir",
+          "bevor wir ferngesehen haben."
+        ],
+        "answer": "Wir hatten die Hausaufgaben gemacht, bevor wir ferngesehen haben.",
+        "ar": "كنا عملنا الواجب قبل التلفزيون."
+      },
+      {
+        "tiles": [
+          "Bevor ich geschlafen habe,",
+          "hatte ich",
+          "Kaffee getrunken."
+        ],
+        "answer": "Bevor ich geschlafen habe, hatte ich Kaffee getrunken.",
+        "ar": "قبل ما أنام، كنت شربت قهوة."
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Ich hatte Kaffee getrunken, bevor ich geschlafen habe.",
+          "Ich habe Kaffee getrunken, bevor ich geschlafen hatte."
+        ],
+        "answer": 0,
+        "why": "الحدث الأقدم (القهوة) هو اللي ياخد hatte.",
+        "ar": "شربت قهوة قبل ما أنام."
+      },
+      {
+        "options": [
+          "Bevor ich geschlafen habe, hatte ich Kaffee getrunken.",
+          "Bevor ich geschlafen hatte, habe ich Kaffee getrunken."
+        ],
+        "answer": 0,
+        "why": "الحدث اللي بعد bevor هو الأحدث: Perfekt عادي مش hatte.",
+        "ar": "قبل ما أنام، كنت شربت قهوة."
+      },
+      {
+        "options": [
+          "Wir waren schon abgefahren.",
+          "Wir hatten schon abgefahren."
+        ],
+        "answer": 0,
+        "why": "أفعال الحركة والانتقال تاخد war مش hatte.",
+        "ar": "كنا خلاص سافرنا."
+      },
+      {
+        "options": [
+          "Bevor es geregnet hat, war er nach Hause gegangen.",
+          "Bevor es geregnet hat, er war nach Hause gegangen."
+        ],
+        "answer": 0,
+        "why": "لو بدأنا بـ bevor، الجملة التانية تبدأ بالفعل على طول.",
+        "ar": "قبل ما تمطر، كان راح البيت."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "كنت قد اشتريت التذكرة، قبل أن أركب القطار.",
+        "de": "Ich hatte das Ticket gekauft, bevor ich in den Zug eingestiegen bin.",
+        "audio": "audio/b1/s10/tr1.mp3"
+      },
+      {
+        "ar": "قبل أن تمطر، كان قد ذهب للمنزل.",
+        "de": "Bevor es geregnet hat, war er nach Hause gegangen.",
+        "audio": "audio/b1/s10/tr2.mp3"
+      },
+      {
+        "ar": "قبل أن أنام، كنت قد شربت قهوة.",
+        "de": "Bevor ich geschlafen habe, hatte ich Kaffee getrunken.",
+        "audio": "audio/b1/s10/tr3.mp3"
+      },
+      {
+        "ar": "ذاكر طويلًا قبل أن يكتب الامتحان.",
+        "de": "Ich hatte stundenlang gelernt, bevor ich die Prüfung geschrieben habe.",
+        "audio": "audio/b1/s10/tr4.mp3"
+      }
+    ]
+  }
+}
