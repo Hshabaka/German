@@ -53,3 +53,10 @@ html.sn-dark .tx-i[aria-expanded=true]{background:#e2e8f0;color:#0f172a}
 .tx-info{margin:8px 0 0;font-size:13px;line-height:1.5}
 .tx-info p{margin:0 0 4px}
 .tx-more{margin:0 0 12px;font-size:13px}.tx-more summary{cursor:pointer;opacity:.8}.tx-warn{font-weight:600;opacity:1}.tx-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px}.tx-reps{margin:2px 0 0 34px;font-size:14px;font-weight:600}[dir=rtl] .tx-reps{margin:2px 34px 0 0;direction:ltr;text-align:right;unicode-bidi:isolate}.tx-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+
+.tx-map{display:flex;justify-content:center;margin:8px 0 2px}
+.tx-map svg{width:100%;max-width:330px;height:auto;display:block}
+.tx-legend{margin:2px 0 8px!important;text-align:center;font-size:12px;opacity:.85}
+.tx-legend .lp{color:#F2305A;font-weight:700}
+.tx-legend .ls{color:#41BD98;font-weight:700}
+.tx-muscs{margin:0 0 6px!important;font-size:13px;opacity:.9}
