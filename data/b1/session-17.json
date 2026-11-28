@@ -1,0 +1,432 @@
+{
+  "id": "17",
+  "level": "b1",
+  "title": "Episode 17: Relative clauses (Relativsaetze)",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=L9oUu_fSXvk",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel",
+    "open_url": "https://www.youtube.com/watch?v=L9oUu_fSXvk"
+  },
+  "vocab": [
+    {
+      "id": "nouns",
+      "label": "Nouns: friends and relationships",
+      "words": [
+        {
+          "de": "Beziehung",
+          "ar": "العلاقة",
+          "audio": "audio/b1/s17/vocab/01-beziehung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Geheimnis",
+          "ar": "السر",
+          "audio": "audio/b1/s17/vocab/02-geheimnis.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Ratschlag",
+          "ar": "النصيحة",
+          "audio": "audio/b1/s17/vocab/03-ratschlag.mp3",
+          "article": "der"
+        }
+      ]
+    },
+    {
+      "id": "verbs",
+      "label": "Verbs with their case",
+      "words": [
+        {
+          "de": "vertrauen",
+          "ar": "يثق (Dativ)",
+          "audio": "audio/b1/s17/vocab/04-vertrauen.mp3"
+        },
+        {
+          "de": "unterstützen",
+          "ar": "يدعم (Akkusativ)",
+          "audio": "audio/b1/s17/vocab/05-unterstuetzen.mp3"
+        },
+        {
+          "de": "schätzen",
+          "ar": "يُقدر / يحترم (Akkusativ)",
+          "audio": "audio/b1/s17/vocab/06-schaetzen.mp3"
+        },
+        {
+          "de": "zuhören",
+          "ar": "يستمع بإنصات (Dativ)",
+          "audio": "audio/b1/s17/vocab/07-zuhoeren.mp3"
+        },
+        {
+          "de": "teilen",
+          "ar": "يشارك (Akkusativ)",
+          "audio": "audio/b1/s17/vocab/08-teilen.mp3"
+        }
+      ]
+    },
+    {
+      "id": "adj",
+      "label": "Adjectives",
+      "words": [
+        {
+          "de": "ehrlich",
+          "ar": "صادق / صريح",
+          "audio": "audio/b1/s17/vocab/09-ehrlich.mp3"
+        },
+        {
+          "de": "zuverlässig",
+          "ar": "يُعتمد عليه",
+          "audio": "audio/b1/s17/vocab/10-zuverlaessig.mp3"
+        },
+        {
+          "de": "hilfsbereit",
+          "ar": "خدوم / متعاون",
+          "audio": "audio/b1/s17/vocab/11-hilfsbereit.mp3"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Das ist mein bester Freund, der immer ehrlich zu mir ist.",
+      "ar": "ده أحسن صاحب ليا، دايمًا صريح معايا.",
+      "audio": "audio/b1/s17/s01-das-ist-mein-bester-freund-der-immer-ehrlich.mp3"
+    },
+    {
+      "de": "Das ist die Kollegin, die ich bei der Arbeit unterstütze.",
+      "ar": "دي زميلتي اللي بدعمها في الشغل.",
+      "audio": "audio/b1/s17/s02-das-ist-die-kollegin-die-ich-bei-der-arbeit-.mp3"
+    },
+    {
+      "de": "Das ist das Geheimnis, das ich mit dir teile.",
+      "ar": "ده السر اللي بشاركه معاك.",
+      "audio": "audio/b1/s17/s03-das-ist-das-geheimnis-das-ich-mit-dir-teile.mp3"
+    },
+    {
+      "de": "Das sind die Freunde, denen ich zu hundert Prozent vertraue.",
+      "ar": "دول صحابي اللي بثق فيهم مية في المية.",
+      "audio": "audio/b1/s17/s04-das-sind-die-freunde-denen-ich-zu-hundert-pr.mp3"
+    },
+    {
+      "de": "Kennst du den Mann, der mir diesen guten Ratschlag gegeben hat?",
+      "ar": "تعرف الراجل اللي اداني النصيحة الحلوة دي؟",
+      "audio": "audio/b1/s17/s05-kennst-du-den-mann-der-mir-diesen-guten-rats.mp3"
+    },
+    {
+      "de": "Sie ist eine Frau, der man leicht vertrauen kann.",
+      "ar": "دي ست ممكن تثق فيها بسهولة.",
+      "audio": "audio/b1/s17/s06-sie-ist-eine-frau-der-man-leicht-vertrauen-k.mp3"
+    },
+    {
+      "de": "Wir haben einen Chef, den wir sehr schätzen.",
+      "ar": "عندنا مدير بنحترمه جدًا.",
+      "audio": "audio/b1/s17/s07-wir-haben-einen-chef-den-wir-sehr-schaetzen.mp3"
+    },
+    {
+      "de": "Das sind die Kollegen, denen ich jeden Tag zuhöre.",
+      "ar": "دول زمايلي اللي بسمعهم كل يوم.",
+      "audio": "audio/b1/s17/s08-das-sind-die-kollegen-denen-ich-jeden-tag-zu.mp3"
+    },
+    {
+      "de": "Das ist der neue Kollege, dem ich oft helfe.",
+      "ar": "ده الزميل الجديد اللي بساعده كتير.",
+      "audio": "audio/b1/s17/s09-das-ist-der-neue-kollege-dem-ich-oft-helfe.mp3"
+    },
+    {
+      "de": "Das ist die zuverlässige Freundin, die ich jeden Tag anrufe.",
+      "ar": "دي صاحبتي اللي يُعتمد عليها، اللي بكلمها كل يوم.",
+      "audio": "audio/b1/s17/s10-das-ist-die-zuverlaessige-freundin-die-ich-j.mp3"
+    },
+    {
+      "de": "Das sind meine Eltern, die mich immer unterstützen.",
+      "ar": "دول أهلي اللي بيدعموني دايمًا.",
+      "audio": "audio/b1/s17/s11-das-sind-meine-eltern-die-mich-immer-unterst.mp3"
+    },
+    {
+      "de": "Das ist das Buch, das ich am Wochenende gelesen habe.",
+      "ar": "ده الكتاب اللي قريته في الأجازة.",
+      "audio": "audio/b1/s17/s12-das-ist-das-buch-das-ich-am-wochenende-geles.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Beziehung",
+      "ar": "العلاقة",
+      "audio": "audio/b1/s17/vocab/01-beziehung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Geheimnis",
+      "ar": "السر",
+      "audio": "audio/b1/s17/vocab/02-geheimnis.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Ratschlag",
+      "ar": "النصيحة",
+      "audio": "audio/b1/s17/vocab/03-ratschlag.mp3",
+      "article": "der"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Das ist mein bester Freund, _______ immer ehrlich zu mir ist.",
+      "options": [
+        "der",
+        "den",
+        "dem"
+      ],
+      "answer": 0,
+      "why": "هو اللي صادق = فاعل = der.",
+      "ar": "ده أحسن صاحب ليا، دايمًا صريح معايا."
+    },
+    {
+      "prompt": "Das ist die Kollegin, _______ ich bei der Arbeit unterstütze.",
+      "options": [
+        "die",
+        "der",
+        "das"
+      ],
+      "answer": 0,
+      "why": "أنا اللي بدعمها = مفعول مؤنث = die.",
+      "ar": "دي زميلتي اللي بدعمها في الشغل."
+    },
+    {
+      "prompt": "Das sind die Freunde, _______ ich zu hundert Prozent vertraue.",
+      "options": [
+        "denen",
+        "die",
+        "den"
+      ],
+      "answer": 0,
+      "why": "vertrauen بياخد داتيف، والجمع المجرور = denen.",
+      "ar": "دول صحابي اللي بثق فيهم."
+    },
+    {
+      "prompt": "Sie ist eine Frau, _______ man leicht vertrauen kann.",
+      "options": [
+        "der",
+        "die",
+        "den"
+      ],
+      "answer": 0,
+      "why": "مؤنث + داتيف (vertrauen) = der.",
+      "ar": "دي ست ممكن تثق فيها بسهولة."
+    },
+    {
+      "prompt": "Wir haben einen Chef, _______ wir sehr schätzen.",
+      "options": [
+        "den",
+        "der",
+        "dem"
+      ],
+      "answer": 0,
+      "why": "إحنا اللي بنحترمه = مفعول مذكر = den.",
+      "ar": "عندنا مدير بنحترمه جدًا."
+    },
+    {
+      "prompt": "Das sind die Kollegen, _______ ich jeden Tag zuhöre.",
+      "options": [
+        "denen",
+        "die",
+        "dem"
+      ],
+      "answer": 0,
+      "why": "zuhören بياخد داتيف، جمع = denen.",
+      "ar": "دول زمايلي اللي بسمعهم كل يوم."
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١٧ من B1: الجمل الموصولة. أداة الوصل بتتحدد من دور الكلمة جوه الجملة التانية، والفعل بيطير للآخر، وdenen للجمع المجرور، مع كلمات الأصدقاء والعلاقات."
+  },
+  "grammar": [
+    {
+      "title": "الجملة الموصولة والفعل الطاير",
+      "rule": "الجملة الموصولة بتوصف الاسم بجملة كاملة، والفعل المتصرف بيطير لآخر الجملة خالص.",
+      "forms": [
+        "Das ist der Kaffee, den ich trinke."
+      ],
+      "examples": [
+        {
+          "de": "Das ist das Buch, das ich am Wochenende gelesen habe.",
+          "ar": "ده الكتاب اللي قريته في الأجازة."
+        }
+      ]
+    },
+    {
+      "title": "أداة الوصل بتتحدد إزاي؟",
+      "rule": "شوف دور الكلمة جوه الجملة التانية: فاعل = Nominativ، بعمل بيه فعل = Akkusativ، لمصلحته أو فعل داتيف = Dativ.",
+      "forms": [
+        "der/die/das (فاعل)",
+        "den/die/das (مفعول)",
+        "dem/der/dem (مجرور)"
+      ],
+      "examples": [
+        {
+          "de": "Wir haben einen Chef, den wir sehr schätzen.",
+          "ar": "عندنا مدير بنحترمه جدًا."
+        }
+      ]
+    },
+    {
+      "title": "denen: نجمة الامتحانات",
+      "rule": "الجمع المجرور = denen (مش den) وهي أكتر واحدة بيتنسى في الامتحانات.",
+      "forms": [
+        "die Freunde, denen ich vertraue"
+      ],
+      "examples": [
+        {
+          "de": "Das sind die Kollegen, denen ich jeden Tag zuhöre.",
+          "ar": "دول زمايلي اللي بسمعهم كل يوم."
+        }
+      ]
+    },
+    {
+      "title": "أفعال بتاخد داتيف",
+      "rule": "vertrauen (يثق)، zuhören (يستمع)، helfen (يساعد): الأداة الواصلة بعدهم مجرورة حتى لو الترجمة تحسها مفعول.",
+      "forms": [
+        "jemandem vertrauen",
+        "jemandem zuhören",
+        "jemandem helfen"
+      ],
+      "examples": [
+        {
+          "de": "Sie ist eine Frau, der man leicht vertrauen kann.",
+          "ar": "دي ست ممكن تثق فيها بسهولة."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "Das ist",
+          "der neue Kollege,",
+          "dem ich oft helfe."
+        ],
+        "answer": "Das ist der neue Kollege, dem ich oft helfe.",
+        "ar": "ده الزميل الجديد اللي بساعده كتير."
+      },
+      {
+        "tiles": [
+          "Das ist",
+          "die zuverlässige Freundin,",
+          "die ich jeden Tag anrufe."
+        ],
+        "answer": "Das ist die zuverlässige Freundin, die ich jeden Tag anrufe.",
+        "ar": "دي صاحبتي اللي بكلمها كل يوم."
+      },
+      {
+        "tiles": [
+          "Das sind",
+          "meine Eltern,",
+          "die mich immer unterstützen."
+        ],
+        "answer": "Das sind meine Eltern, die mich immer unterstützen.",
+        "ar": "دول أهلي اللي بيدعموني دايمًا."
+      },
+      {
+        "tiles": [
+          "Das ist",
+          "das Buch,",
+          "das ich am Wochenende",
+          "gelesen habe."
+        ],
+        "answer": "Das ist das Buch, das ich am Wochenende gelesen habe.",
+        "ar": "ده الكتاب اللي قريته في الأجازة."
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Das ist der Freund, dem ich vertraue.",
+          "Das ist der Freund, den ich vertraue."
+        ],
+        "answer": 0,
+        "why": "vertrauen بياخد داتيف: dem مش den.",
+        "ar": "ده صاحبي اللي بثق فيه."
+      },
+      {
+        "options": [
+          "Das ist die Kollegin, die ich unterstütze.",
+          "Das ist die Kollegin, der ich unterstütze."
+        ],
+        "answer": 0,
+        "why": "unterstützen بياخد أكوزاتيف: die مش der.",
+        "ar": "دي زميلتي اللي بدعمها."
+      },
+      {
+        "options": [
+          "Das ist das Geheimnis, das ich mit dir teile.",
+          "Das ist das Geheimnis, dem ich mit dir teile."
+        ],
+        "answer": 0,
+        "why": "teilen بياخد أكوزاتيف: das.",
+        "ar": "ده السر اللي بشاركه معاك."
+      },
+      {
+        "options": [
+          "Das sind die Freunde, denen ich zuhöre.",
+          "Das sind die Freunde, den ich zuhöre."
+        ],
+        "answer": 0,
+        "why": "الجمع المجرور = denen مش den.",
+        "ar": "دول صحابي اللي بسمعهم."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "ده أحسن صاحب ليا، دايمًا صريح معايا.",
+        "de": "Das ist mein bester Freund, der immer ehrlich zu mir ist.",
+        "audio": "audio/b1/s17/tr1.mp3"
+      },
+      {
+        "ar": "دي زميلتي اللي بدعمها في الشغل.",
+        "de": "Das ist die Kollegin, die ich bei der Arbeit unterstütze.",
+        "audio": "audio/b1/s17/tr2.mp3"
+      },
+      {
+        "ar": "دول صحابي اللي بثق فيهم مية في المية.",
+        "de": "Das sind die Freunde, denen ich zu hundert Prozent vertraue.",
+        "audio": "audio/b1/s17/tr3.mp3"
+      },
+      {
+        "ar": "دول أهلي اللي بيدعموني دايمًا.",
+        "de": "Das sind meine Eltern, die mich immer unterstützen.",
+        "audio": "audio/b1/s17/tr4.mp3"
+      }
+    ]
+  }
+}
