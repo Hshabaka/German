@@ -1,38 +1,5 @@
 (function(){
-  /* ---- muscle map ---- */
-  var MM_REGIONS={'Chest':['chest'],'Shoulders':['delts-front','delts-rear'],'Back':['lats'],'Trapezius':['traps-front','traps-back'],'Biceps':['biceps'],'Triceps':['triceps'],'Forearms':['forearms-front','forearms-back'],'Abs':['abs','obliques'],'Quads':['quads'],'Hamstrings':['hamstrings'],'Glutes':['glutes'],'Calves':['calves-front','calves-back'],'Lower Back':['lower-back'],'Abductors':['abductors']};
-  var mapSvg=null,mapCbs=[];
-  function getMap(cb){
-    if(mapSvg)return cb(mapSvg);
-    mapCbs.push(cb);if(mapCbs.length>1)return;
-    fetch('training/library/muscle-map.svg').then(function(r){return r.text();}).then(function(t){
-      mapSvg=t;mapCbs.forEach(function(c){c(t);});mapCbs=[];
-    }).catch(function(){mapCbs=[];});
-  }
-  function renderMap(box){
-    if(box.getAttribute('data-done'))return;
-    getMap(function(svg){
-      box.innerHTML=svg;
-      var paint=function(list,color,skip){
-        list.forEach(function(m){
-          m=m.trim();if(!m)return;
-          (MM_REGIONS[m]||[]).forEach(function(r){
-            var ps=box.querySelectorAll('[data-r="'+r+'"]');
-            for(var i=0;i<ps.length;i++){
-              if(skip&&ps[i].getAttribute('fill')===skip)continue;
-              ps[i].setAttribute('fill',color);
-            }
-          });
-        });
-      };
-      paint((box.getAttribute('data-p')||'').split(','),'#F2305A');
-      paint((box.getAttribute('data-s')||'').split(','),'#41BD98','#F2305A');
-      box.setAttribute('data-done','1');
-    });
-  }
-  [].forEach.call(document.querySelectorAll('.tx-map'),renderMap);
-
-  /* ---- videos (same chunked-manifest pipeline as the training page) ---- */
+  /* ---- videos (same chunked-manifest pipeline as the training page; elements with a direct src play as-is) ---- */
   var vids=[].slice.call(document.querySelectorAll('.tx-video video'));
   var man=null,manP=null,urls={},busy={};
   function getMan(){
@@ -41,7 +8,7 @@
     return manP;
   }
   fetch('data/training-posters.json').then(function(r){return r.ok?r.json():{};}).then(function(p){
-    vids.forEach(function(v){var u=p[v.getAttribute('data-slug')];if(u)v.setAttribute('poster',u);});
+    vids.forEach(function(v){var sg=v.getAttribute('data-slug');var u=p[sg]||p[sg.replace(/-v\d+$/,'')];if(u)v.setAttribute('poster',u);});
   }).catch(function(){});
   function hex(buf){return [].map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
   function build(slug){
@@ -76,39 +43,24 @@
     vids.forEach(function(v){io.observe(v);});
   }
 
-
-  /* ---- sample language: Arabic default, visible toggle, local header-title fix ---- */
-  var LKEY='training-sample.lang';
-  var LANG=(function(){try{return localStorage.getItem(LKEY)==='en'?'en':'ar';}catch(e){return 'ar';}})();
+  /* ---- local header-title fix: sitenav renders "Home" on these routes ---- */
   var applying=false;
-  function pageTitle(){var b=document.body;return b?(b.getAttribute('data-title-'+LANG)||b.getAttribute('data-title-en')||''):'';}
-  function applyLang(){
+  function fixTitle(){
+    var b=document.body;if(!b)return;
+    var t=b.getAttribute('data-title-en')||'';if(!t)return;
+    var ht=document.querySelector('.hdr .ht');
     applying=true;
-    var d=document.documentElement;d.lang=LANG;d.dir=LANG==='ar'?'rtl':'ltr';
-    [].forEach.call(document.querySelectorAll('[data-en]'),function(n){var v=n.getAttribute('data-'+LANG);if(v!=null)n.textContent=v;});
-    var t=pageTitle();
-    var ht=document.querySelector('.hdr .ht');if(ht&&t)ht.textContent=t;
-    if(t)document.title=t;
-    var btn=document.getElementById('lang-btn');
-    if(btn){btn.textContent=LANG==='ar'?'EN':'عربي';btn.setAttribute('aria-label',LANG==='ar'?'Switch to English':'التبديل للعربي');}
+    if(ht&&ht.textContent!==t)ht.textContent=t;
+    if(document.title!==t)document.title=t;
     applying=false;
-  }
-  function needsFix(){
-    if(document.documentElement.dir!==(LANG==='ar'?'rtl':'ltr'))return true;
-    var t=pageTitle(),ht=document.querySelector('.hdr .ht');
-    if(ht&&t&&ht.textContent!==t)return true;
-    var n=document.querySelector('[data-en]');
-    if(n&&n.textContent!==n.getAttribute('data-'+LANG))return true;
-    return false;
   }
   var fixRaf=0;
   new MutationObserver(function(){
     if(applying||fixRaf)return;
-    fixRaf=requestAnimationFrame(function(){fixRaf=0;if(!applying&&needsFix())applyLang();});
+    fixRaf=requestAnimationFrame(function(){fixRaf=0;fixTitle();});
   }).observe(document.body,{childList:true,subtree:true});
-  var langBtn=document.getElementById('lang-btn');
-  if(langBtn)langBtn.addEventListener('click',function(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem(LKEY,LANG);}catch(e){}applyLang();});
-  applyLang();
+  fixTitle();
+
   /* ---- library muscle toggle ---- */
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.lib-muscle');
