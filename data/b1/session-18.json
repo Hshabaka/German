@@ -1,0 +1,440 @@
+{
+  "id": "18",
+  "level": "b1",
+  "title": "Episode 18: Relative clauses with prepositions, wo and was",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=5xs1IDx0QxA",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel",
+    "open_url": "https://www.youtube.com/watch?v=5xs1IDx0QxA"
+  },
+  "vocab": [
+    {
+      "id": "nouns",
+      "label": "Nouns: technology and work",
+      "words": [
+        {
+          "de": "Laptop",
+          "ar": "اللابتوب",
+          "audio": "audio/b1/s18/vocab/01-laptop.mp3",
+          "article": "der"
+        },
+        {
+          "de": "App",
+          "ar": "التطبيق",
+          "audio": "audio/b1/s18/vocab/02-app.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Projekt",
+          "ar": "المشروع",
+          "audio": "audio/b1/s18/vocab/03-projekt.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Firma",
+          "ar": "الشركة",
+          "audio": "audio/b1/s18/vocab/04-firma.mp3",
+          "article": "die"
+        }
+      ]
+    },
+    {
+      "id": "prepverbs",
+      "label": "Verbs with fixed prepositions",
+      "words": [
+        {
+          "de": "arbeiten an",
+          "ar": "يعمل على (Dativ)",
+          "audio": "audio/b1/s18/vocab/05-arbeiten-an.mp3"
+        },
+        {
+          "de": "sprechen über",
+          "ar": "يتحدث عن (Akkusativ)",
+          "audio": "audio/b1/s18/vocab/06-sprechen-ueber.mp3"
+        },
+        {
+          "de": "sprechen mit",
+          "ar": "يتحدث مع (Dativ)",
+          "audio": "audio/b1/s18/vocab/07-sprechen-mit.mp3"
+        },
+        {
+          "de": "sich bewerben bei",
+          "ar": "يتقدم بطلب عمل لدى (Dativ)",
+          "audio": "audio/b1/s18/vocab/08-sich-bewerben-bei.mp3"
+        },
+        {
+          "de": "sich interessieren für",
+          "ar": "يهتم بـ (Akkusativ)",
+          "audio": "audio/b1/s18/vocab/09-sich-interessieren-fuer.mp3"
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "label": "Special connectors",
+      "words": [
+        {
+          "de": "wo",
+          "ar": "حيث (لربط الأماكن)",
+          "audio": "audio/b1/s18/vocab/10-wo.mp3"
+        },
+        {
+          "de": "was",
+          "ar": "ما / الذي (بعد الكلمات الشاملة)",
+          "audio": "audio/b1/s18/vocab/11-was.mp3"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Das ist der neue Laptop, an dem ich täglich arbeite.",
+      "ar": "ده اللابتوب الجديد اللي بشتغل عليه كل يوم.",
+      "audio": "audio/b1/s18/s01-das-ist-der-neue-laptop-an-dem-ich-taeglich-.mp3"
+    },
+    {
+      "de": "Kennst du die Firma, bei der er sich beworben hat?",
+      "ar": "تعرف الشركة اللي قدم فيها؟",
+      "audio": "audio/b1/s18/s02-kennst-du-die-firma-bei-der-er-sich-beworben.mp3"
+    },
+    {
+      "de": "Das ist das Thema, über das wir gestern gesprochen haben.",
+      "ar": "ده الموضوع اللي اتكلمنا عنه إمبارح.",
+      "audio": "audio/b1/s18/s03-das-ist-das-thema-ueber-das-wir-gestern-gesp.mp3"
+    },
+    {
+      "de": "Das sind die Kollegen, mit denen ich jeden Tag telefoniere.",
+      "ar": "دول زمايلي اللي بتلفنلهم كل يوم.",
+      "audio": "audio/b1/s18/s04-das-sind-die-kollegen-mit-denen-ich-jeden-ta.mp3"
+    },
+    {
+      "de": "Das ist das Buch, für das ich mich sehr interessiere.",
+      "ar": "ده الكتاب اللي مهتم بيه جدًا.",
+      "audio": "audio/b1/s18/s05-das-ist-das-buch-fuer-das-ich-mich-sehr-inte.mp3"
+    },
+    {
+      "de": "Kairo ist die Stadt, wo ich seit drei Jahren wohne.",
+      "ar": "القاهرة هي المدينة اللي ساكن فيها من تلات سنين.",
+      "audio": "audio/b1/s18/s06-kairo-ist-die-stadt-wo-ich-seit-drei-jahren-.mp3"
+    },
+    {
+      "de": "Er hat mir alles erzählt, was er weiß.",
+      "ar": "حكالي كل اللي يعرفه.",
+      "audio": "audio/b1/s18/s07-er-hat-mir-alles-erzaehlt-was-er-weiss.mp3"
+    },
+    {
+      "de": "Das ist der Chef, mit dem ich gestern ein langes Gespräch hatte.",
+      "ar": "ده المدير اللي كان ليا معاه مكالمة طويلة إمبارح.",
+      "audio": "audio/b1/s18/s08-das-ist-der-chef-mit-dem-ich-gestern-ein-lan.mp3"
+    },
+    {
+      "de": "Das ist die erfolgreiche Firma, bei der ich mich bewerbe.",
+      "ar": "دي الشركة الناجحة اللي بقدم فيها.",
+      "audio": "audio/b1/s18/s09-das-ist-die-erfolgreiche-firma-bei-der-ich-m.mp3"
+    },
+    {
+      "de": "Das sind meine besten Freunde, mit denen ich nach Berlin reise.",
+      "ar": "دول أقرب صحابي اللي بسافر معاهم برلين.",
+      "audio": "audio/b1/s18/s10-das-sind-meine-besten-freunde-mit-denen-ich-.mp3"
+    },
+    {
+      "de": "Das ist alles, was ich weiß.",
+      "ar": "ده كل اللي أعرفه.",
+      "audio": "audio/b1/s18/s11-das-ist-alles-was-ich-weiss.mp3"
+    },
+    {
+      "de": "Das ist das, was ich brauche.",
+      "ar": "ده بالظبط اللي محتاجه.",
+      "audio": "audio/b1/s18/s12-das-ist-das-was-ich-brauche.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Laptop",
+      "ar": "اللابتوب",
+      "audio": "audio/b1/s18/vocab/01-laptop.mp3",
+      "article": "der"
+    },
+    {
+      "de": "App",
+      "ar": "التطبيق",
+      "audio": "audio/b1/s18/vocab/02-app.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Projekt",
+      "ar": "المشروع",
+      "audio": "audio/b1/s18/vocab/03-projekt.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Firma",
+      "ar": "الشركة",
+      "audio": "audio/b1/s18/vocab/04-firma.mp3",
+      "article": "die"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Das ist der neue Laptop, _______ ich täglich arbeite.",
+      "options": [
+        "an dem",
+        "an den",
+        "auf dem"
+      ],
+      "answer": 0,
+      "why": "arbeiten an + داتيف مذكر = an dem.",
+      "ar": "ده اللابتوب اللي بشتغل عليه كل يوم."
+    },
+    {
+      "prompt": "Kennst du die Firma, _______ er sich beworben hat?",
+      "options": [
+        "bei der",
+        "bei dem",
+        "bei die"
+      ],
+      "answer": 0,
+      "why": "sich bewerben bei + داتيف مؤنث = bei der.",
+      "ar": "تعرف الشركة اللي قدم فيها؟"
+    },
+    {
+      "prompt": "Das ist das Thema, _______ wir gestern gesprochen haben.",
+      "options": [
+        "über das",
+        "über dem",
+        "über den"
+      ],
+      "answer": 0,
+      "why": "sprechen über + أكوزاتيف محايد = über das.",
+      "ar": "ده الموضوع اللي اتكلمنا عنه إمبارح."
+    },
+    {
+      "prompt": "Das sind die Kollegen, _______ ich jeden Tag telefoniere.",
+      "options": [
+        "mit denen",
+        "mit den",
+        "mit die"
+      ],
+      "answer": 0,
+      "why": "الجمع المجرور = denen.",
+      "ar": "دول زمايلي اللي بتلفنلهم كل يوم."
+    },
+    {
+      "prompt": "Kairo ist die Stadt, _______ ich seit drei Jahren wohne.",
+      "options": [
+        "wo",
+        "was",
+        "in dem"
+      ],
+      "answer": 0,
+      "why": "المكان يختصر بـ wo.",
+      "ar": "القاهرة المدينة اللي ساكن فيها من تلات سنين."
+    },
+    {
+      "prompt": "Das ist alles, _______ ich weiß.",
+      "options": [
+        "was",
+        "das",
+        "welches"
+      ],
+      "answer": 0,
+      "why": "بعد alles بنستخدم was.",
+      "ar": "ده كل اللي أعرفه."
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١٨ من B1: الجمل الموصولة المتقدمة بحروف الجر، واختصار المكان بـ wo والأشياء الشاملة بـ was، مع كلمات التكنولوجيا والشغل."
+  },
+  "grammar": [
+    {
+      "title": "مكعب حرف الجر + أداة الوصل",
+      "rule": "بننزل حرف الجر والأداة زي ما هما في النص بين الجملتين، والفعل المتصرف يطير لآخر الجملة الموصولة.",
+      "forms": [
+        "der Mann, mit dem...",
+        "die Frau, mit der...",
+        "das Projekt, über das...",
+        "die Kollegen, mit denen..."
+      ],
+      "examples": [
+        {
+          "de": "Das ist der Chef, mit dem ich gestern ein langes Gespräch hatte.",
+          "ar": "ده المدير اللي كان ليا معاه مكالمة طويلة."
+        }
+      ]
+    },
+    {
+      "title": "حرف الجر هو اللي بيحدد الحالة",
+      "rule": "الحالة (أكوزاتيف ولا داتيف) بيحددها حرف الجر مش الفعل: an + Dativ، über + Akkusativ.",
+      "forms": [
+        "an dem Laptop",
+        "über das Thema",
+        "bei der Firma"
+      ],
+      "examples": [
+        {
+          "de": "Das ist das Buch, für das ich mich sehr interessiere.",
+          "ar": "ده الكتاب اللي مهتم بيه جدًا."
+        }
+      ]
+    },
+    {
+      "title": "wo: اختصار الأماكن",
+      "rule": "بدل حرف الجر والأداة، أي مكان يختصر بـ wo.",
+      "forms": [
+        "die Stadt, wo ich wohne"
+      ],
+      "examples": [
+        {
+          "de": "Kairo ist die Stadt, wo ich seit drei Jahren wohne.",
+          "ar": "القاهرة المدينة اللي ساكن فيها من تلات سنين."
+        }
+      ]
+    },
+    {
+      "title": "was: الأشياء الشاملة",
+      "rule": "بعد alles وetwas وnichts وdas بنستخدم was بدل أدوات الوصل العادية.",
+      "forms": [
+        "alles, was ich weiß",
+        "das, was ich brauche"
+      ],
+      "examples": [
+        {
+          "de": "Das ist alles, was ich weiß.",
+          "ar": "ده كل اللي أعرفه."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "Das ist",
+          "der neue Laptop,",
+          "an dem ich arbeite."
+        ],
+        "answer": "Das ist der neue Laptop, an dem ich arbeite.",
+        "ar": "ده اللابتوب الجديد اللي بشتغل عليه."
+      },
+      {
+        "tiles": [
+          "Das ist",
+          "die erfolgreiche Firma,",
+          "bei der ich mich bewerbe."
+        ],
+        "answer": "Das ist die erfolgreiche Firma, bei der ich mich bewerbe.",
+        "ar": "دي الشركة الناجحة اللي بقدم فيها."
+      },
+      {
+        "tiles": [
+          "Das ist",
+          "das neue Projekt,",
+          "über das wir sprechen."
+        ],
+        "answer": "Das ist das neue Projekt, über das wir sprechen.",
+        "ar": "ده المشروع الجديد اللي بنتكلم عنه."
+      },
+      {
+        "tiles": [
+          "Das sind",
+          "meine besten Freunde,",
+          "mit denen ich nach Berlin reise."
+        ],
+        "answer": "Das sind meine besten Freunde, mit denen ich nach Berlin reise.",
+        "ar": "دول أقرب صحابي اللي بسافر معاهم برلين."
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Das ist der Mann, mit dem ich gesprochen habe.",
+          "Das ist der Mann, mit den ich gesprochen habe."
+        ],
+        "answer": 0,
+        "why": "mit + داتيف مذكر = dem مش den.",
+        "ar": "ده الراجل اللي اتكلمت معاه."
+      },
+      {
+        "options": [
+          "Das ist die Frau, mit der ich telefoniert habe.",
+          "Das ist die Frau, mit die ich telefoniert habe."
+        ],
+        "answer": 0,
+        "why": "داتيف مؤنث = der مش die.",
+        "ar": "دي الست اللي كلمتها تليفون."
+      },
+      {
+        "options": [
+          "Das sind die Kollegen, mit denen ich arbeite.",
+          "Das sind die Kollegen, mit den ich arbeite."
+        ],
+        "answer": 0,
+        "why": "الجمع المجرور = denen.",
+        "ar": "دول زمايلي اللي بشتغل معاهم."
+      },
+      {
+        "options": [
+          "Das ist alles, was ich weiß.",
+          "Das ist alles, das ich weiß."
+        ],
+        "answer": 0,
+        "why": "بعد الكلمات الشاملة = was مش das.",
+        "ar": "ده كل اللي أعرفه."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "ده اللابتوب الجديد اللي بشتغل عليه كل يوم.",
+        "de": "Das ist der neue Laptop, an dem ich täglich arbeite.",
+        "audio": "audio/b1/s18/tr1.mp3"
+      },
+      {
+        "ar": "تعرف الشركة اللي قدم فيها؟",
+        "de": "Kennst du die Firma, bei der er sich beworben hat?",
+        "audio": "audio/b1/s18/tr2.mp3"
+      },
+      {
+        "ar": "القاهرة هي المدينة اللي ساكن فيها من تلات سنين.",
+        "de": "Kairo ist die Stadt, wo ich seit drei Jahren wohne.",
+        "audio": "audio/b1/s18/tr3.mp3"
+      },
+      {
+        "ar": "حكالي كل اللي يعرفه.",
+        "de": "Er hat mir alles erzählt, was er weiß.",
+        "audio": "audio/b1/s18/tr4.mp3"
+      }
+    ]
+  }
+}
