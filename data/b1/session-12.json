@@ -1,0 +1,610 @@
+{
+  "id": 12,
+  "level": "b1",
+  "title": "Episode 12: Indirect questions (Indirekte Fragen)",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=WoH7T9Cnamg",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel",
+    "open_url": "https://www.youtube.com/watch?v=WoH7T9Cnamg"
+  },
+  "vocab": [
+    {
+      "id": "nomen",
+      "label": "At the station (Nomen)",
+      "words": [
+        {
+          "de": "Bahnhof",
+          "ar": "محطة القطر",
+          "audio": "audio/b1/s12/vocab/01-bahnhof.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Hauptbahnhof",
+          "ar": "المحطة الرئيسية",
+          "audio": "audio/b1/s12/vocab/02-hauptbahnhof.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Zug",
+          "ar": "القطر",
+          "audio": "audio/b1/s12/vocab/03-zug.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Gleis",
+          "ar": "المسار / الرصيف",
+          "audio": "audio/b1/s12/vocab/04-gleis.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Bahnsteig",
+          "ar": "رصيف المحطة",
+          "audio": "audio/b1/s12/vocab/05-bahnsteig.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Schalter",
+          "ar": "شباك التذاكر",
+          "audio": "audio/b1/s12/vocab/06-schalter.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Fahrkarte",
+          "ar": "التذكرة",
+          "audio": "audio/b1/s12/vocab/07-fahrkarte.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Fahrplan",
+          "ar": "جدول المواعيد",
+          "audio": "audio/b1/s12/vocab/08-fahrplan.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Abfahrt",
+          "ar": "المغادرة",
+          "audio": "audio/b1/s12/vocab/09-abfahrt.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Ankunft",
+          "ar": "الوصول",
+          "audio": "audio/b1/s12/vocab/10-ankunft.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Verspätung",
+          "ar": "التأخير",
+          "audio": "audio/b1/s12/vocab/11-verspaetung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Gepäck",
+          "ar": "الشنط",
+          "audio": "audio/b1/s12/vocab/12-gepaeck.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Koffer",
+          "ar": "الشنطة",
+          "audio": "audio/b1/s12/vocab/13-koffer.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Schaffner",
+          "ar": "الكمسري",
+          "audio": "audio/b1/s12/vocab/14-schaffner.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Auskunft",
+          "ar": "الاستعلامات",
+          "audio": "audio/b1/s12/vocab/15-auskunft.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Automat",
+          "ar": "ماكينة التذاكر",
+          "audio": "audio/b1/s12/vocab/16-automat.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Verbindung",
+          "ar": "خط السير / الرحلة",
+          "audio": "audio/b1/s12/vocab/17-verbindung.mp3",
+          "article": "die"
+        }
+      ]
+    },
+    {
+      "id": "verben",
+      "label": "Verbs",
+      "words": [
+        {
+          "de": "abfahren",
+          "ar": "يتحرك / ينطلق",
+          "audio": "audio/b1/s12/vocab/18-abfahren.mp3"
+        },
+        {
+          "de": "ankommen",
+          "ar": "يصل",
+          "audio": "audio/b1/s12/vocab/19-ankommen.mp3"
+        },
+        {
+          "de": "einsteigen",
+          "ar": "يركب",
+          "audio": "audio/b1/s12/vocab/20-einsteigen.mp3"
+        },
+        {
+          "de": "aussteigen",
+          "ar": "ينزل",
+          "audio": "audio/b1/s12/vocab/21-aussteigen.mp3"
+        },
+        {
+          "de": "umsteigen",
+          "ar": "يغير القطر / يبدل",
+          "audio": "audio/b1/s12/vocab/22-umsteigen.mp3"
+        },
+        {
+          "de": "sich verspäten",
+          "ar": "يتأخر",
+          "audio": "audio/b1/s12/vocab/23-sich-verspaeten.mp3"
+        },
+        {
+          "de": "buchen",
+          "ar": "يحجز",
+          "audio": "audio/b1/s12/vocab/24-buchen.mp3"
+        },
+        {
+          "de": "reservieren",
+          "ar": "يحجز مقعد",
+          "audio": "audio/b1/s12/vocab/25-reservieren.mp3"
+        }
+      ]
+    },
+    {
+      "id": "adj",
+      "label": "Adjectives",
+      "words": [
+        {
+          "de": "pünktlich",
+          "ar": "في الموعد",
+          "audio": "audio/b1/s12/vocab/26-puenktlich.mp3"
+        },
+        {
+          "de": "freundlich",
+          "ar": "لطيف / ودود",
+          "audio": "audio/b1/s12/vocab/27-freundlich.mp3"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Können Sie mir sagen, wo der Bahnhof ist?",
+      "ar": "ممكن تقولي محطة القطر فين؟",
+      "audio": "audio/b1/s12/s01-koennen-sie-mir-sagen-wo-der-bahnhof-ist.mp3"
+    },
+    {
+      "de": "Können Sie mir sagen, ob der Zug pünktlich kommt?",
+      "ar": "ممكن تقولي لو القطر هيجي في ميعاده؟",
+      "audio": "audio/b1/s12/s02-koennen-sie-mir-sagen-ob-der-zug-puenktlich-.mp3"
+    },
+    {
+      "de": "Können Sie mir sagen, auf welchem Gleis der ICE abfährt?",
+      "ar": "ممكن تقولي الـ ICE بيتحرك من أنهي مسار؟",
+      "audio": "audio/b1/s12/s03-koennen-sie-mir-sagen-auf-welchem-gleis-der-.mp3"
+    },
+    {
+      "de": "Ich möchte wissen, ob ich in Berlin umsteigen muss.",
+      "ar": "عايز أعرف لو لازم أبدل في برلين.",
+      "audio": "audio/b1/s12/s04-ich-moechte-wissen-ob-ich-in-berlin-umsteige.mp3"
+    },
+    {
+      "de": "Können Sie mir sagen, wann der Zug aus Berlin ankommt?",
+      "ar": "ممكن تقولي القطر الجاي من برلين هيوصل امتى؟",
+      "audio": "audio/b1/s12/s05-koennen-sie-mir-sagen-wann-der-zug-aus-berli.mp3"
+    },
+    {
+      "de": "Ich frage mich, ob ich vor der Reise einen Sitzplatz reservieren muss.",
+      "ar": "بتساءل لو لازم أحجز كرسي قبل السفر.",
+      "audio": "audio/b1/s12/s06-ich-frage-mich-ob-ich-vor-der-reise-einen-si.mp3"
+    },
+    {
+      "de": "Weißt du, wo der Fahrkartenautomat steht?",
+      "ar": "تعرف ماكينة التذاكر فين؟",
+      "audio": "audio/b1/s12/s07-weisst-du-wo-der-fahrkartenautomat-steht.mp3"
+    },
+    {
+      "de": "Er sagte mir, dass der Zug 20 Minuten Verspätung hat.",
+      "ar": "قالي إن القطر متأخر 20 دقيقة.",
+      "audio": "audio/b1/s12/s08-er-sagte-mir-dass-der-zug-20-minuten-verspae.mp3"
+    },
+    {
+      "de": "Er erklärte mir, wo ich warten muss, bevor ich in den ICE einsteige.",
+      "ar": "شرحلي أستنى فين قبل ما أركب الـ ICE.",
+      "audio": "audio/b1/s12/s09-er-erklaerte-mir-wo-ich-warten-muss-bevor-ic.mp3"
+    },
+    {
+      "de": "Nachdem ich alle Informationen bekommen hatte, nahm ich mein Gepäck und ging zum Bahnsteig.",
+      "ar": "بعد ما خدت كل المعلومات، خدت شنطي ورحت للرصيف.",
+      "audio": "audio/b1/s12/s10-nachdem-ich-alle-informationen-bekommen-hatt.mp3"
+    },
+    {
+      "de": "Ich gehe zum Schalter, um eine Fahrkarte nach Berlin zu buchen.",
+      "ar": "رايح شباك التذاكر عشان أحجز تذكرة لبرلين.",
+      "audio": "audio/b1/s12/s11-ich-gehe-zum-schalter-um-eine-fahrkarte-nach.mp3"
+    },
+    {
+      "de": "Nachdem ich am Bahnhof angekommen war, habe ich nach der Abfahrtszeit gefragt.",
+      "ar": "بعد ما وصلت المحطة، سألت عن ميعاد المغادرة.",
+      "audio": "audio/b1/s12/s12-nachdem-ich-am-bahnhof-angekommen-war-habe-i.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Bahnhof",
+      "ar": "محطة القطر",
+      "audio": "audio/b1/s12/vocab/01-bahnhof.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Hauptbahnhof",
+      "ar": "المحطة الرئيسية",
+      "audio": "audio/b1/s12/vocab/02-hauptbahnhof.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Zug",
+      "ar": "القطر",
+      "audio": "audio/b1/s12/vocab/03-zug.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Gleis",
+      "ar": "المسار / الرصيف",
+      "audio": "audio/b1/s12/vocab/04-gleis.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Bahnsteig",
+      "ar": "رصيف المحطة",
+      "audio": "audio/b1/s12/vocab/05-bahnsteig.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Schalter",
+      "ar": "شباك التذاكر",
+      "audio": "audio/b1/s12/vocab/06-schalter.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Fahrkarte",
+      "ar": "التذكرة",
+      "audio": "audio/b1/s12/vocab/07-fahrkarte.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Fahrplan",
+      "ar": "جدول المواعيد",
+      "audio": "audio/b1/s12/vocab/08-fahrplan.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Abfahrt",
+      "ar": "المغادرة",
+      "audio": "audio/b1/s12/vocab/09-abfahrt.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Ankunft",
+      "ar": "الوصول",
+      "audio": "audio/b1/s12/vocab/10-ankunft.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Verspätung",
+      "ar": "التأخير",
+      "audio": "audio/b1/s12/vocab/11-verspaetung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Gepäck",
+      "ar": "الشنط",
+      "audio": "audio/b1/s12/vocab/12-gepaeck.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Koffer",
+      "ar": "الشنطة",
+      "audio": "audio/b1/s12/vocab/13-koffer.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Schaffner",
+      "ar": "الكمسري",
+      "audio": "audio/b1/s12/vocab/14-schaffner.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Auskunft",
+      "ar": "الاستعلامات",
+      "audio": "audio/b1/s12/vocab/15-auskunft.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Automat",
+      "ar": "ماكينة التذاكر",
+      "audio": "audio/b1/s12/vocab/16-automat.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Verbindung",
+      "ar": "خط السير / الرحلة",
+      "audio": "audio/b1/s12/vocab/17-verbindung.mp3",
+      "article": "die"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Können Sie mir sagen, wann der Zug _______?",
+      "options": [
+        "abfährt",
+        "abfahren",
+        "fährt ab"
+      ],
+      "answer": 0,
+      "why": "الفعل المنفصل بيلم نفسه ويروح آخر الجملة الجانبية.",
+      "ar": "ممكن تقولي القطر بيتحرك امتى؟"
+    },
+    {
+      "prompt": "Ich möchte wissen, _______ ich in Hannover umsteigen muss.",
+      "options": [
+        "ob",
+        "dass",
+        "wo"
+      ],
+      "answer": 0,
+      "why": "سؤال بـ هل من غير أداة استفهام = ob.",
+      "ar": "عايز أعرف لو لازم أبدل في هانوفر."
+    },
+    {
+      "prompt": "Weißt du, _______ der Fahrkartenautomat steht?",
+      "options": [
+        "wo",
+        "ob",
+        "dass"
+      ],
+      "answer": 0,
+      "why": "سؤال عن مكان = wo.",
+      "ar": "تعرف ماكينة التذاكر فين؟"
+    },
+    {
+      "prompt": "Direkt: Wo ist der Bahnhof? - Indirekt: _______",
+      "options": [
+        "Können Sie mir sagen, wo der Bahnhof ist?",
+        "Können Sie mir sagen, wo ist der Bahnhof?",
+        "Können Sie mir sagen, ob der Bahnhof ist?"
+      ],
+      "answer": 0,
+      "why": "أداة الاستفهام تنزل رابط والفعل يروح الآخر.",
+      "ar": "ممكن تقولي محطة القطر فين؟"
+    },
+    {
+      "prompt": "Direkt: Kommt der Zug pünktlich? - Indirekt: _______",
+      "options": [
+        "Können Sie mir sagen, ob der Zug pünktlich kommt?",
+        "Können Sie mir sagen, wann der Zug pünktlich kommt?",
+        "Können Sie mir sagen, ob kommt der Zug pünktlich?"
+      ],
+      "answer": 0,
+      "why": "سؤال بـ هل ياخد ob والفعل في الآخر.",
+      "ar": "ممكن تقولي لو القطر هيجي في ميعاده؟"
+    },
+    {
+      "prompt": "Der Zug hat 20 Minuten _______.",
+      "options": [
+        "Verspätung",
+        "Abfahrt",
+        "Ankunft"
+      ],
+      "answer": 0,
+      "why": "التأخير = Verspätung.",
+      "ar": "القطر متأخر 20 دقيقة."
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١٢ من B1: السؤال غير المباشر (Indirekte Fragen) للطلب بأدب. حالتين: بأداة استفهام (wo/wann/auf welchem Gleis) أو بـ ob للأسئلة بـ هل. مع قاموس المحطة والقطارات كامل."
+  },
+  "grammar": [
+    {
+      "title": "الحالة الأولى: فيه أداة استفهام",
+      "rule": "المقدمة المهذبة + أداة الاستفهام كرابط + الفعل المصرف في آخر الجملة.",
+      "forms": [
+        "Können Sie mir sagen, wo ... ist?",
+        "Weißt du, wann ... abfährt?"
+      ],
+      "examples": [
+        {
+          "de": "Können Sie mir sagen, wo der Bahnhof ist?",
+          "ar": "ممكن تقولي محطة القطر فين؟"
+        }
+      ]
+    },
+    {
+      "title": "الحالة التانية: سؤال بـ هل = ob",
+      "rule": "لو السؤال الأصلي من غير أداة استفهام (أيوه/لأ)، نستخدم ob ونرمي الفعل في الآخر.",
+      "forms": [
+        "..., ob der Zug pünktlich kommt?"
+      ],
+      "examples": [
+        {
+          "de": "Ich möchte wissen, ob ich in Berlin umsteigen muss.",
+          "ar": "عايز أعرف لو لازم أبدل في برلين."
+        }
+      ]
+    },
+    {
+      "title": "المقدمات المهذبة",
+      "rule": "Können Sie mir sagen... وIch möchte wissen... وWeißt du... وIch frage mich... - كلها بتحوّل السؤال لجملة جانبية.",
+      "forms": [
+        "Können Sie mir sagen",
+        "Ich möchte wissen",
+        "Weißt du",
+        "Ich frage mich"
+      ],
+      "examples": [
+        {
+          "de": "Weißt du, wo der Fahrkartenautomat steht?",
+          "ar": "تعرف ماكينة التذاكر فين؟"
+        }
+      ]
+    },
+    {
+      "title": "فخ الفعل المنفصل",
+      "rule": "الفعل المنفصل في الجملة الجانبية بيلم نفسه ويروح الآخر كتلة واحدة: abfährt مش fährt ... ab.",
+      "forms": [
+        "wann der Zug abfährt"
+      ],
+      "examples": [
+        {
+          "de": "Können Sie mir sagen, auf welchem Gleis der ICE abfährt?",
+          "ar": "ممكن تقولي الـ ICE بيتحرك من أنهي مسار؟"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "Können Sie mir sagen,",
+          "wo der Bahnhof",
+          "ist?"
+        ],
+        "answer": "Können Sie mir sagen, wo der Bahnhof ist?",
+        "ar": "ممكن تقولي المحطة فين؟"
+      },
+      {
+        "tiles": [
+          "Können Sie mir sagen,",
+          "ob der Zug",
+          "pünktlich kommt?"
+        ],
+        "answer": "Können Sie mir sagen, ob der Zug pünktlich kommt?",
+        "ar": "ممكن تقولي لو القطر في ميعاده؟"
+      },
+      {
+        "tiles": [
+          "Ich",
+          "möchte wissen,",
+          "ob ich in Berlin",
+          "umsteigen muss."
+        ],
+        "answer": "Ich möchte wissen, ob ich in Berlin umsteigen muss.",
+        "ar": "عايز أعرف لو لازم أبدل في برلين."
+      },
+      {
+        "tiles": [
+          "Können Sie mir sagen,",
+          "auf welchem Gleis",
+          "der ICE abfährt?"
+        ],
+        "answer": "Können Sie mir sagen, auf welchem Gleis der ICE abfährt?",
+        "ar": "ممكن تقولي الـ ICE بيتحرك من أنهي مسار؟"
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Können Sie mir sagen, wo der Bahnhof ist?",
+          "Können Sie mir sagen, wo ist der Bahnhof?"
+        ],
+        "answer": 0,
+        "why": "في السؤال غير المباشر الفعل يروح الآخر.",
+        "ar": "ممكن تقولي المحطة فين؟"
+      },
+      {
+        "options": [
+          "Ich möchte wissen, ob ich in Berlin umsteigen muss.",
+          "Ich möchte wissen, dass ich in Berlin umsteigen muss."
+        ],
+        "answer": 0,
+        "why": "الشك (هل لازم أبدل؟) = ob؛ dass معناها إني متأكد.",
+        "ar": "عايز أعرف لو لازم أبدل في برلين."
+      },
+      {
+        "options": [
+          "Er sagte mir, dass der Zug 20 Minuten Verspätung hat.",
+          "Er sagte mir, dass der Zug hat 20 Minuten Verspätung."
+        ],
+        "answer": 0,
+        "why": "بعد dass الفعل في الآخر.",
+        "ar": "قالي إن القطر متأخر 20 دقيقة."
+      },
+      {
+        "options": [
+          "Ich frage mich, ob ich einen Sitzplatz reservieren muss.",
+          "Ich frage mich, ob ich muss einen Sitzplatz reservieren."
+        ],
+        "answer": 0,
+        "why": "بعد ob الفعل المصرف في الآخر بعد المصدر.",
+        "ar": "بتساءل لو لازم أحجز كرسي."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "هل يمكنك أن تخبرني، متى سيصل القطار القادم من برلين؟",
+        "de": "Können Sie mir sagen, wann der Zug aus Berlin ankommt?",
+        "audio": "audio/b1/s12/tr1.mp3"
+      },
+      {
+        "ar": "أنا أتساءل عما إذا كان يجب علي حجز مقعد قبل السفر.",
+        "de": "Ich frage mich, ob ich vor der Reise einen Sitzplatz reservieren muss.",
+        "audio": "audio/b1/s12/tr2.mp3"
+      },
+      {
+        "ar": "بعد أن وصلت إلى المحطة، سألت عن موعد المغادرة.",
+        "de": "Nachdem ich am Bahnhof angekommen war, habe ich nach der Abfahrtszeit gefragt.",
+        "audio": "audio/b1/s12/tr3.mp3"
+      },
+      {
+        "ar": "أنا أذهب إلى شباك التذاكر، لكي أحجز تذكرة لبرلين.",
+        "de": "Ich gehe zum Schalter, um eine Fahrkarte nach Berlin zu buchen.",
+        "audio": "audio/b1/s12/tr4.mp3"
+      }
+    ]
+  }
+}
