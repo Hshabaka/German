@@ -1,0 +1,250 @@
+{
+ "air-squats": {
+  "bytes": 188773,
+  "sha256": "60c34ffbb03edd2b65509c83960e2a7361b54c83e73178949336724fa355f5d4",
+  "parts": 2,
+  "dur": 16.4,
+  "orig_bytes": 2625236,
+  "orig_sha256": "4cef0aff0cd9fda595d75237e80f8ee7a67858fc425a29ff4d21527bf8c3d034"
+ },
+ "backward-arm-circle": {
+  "bytes": 123326,
+  "sha256": "14d98751f3a1f54edf645f871efd76b1c3aa55fb45373055be2f3f68ff7d2abc",
+  "parts": 1,
+  "dur": 15.7,
+  "orig_bytes": 2063000,
+  "orig_sha256": "16161857528229513dafaf9cd8ea6b0455fbc5827d2a545ddd6b91a828a2978e"
+ },
+ "bird-dog": {
+  "bytes": 263771,
+  "sha256": "39f6237f980cbd808ad07b91175bd955d01870d05b3b80976d812e26cacc4d06",
+  "parts": 2,
+  "dur": 22.7,
+  "orig_bytes": 3601347,
+  "orig_sha256": "3712e1258c1a92b9aa08b3df60eea831998d0e19d56a170837fcf3caad868b61"
+ },
+ "cat-cow": {
+  "bytes": 301138,
+  "sha256": "2e3f2d45fc2d18165e589b938ed0a06f3da0cc6de1e42002edbe1f05a55cffdd",
+  "parts": 3,
+  "dur": 33.2,
+  "orig_bytes": 4834543,
+  "orig_sha256": "bca2c818d1bc739d855088c9388ed3126462f0ba823db68129a8ea7585f82dcf"
+ },
+ "chest-doorway-stretch": {
+  "bytes": 158535,
+  "sha256": "0fdbc34262f4d53dbde6c34fd467e00eebfac39f3624e40007849dc1ae96e05a",
+  "parts": 2,
+  "dur": 19.1,
+  "orig_bytes": 2470002,
+  "orig_sha256": "c1b43ef3cdf2eafc28858014e579b41136a302f79fcb9f9bdecd7f9312c448d4"
+ },
+ "dead-bug": {
+  "bytes": 335405,
+  "sha256": "8170b342d75a08fba1f4d2017c4635071c7f0ba4190ea3f338a4e58ebdc7323b",
+  "parts": 3,
+  "dur": 34.6,
+  "orig_bytes": 5287143,
+  "orig_sha256": "b256265bf922f3be319fde9efc3ee3a940382823d83e5337b19ffa504a871d40"
+ },
+ "dumbbell-bent-over-reverse-fly": {
+  "bytes": 191435,
+  "sha256": "74ab5c5817755b88697ca3bbbfcfa36d8ea4eef3eac51088e4663470566d925c",
+  "parts": 2,
+  "dur": 19.4,
+  "orig_bytes": 2041966,
+  "orig_sha256": "977a07c31f0f2b3416a7226ccb22caa40ba6d8399a76031066c6370c8049d74a"
+ },
+ "dumbbell-bent-over-row": {
+  "bytes": 270040,
+  "sha256": "24a83a091ac6e8b84e08cdb77094945fece0bcfc983e708a169f89ea43eba9f8",
+  "parts": 2,
+  "dur": 20.4,
+  "orig_bytes": 3876581,
+  "orig_sha256": "8c3b02b176bd0ec507f1ba4fff3dc1c7e9b7b001368ecee7b438e8cb800dfbfc"
+ },
+ "dumbbell-bicep-curl": {
+  "bytes": 282892,
+  "sha256": "a353c24a949146374b5c9184d5bbf5b533399a1460cb301544a378d649af48e8",
+  "parts": 2,
+  "dur": 32.6,
+  "orig_bytes": 5143638,
+  "orig_sha256": "a43025cc1247c2dd488da7603397822d49ef49faf179457ca3b2fb9fd2b6d403"
+ },
+ "dumbbell-floor-press": {
+  "bytes": 180798,
+  "sha256": "a1acbee7c5dee07fbc210ff06a64dc96f25db97dd181d7f308e6602b00c873f2",
+  "parts": 2,
+  "dur": 14.1,
+  "orig_bytes": 2602035,
+  "orig_sha256": "5f9743b3910f8f63307a98f6df90992037a189a7a1c9e3d23726b18fd6f47b55"
+ },
+ "dumbbell-glute-bridge": {
+  "bytes": 156222,
+  "sha256": "00396dc60e578fe0ea7dc1e9a9bf5b66945a76c30326b548a9265c6ede0b6c70",
+  "parts": 2,
+  "dur": 16.9,
+  "orig_bytes": 2486547,
+  "orig_sha256": "a2b407bb19dad3f4bc217e713b78c35b2ad8d9d0cddabaebed145d9b4c6e510d"
+ },
+ "dumbbell-goblet-squat": {
+  "bytes": 208797,
+  "sha256": "55e78f8d309e0c3ea31f388d965d2b269d31a8345acc1dc77b078a22d22f72ca",
+  "parts": 2,
+  "dur": 18.8,
+  "orig_bytes": 2902251,
+  "orig_sha256": "c8f2e1c77f3c939d8d19eb1c908d25b0225003f7744544548ce249f2057ad9e3"
+ },
+ "dumbbell-lateral-raise": {
+  "bytes": 220225,
+  "sha256": "b5e7c369f622642c170d05ca84d1f0bb17519684dae12a150f948ed753dc225e",
+  "parts": 2,
+  "dur": 17.8,
+  "orig_bytes": 3084943,
+  "orig_sha256": "853222550dcdd1cefac1d1b5b6822e36f2ea6f90ec536d93231f45ca7361fdcf"
+ },
+ "dumbbell-lunge": {
+  "bytes": 264480,
+  "sha256": "db400ef01076c1540fc2fc09260c6423c822787a24b3ceaf3f5126167f497371",
+  "parts": 2,
+  "dur": 18.3,
+  "orig_bytes": 3452257,
+  "orig_sha256": "bbb43f32ef9936c855b953a7dfd910c6ba41002730ddb45ed266a6d91e52e568"
+ },
+ "dumbbell-romanian-deadlift": {
+  "bytes": 214249,
+  "sha256": "c64be08ce7cbf765596377b96996f94e4252c267901aedfc7215c8a0c005ce75",
+  "parts": 2,
+  "dur": 19.8,
+  "orig_bytes": 3162983,
+  "orig_sha256": "40a5e3dbe6dabcb8c2d05d92ff98ea5b17e00623e3e0ab3f49b1acfe7682aa34"
+ },
+ "dumbbell-shrug": {
+  "bytes": 115441,
+  "sha256": "6b8da82136f46acd5c2b4a2b83148563ffc0e8a427c18aaf55fdc5f88f6bd890",
+  "parts": 1,
+  "dur": 16.5,
+  "orig_bytes": 2258045,
+  "orig_sha256": "406715b4b34649a312997ebc1cdef59a46bf8688a1b47f0113e4602b8b74e5c8"
+ },
+ "dumbbell-superman": {
+  "bytes": 212183,
+  "sha256": "41ce9f778ec58564651350ccb198fcd7875e66600f1a3fbaaefadea4a42d602a",
+  "parts": 2,
+  "dur": 18.3,
+  "orig_bytes": 2865917,
+  "orig_sha256": "db1576a04e4e68917bd2c9d12b69ae5122c13abb06ccd4994634f3e62d22b8bd"
+ },
+ "dumbbell-thruster": {
+  "bytes": 154322,
+  "sha256": "8f04c03ee80853641935618a4efe0e1b6d2fb7cca481c1b3e035d38e8fc9f13b",
+  "parts": 2,
+  "dur": 12.9,
+  "orig_bytes": 1655109,
+  "orig_sha256": "a8c355931c9e4097154da34d542a9e17be4dd0ec7cd0ee63afbd94f21fb4dbf3"
+ },
+ "forward-arm-circle": {
+  "bytes": 133693,
+  "sha256": "423d953ee1b03eecef3d9ad63f9469151a63d6be111ccf9e47ee2f50155f3455",
+  "parts": 1,
+  "dur": 17.1,
+  "orig_bytes": 2214477,
+  "orig_sha256": "f89d41c9d8bcde650a78ce792e3943dd9b1284da802f3bce72aadff6b8588e7a"
+ },
+ "inchworm": {
+  "bytes": 236681,
+  "sha256": "855024b5d4f29baebfb6f82a3ad23b4440539bd4c04489e674544c86a2599ff2",
+  "parts": 2,
+  "dur": 18.0,
+  "orig_bytes": 3097288,
+  "orig_sha256": "f165997682c5e58167e5d5ae41841df3b6bb736e5e42087a93776a069c496709"
+ },
+ "knee-to-chest-stretch": {
+  "bytes": 144407,
+  "sha256": "c9fa76ed4a2746d33f5235a24a0e679d88b53c8d0775304675dcf7a9393252ac",
+  "parts": 1,
+  "dur": 16.8,
+  "orig_bytes": 2399984,
+  "orig_sha256": "caaca2a3f30ae20cdc68eaded6837ea108d1eafe66e94578bca4632b38f3165b"
+ },
+ "leg-swing": {
+  "bytes": 168762,
+  "sha256": "a698b12bc27319d5b6ac8eb99f279faa5d0aa3ac7d2a302c24db1e1e50e8f5ce",
+  "parts": 2,
+  "dur": 15.5,
+  "orig_bytes": 1891078,
+  "orig_sha256": "8b2157e9721c2e35001d8a08ca633c0d7efc4d1090b19eb1c8593b56b524d1b2"
+ },
+ "lunge-to-hamstring-stretch": {
+  "bytes": 934152,
+  "sha256": "5f0de68b3a4533e68ed4908d258c3cb9bf4bb7ac733f337336c9598b1c196608",
+  "parts": 7,
+  "dur": 68.0,
+  "orig_bytes": 11399600,
+  "orig_sha256": "65a885ebbf97e3698cdfba5a72a3aea59fe1e253a72c4c94179b54e3e58d42a2"
+ },
+ "plank": {
+  "bytes": 124849,
+  "sha256": "9da1e7619b0a87688458002a5ebf1abc1e97ff86689be67e0f41b061a05eb968",
+  "parts": 1,
+  "dur": 14.2,
+  "orig_bytes": 1986927,
+  "orig_sha256": "325780142193b5e0451f950005fae44973a2b05b5edcfbb888c913b442c2e0d1"
+ },
+ "reach-behind-and-open": {
+  "bytes": 127865,
+  "sha256": "7f98580728af63ee0dd583760a05610bea4cd25244a25629d96521ac43377242",
+  "parts": 1,
+  "dur": 17.2,
+  "orig_bytes": 2095874,
+  "orig_sha256": "ecb3f2ea3d5d56b18cddcceeee7e0e033be3faa3ff6eaaf0f0fb6e389db1a3c8"
+ },
+ "russian-twist": {
+  "bytes": 292298,
+  "sha256": "2d14433a3afa8ae3edf0b493a94458b3487757d87d98f5f5977c06a36339eb8e",
+  "parts": 2,
+  "dur": 18.8,
+  "orig_bytes": 3390162,
+  "orig_sha256": "51931f3bcc2bf011102c2bb8b56a6838f700ad36f1b62330a1a37049a46804d5"
+ },
+ "stance-jack": {
+  "bytes": 268361,
+  "sha256": "eba790dfb473d3ffb928118d2a860464d263c0a8a6a593d88e45bd7226ec519f",
+  "parts": 2,
+  "dur": 20.7,
+  "orig_bytes": 3940797,
+  "orig_sha256": "00dcce89804ae75ad92514874cb0276eac0e5ad32ca3c4487ce484158a8ca8de"
+ },
+ "standing-dumbbell-calf-raise": {
+  "bytes": 77175,
+  "sha256": "2f948f3b786d9ccdbc10d9ae1644b1a72c51f59b2ee80b07e7143cf5646a48df",
+  "parts": 1,
+  "dur": 16.3,
+  "orig_bytes": 2288075,
+  "orig_sha256": "06135cfe3c1697f2b31ee4ccf31577f6bba9577c8841de7873928069d7402433"
+ },
+ "standing-dumbbell-shoulder-press": {
+  "bytes": 145428,
+  "sha256": "da8e934ca8e6c35547026e209692bd2e1ff2a6ed119ec06dde7626986066ad2b",
+  "parts": 1,
+  "dur": 22.9,
+  "orig_bytes": 3241622,
+  "orig_sha256": "c42bc64d7e232a051bbd6a1348fa63d2c62c78de4dc5b8cb5e2851071c0ab228"
+ },
+ "standing-dumbbell-tricep-extension": {
+  "bytes": 79898,
+  "sha256": "4d548952c42604ed7ddf7aa2468ae363502d9688576c8d0b26aed31b5e9d5096",
+  "parts": 1,
+  "dur": 19.2,
+  "orig_bytes": 1542665,
+  "orig_sha256": "1074243e34407f2d5a2ccf98fa6ff7fcbdfa80c3d875f238319fda59bd300ee7"
+ },
+ "standing-hip-circle": {
+  "bytes": 139577,
+  "sha256": "60061b10bfb9dfb37a180ae8c37c42a34b1a6245a13e9ddff54dd36fb94aac0e",
+  "parts": 1,
+  "dur": 25.1,
+  "orig_bytes": 3373305,
+  "orig_sha256": "3b1a474f551a3d1eb54a4230a637f8ae9562113fb56c33e531f8ca4f15c6139f"
+ }
+}
