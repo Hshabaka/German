@@ -1,0 +1,628 @@
+{
+  "id": "rev",
+  "level": "b1",
+  "title": "B1 Review: Nominativ vs Akkusativ vs Dativ",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=m_4BqV0xBiA",
+    "backup": "Copied in Notion",
+    "note": "Review video 1 of 2 from the teacher's YouTube channel",
+    "open_url": "https://www.youtube.com/watch?v=m_4BqV0xBiA"
+  },
+  "vocab": [
+    {
+      "id": "der",
+      "label": "Masculine nouns (der)",
+      "words": [
+        {
+          "de": "Apfel",
+          "ar": "التفاحة",
+          "audio": "audio/b1/srev/vocab/01-apfel.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Tisch",
+          "ar": "الترابيزة",
+          "audio": "audio/b1/srev/vocab/02-tisch.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Hund",
+          "ar": "الكلب",
+          "audio": "audio/b1/srev/vocab/03-hund.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Computer",
+          "ar": "الكمبيوتر",
+          "audio": "audio/b1/srev/vocab/04-computer.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Stuhl",
+          "ar": "الكرسي",
+          "audio": "audio/b1/srev/vocab/05-stuhl.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Saft",
+          "ar": "العصير",
+          "audio": "audio/b1/srev/vocab/06-saft.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Kuchen",
+          "ar": "الكيك",
+          "audio": "audio/b1/srev/vocab/07-kuchen.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Ball",
+          "ar": "الكورة",
+          "audio": "audio/b1/srev/vocab/08-ball.mp3",
+          "article": "der"
+        }
+      ]
+    },
+    {
+      "id": "die",
+      "label": "Feminine nouns (die)",
+      "words": [
+        {
+          "de": "Torte",
+          "ar": "التورتة",
+          "audio": "audio/b1/srev/vocab/09-torte.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Jacke",
+          "ar": "الجاكيت",
+          "audio": "audio/b1/srev/vocab/10-jacke.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Flasche",
+          "ar": "الزجاجة",
+          "audio": "audio/b1/srev/vocab/11-flasche.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Uhr",
+          "ar": "الساعة",
+          "audio": "audio/b1/srev/vocab/12-uhr.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Brille",
+          "ar": "النظارة",
+          "audio": "audio/b1/srev/vocab/13-brille.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Gitarre",
+          "ar": "الجيتار",
+          "audio": "audio/b1/srev/vocab/14-gitarre.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Tür",
+          "ar": "الباب",
+          "audio": "audio/b1/srev/vocab/15-tuer.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Kamera",
+          "ar": "الكاميرا",
+          "audio": "audio/b1/srev/vocab/16-kamera.mp3",
+          "article": "die"
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "label": "More nouns from the final test",
+      "words": [
+        {
+          "de": "Pizza",
+          "ar": "البيتزا",
+          "audio": "audio/b1/srev/vocab/17-pizza.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Blume",
+          "ar": "الوردة",
+          "audio": "audio/b1/srev/vocab/18-blume.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Tasche",
+          "ar": "الشنطة",
+          "audio": "audio/b1/srev/vocab/19-tasche.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Freund",
+          "ar": "الصاحب",
+          "audio": "audio/b1/srev/vocab/20-freund.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Freundin",
+          "ar": "الصاحبة",
+          "audio": "audio/b1/srev/vocab/21-freundin.mp3",
+          "article": "die"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Der Apfel ist lecker.",
+      "ar": "التفاحة لذيذة.",
+      "audio": "audio/b1/srev/s01-der-apfel-ist-lecker.mp3"
+    },
+    {
+      "de": "Ich esse den Apfel.",
+      "ar": "أنا بأكل التفاحة.",
+      "audio": "audio/b1/srev/s02-ich-esse-den-apfel.mp3"
+    },
+    {
+      "de": "Ich gebe dem Hund das Essen.",
+      "ar": "أنا بدي الكلب الأكل.",
+      "audio": "audio/b1/srev/s03-ich-gebe-dem-hund-das-essen.mp3"
+    },
+    {
+      "de": "Hier ist ein Computer.",
+      "ar": "هنا في كمبيوتر.",
+      "audio": "audio/b1/srev/s04-hier-ist-ein-computer.mp3"
+    },
+    {
+      "de": "Ich kaufe einen Stuhl.",
+      "ar": "أنا بشتري كرسي.",
+      "audio": "audio/b1/srev/s05-ich-kaufe-einen-stuhl.mp3"
+    },
+    {
+      "de": "Das ist kein Saft.",
+      "ar": "ده مش عصير.",
+      "audio": "audio/b1/srev/s06-das-ist-kein-saft.mp3"
+    },
+    {
+      "de": "Ich esse keinen Kuchen.",
+      "ar": "أنا مش بأكل كيك.",
+      "audio": "audio/b1/srev/s07-ich-esse-keinen-kuchen.mp3"
+    },
+    {
+      "de": "Die Torte ist lecker.",
+      "ar": "التورتة لذيذة.",
+      "audio": "audio/b1/srev/s08-die-torte-ist-lecker.mp3"
+    },
+    {
+      "de": "Ich brauche die Jacke.",
+      "ar": "أنا محتاج الجاكيت.",
+      "audio": "audio/b1/srev/s09-ich-brauche-die-jacke.mp3"
+    },
+    {
+      "de": "Ich sehe keine Tür.",
+      "ar": "أنا مش شايف باب.",
+      "audio": "audio/b1/srev/s10-ich-sehe-keine-tuer.mp3"
+    },
+    {
+      "de": "Ich gebe dem Kuchen 5 Sterne.",
+      "ar": "أنا بدي الكيك 5 نجوم.",
+      "audio": "audio/b1/srev/s11-ich-gebe-dem-kuchen-5-sterne.mp3"
+    },
+    {
+      "de": "Ich gebe der Gitarre 5 Sterne.",
+      "ar": "أنا بدي الجيتار 5 نجوم.",
+      "audio": "audio/b1/srev/s12-ich-gebe-der-gitarre-5-sterne.mp3"
+    },
+    {
+      "de": "Ich gebe meinem Freund einen Apfel, weil der Apfel lecker ist.",
+      "ar": "أنا بدي لصاحبي تفاحة، لأن التفاحة لذيذة.",
+      "audio": "audio/b1/srev/s13-ich-gebe-meinem-freund-einen-apfel-weil-der-.mp3"
+    },
+    {
+      "de": "Ich gebe meiner Freundin keine Tasche, weil die Tasche teuer ist.",
+      "ar": "أنا مش بدي لصاحبتي شنطة، لأن الشنطة غالية.",
+      "audio": "audio/b1/srev/s14-ich-gebe-meiner-freundin-keine-tasche-weil-d.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Apfel",
+      "ar": "التفاحة",
+      "audio": "audio/b1/srev/vocab/01-apfel.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Tisch",
+      "ar": "الترابيزة",
+      "audio": "audio/b1/srev/vocab/02-tisch.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Hund",
+      "ar": "الكلب",
+      "audio": "audio/b1/srev/vocab/03-hund.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Computer",
+      "ar": "الكمبيوتر",
+      "audio": "audio/b1/srev/vocab/04-computer.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Stuhl",
+      "ar": "الكرسي",
+      "audio": "audio/b1/srev/vocab/05-stuhl.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Saft",
+      "ar": "العصير",
+      "audio": "audio/b1/srev/vocab/06-saft.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Kuchen",
+      "ar": "الكيك",
+      "audio": "audio/b1/srev/vocab/07-kuchen.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Ball",
+      "ar": "الكورة",
+      "audio": "audio/b1/srev/vocab/08-ball.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Torte",
+      "ar": "التورتة",
+      "audio": "audio/b1/srev/vocab/09-torte.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Jacke",
+      "ar": "الجاكيت",
+      "audio": "audio/b1/srev/vocab/10-jacke.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Flasche",
+      "ar": "الزجاجة",
+      "audio": "audio/b1/srev/vocab/11-flasche.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Uhr",
+      "ar": "الساعة",
+      "audio": "audio/b1/srev/vocab/12-uhr.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Brille",
+      "ar": "النظارة",
+      "audio": "audio/b1/srev/vocab/13-brille.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Gitarre",
+      "ar": "الجيتار",
+      "audio": "audio/b1/srev/vocab/14-gitarre.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Tür",
+      "ar": "الباب",
+      "audio": "audio/b1/srev/vocab/15-tuer.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Kamera",
+      "ar": "الكاميرا",
+      "audio": "audio/b1/srev/vocab/16-kamera.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Pizza",
+      "ar": "البيتزا",
+      "audio": "audio/b1/srev/vocab/17-pizza.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Blume",
+      "ar": "الوردة",
+      "audio": "audio/b1/srev/vocab/18-blume.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Tasche",
+      "ar": "الشنطة",
+      "audio": "audio/b1/srev/vocab/19-tasche.mp3",
+      "article": "die"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Ich trinke _______ Kaffee. (der Kaffee)",
+      "options": [
+        "den",
+        "der",
+        "dem"
+      ],
+      "answer": 0,
+      "why": "بعمل بيه فعل = أكوزاتيف مذكر = den.",
+      "ar": "أنا بشرب القهوة."
+    },
+    {
+      "prompt": "Ich gebe _______ Pizza 5 Sterne. (die Pizza)",
+      "options": [
+        "der",
+        "die",
+        "dem"
+      ],
+      "answer": 0,
+      "why": "لمصلحتها = داتيف مؤنث = der.",
+      "ar": "أنا بدي البيتزا 5 نجوم."
+    },
+    {
+      "prompt": "Hier ist _______ Tisch. (der Tisch)",
+      "options": [
+        "ein",
+        "einen",
+        "einem"
+      ],
+      "answer": 0,
+      "why": "وصف = نكرة مذكر فاعل = ein.",
+      "ar": "هنا في ترابيزة."
+    },
+    {
+      "prompt": "Ich brauche _______ Jacke. (die Jacke)",
+      "options": [
+        "die",
+        "der",
+        "den"
+      ],
+      "answer": 0,
+      "why": "المؤنث مبيتغيرش في الأكوزاتيف = die.",
+      "ar": "أنا محتاج الجاكيت."
+    },
+    {
+      "prompt": "Ich gebe _______ Hund das Essen. (der Hund)",
+      "options": [
+        "dem",
+        "den",
+        "der"
+      ],
+      "answer": 0,
+      "why": "لمصلحته = داتيف مذكر = dem.",
+      "ar": "أنا بدي الكلب الأكل."
+    },
+    {
+      "prompt": "Ich kaufe _______ Blume. (die Blume)",
+      "options": [
+        "eine",
+        "einer",
+        "einen"
+      ],
+      "answer": 0,
+      "why": "أكوزاتيف مؤنث = زي ما هي = eine.",
+      "ar": "أنا بشتري وردة."
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "مراجعة B1 الشاملة: الفرق بين Nominativ وAkkusativ وDativ بالتطبيق المكثف على 16 كلمة مذكرة ومؤنثة، بالمعرفة والنكرة والنفي والضمائر، واختبار نهائي."
+  },
+  "grammar": [
+    {
+      "title": "القاعدة الأساسية",
+      "rule": "بوصفه = Nominativ، بعمل بيه حاجة = Akkusativ، بعمل لمصلحته = Dativ.",
+      "forms": [
+        "Der Apfel ist lecker.",
+        "Ich esse den Apfel.",
+        "Ich gebe dem Apfel 5 Sterne."
+      ],
+      "examples": [
+        {
+          "de": "Ich gebe dem Hund das Essen.",
+          "ar": "أنا بدي الكلب الأكل."
+        }
+      ]
+    },
+    {
+      "title": "المذكر بيتغير كله",
+      "rule": "der-den-dem، ein-einen-einem، kein-keinen-keinem، er-ihn-ihm.",
+      "forms": [
+        "der / den / dem",
+        "ein / einen / einem",
+        "kein / keinen / keinem",
+        "er / ihn / ihm"
+      ],
+      "examples": [
+        {
+          "de": "Ich kaufe einen Stuhl.",
+          "ar": "أنا بشتري كرسي."
+        }
+      ]
+    },
+    {
+      "title": "المؤنث الثابت",
+      "rule": "المؤنث مبيتغيرش في الأكوزاتيف خالص، بيتغير في الداتيف بس: die-die-der، eine-eine-einer، sie-sie-ihr.",
+      "forms": [
+        "die / die / der",
+        "eine / eine / einer",
+        "sie / sie / ihr"
+      ],
+      "examples": [
+        {
+          "de": "Ich gebe der Gitarre 5 Sterne.",
+          "ar": "أنا بدي الجيتار 5 نجوم."
+        }
+      ]
+    },
+    {
+      "title": "النفي kein",
+      "rule": "kein بيتصرف زي ein بالظبط: kein في الفاعل، keinen في المفعول المذكر، keinem/keiner في الداتيف.",
+      "forms": [
+        "Das ist kein Saft.",
+        "Ich esse keinen Kuchen.",
+        "Ich gebe keiner Uhr 5 Sterne."
+      ],
+      "examples": [
+        {
+          "de": "Ich sehe keine Tür.",
+          "ar": "أنا مش شايف باب."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "gebe",
+          "dem Hund",
+          "Ich",
+          "das Essen."
+        ],
+        "answer": "Ich gebe dem Hund das Essen.",
+        "ar": "أنا بدي الكلب الأكل."
+      },
+      {
+        "tiles": [
+          "esse",
+          "keinen Kuchen.",
+          "Ich"
+        ],
+        "answer": "Ich esse keinen Kuchen.",
+        "ar": "أنا مش بأكل كيك."
+      },
+      {
+        "tiles": [
+          "brauche",
+          "die Jacke.",
+          "Ich"
+        ],
+        "answer": "Ich brauche die Jacke.",
+        "ar": "أنا محتاج الجاكيت."
+      },
+      {
+        "tiles": [
+          "gebe",
+          "meinem Freund",
+          "Ich",
+          "einen Apfel."
+        ],
+        "answer": "Ich gebe meinem Freund einen Apfel.",
+        "ar": "أنا بدي لصاحبي تفاحة."
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Ich esse den Apfel.",
+          "Ich esse der Apfel."
+        ],
+        "answer": 0,
+        "why": "مذكر في المفعول = den مش der.",
+        "ar": "أنا بأكل التفاحة."
+      },
+      {
+        "options": [
+          "Ich brauche die Jacke.",
+          "Ich brauche der Jacke."
+        ],
+        "answer": 0,
+        "why": "المؤنث في المفعول ثابت = die.",
+        "ar": "أنا محتاج الجاكيت."
+      },
+      {
+        "options": [
+          "Ich gebe dem Hund das Essen.",
+          "Ich gebe den Hund das Essen."
+        ],
+        "answer": 0,
+        "why": "لمصلحته = dem مش den.",
+        "ar": "أنا بدي الكلب الأكل."
+      },
+      {
+        "options": [
+          "Ich esse keinen Apfel.",
+          "Ich esse kein Apfel."
+        ],
+        "answer": 0,
+        "why": "نفي مذكر في المفعول = keinen.",
+        "ar": "أنا مش بأكل تفاحة."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "التفاحة لذيذة.",
+        "de": "Der Apfel ist lecker.",
+        "audio": "audio/b1/srev/tr1.mp3"
+      },
+      {
+        "ar": "أنا بأكل التفاحة.",
+        "de": "Ich esse den Apfel.",
+        "audio": "audio/b1/srev/tr2.mp3"
+      },
+      {
+        "ar": "أنا بدي الكلب الأكل.",
+        "de": "Ich gebe dem Hund das Essen.",
+        "audio": "audio/b1/srev/tr3.mp3"
+      },
+      {
+        "ar": "أنا بدي لصاحبي تفاحة، لأن التفاحة لذيذة.",
+        "de": "Ich gebe meinem Freund einen Apfel, weil der Apfel lecker ist.",
+        "audio": "audio/b1/srev/tr4.mp3"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "provider": "youtube",
+      "url": "https://www.youtube.com/watch?v=m_4BqV0xBiA",
+      "backup": "Copied in Notion",
+      "note": "Review video 1 of 2 from the teacher's YouTube channel",
+      "open_url": "https://www.youtube.com/watch?v=m_4BqV0xBiA"
+    },
+    {
+      "provider": "youtube",
+      "url": "https://www.youtube.com/watch?v=qAB1dWpJiqk",
+      "backup": "Copied in Notion",
+      "note": "Review video 2 of 2 from the teacher's YouTube channel (same Notion row)",
+      "open_url": "https://www.youtube.com/watch?v=qAB1dWpJiqk"
+    }
+  ]
+}
