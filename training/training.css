@@ -36,3 +36,10 @@ html.sn-dark .tx-num{background:#e2e8f0;color:#0f172a}
 .tx-lang{display:flex;justify-content:flex-end;margin:0 0 6px;direction:ltr}
 .tx-lang button{font:inherit;font-size:13px;padding:4px 12px;border:1px solid #cbd5e1;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
 html.sn-dark .tx-lang button{border-color:#334155}
+
+.tx-dose{font-size:14px;font-weight:700;white-space:nowrap}
+.tx-sec{font-size:13px;font-weight:600;opacity:.7;margin:14px 0 8px;text-transform:none}
+.tx-info{margin:8px 0 0;font-size:13px}
+.tx-info summary{cursor:pointer;opacity:.7;font-size:12px;list-style:none}
+.tx-info summary::-webkit-details-marker{display:none}
+.tx-info p{margin:6px 0 0;line-height:1.5}
