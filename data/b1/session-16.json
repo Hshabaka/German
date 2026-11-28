@@ -1,0 +1,661 @@
+{
+  "id": "16",
+  "level": "b1",
+  "title": "Episode 16: Adjectives without an article (Nullartikel)",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=TIle93r6ol0",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel",
+    "open_url": "https://www.youtube.com/watch?v=TIle93r6ol0"
+  },
+  "vocab": [
+    {
+      "id": "materials",
+      "label": "Uncountable materials and drinks",
+      "words": [
+        {
+          "de": "Kaffee",
+          "ar": "القهوة",
+          "audio": "audio/b1/s16/vocab/01-kaffee.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Tee",
+          "ar": "الشاي",
+          "audio": "audio/b1/s16/vocab/02-tee.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Wasser",
+          "ar": "الماية",
+          "audio": "audio/b1/s16/vocab/03-wasser.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Milch",
+          "ar": "اللبن",
+          "audio": "audio/b1/s16/vocab/04-milch.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Käse",
+          "ar": "الجبنة",
+          "audio": "audio/b1/s16/vocab/05-kaese.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Wolle",
+          "ar": "الصوف",
+          "audio": "audio/b1/s16/vocab/06-wolle.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Holz",
+          "ar": "الخشب",
+          "audio": "audio/b1/s16/vocab/07-holz.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Gold",
+          "ar": "الدهب",
+          "audio": "audio/b1/s16/vocab/08-gold.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Silber",
+          "ar": "الفضة",
+          "audio": "audio/b1/s16/vocab/09-silber.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Mehl",
+          "ar": "الدقيق",
+          "audio": "audio/b1/s16/vocab/10-mehl.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Glas",
+          "ar": "الزجاج",
+          "audio": "audio/b1/s16/vocab/11-glas.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Zitrone",
+          "ar": "الليمون",
+          "audio": "audio/b1/s16/vocab/12-zitrone.mp3",
+          "article": "die"
+        }
+      ]
+    },
+    {
+      "id": "things",
+      "label": "Everyday nouns from the exercises",
+      "words": [
+        {
+          "de": "Wetter",
+          "ar": "الجو",
+          "audio": "audio/b1/s16/vocab/13-wetter.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Obst",
+          "ar": "الفاكهة",
+          "audio": "audio/b1/s16/vocab/14-obst.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Gemüse",
+          "ar": "الخضار",
+          "audio": "audio/b1/s16/vocab/15-gemuese.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Appetit",
+          "ar": "الشهية",
+          "audio": "audio/b1/s16/vocab/16-appetit.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Stimme",
+          "ar": "الصوت",
+          "audio": "audio/b1/s16/vocab/17-stimme.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Kopfschmerzen",
+          "ar": "الصداع",
+          "audio": "audio/b1/s16/vocab/18-kopfschmerzen.mp3",
+          "article": "die (Plural)"
+        },
+        {
+          "de": "Motor",
+          "ar": "الموتور",
+          "audio": "audio/b1/s16/vocab/19-motor.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Handy",
+          "ar": "الموبايل",
+          "audio": "audio/b1/s16/vocab/20-handy.mp3",
+          "article": "das"
+        }
+      ]
+    },
+    {
+      "id": "adj",
+      "label": "Adjectives",
+      "words": [
+        {
+          "de": "heiß",
+          "ar": "سخن",
+          "audio": "audio/b1/s16/vocab/21-heiss.mp3"
+        },
+        {
+          "de": "kalt",
+          "ar": "ساقع",
+          "audio": "audio/b1/s16/vocab/22-kalt.mp3"
+        },
+        {
+          "de": "frisch",
+          "ar": "طازج",
+          "audio": "audio/b1/s16/vocab/23-frisch.mp3"
+        },
+        {
+          "de": "weich",
+          "ar": "ناعم",
+          "audio": "audio/b1/s16/vocab/24-weich.mp3"
+        },
+        {
+          "de": "massiv",
+          "ar": "مصمت",
+          "audio": "audio/b1/s16/vocab/25-massiv.mp3"
+        },
+        {
+          "de": "rein",
+          "ar": "نقي / خالص",
+          "audio": "audio/b1/s16/vocab/26-rein.mp3"
+        },
+        {
+          "de": "echt",
+          "ar": "أصلي",
+          "audio": "audio/b1/s16/vocab/27-echt.mp3"
+        },
+        {
+          "de": "leise",
+          "ar": "هادي",
+          "audio": "audio/b1/s16/vocab/28-leise.mp3"
+        },
+        {
+          "de": "stark",
+          "ar": "قوي / تقيل",
+          "audio": "audio/b1/s16/vocab/29-stark.mp3"
+        },
+        {
+          "de": "schlecht",
+          "ar": "وحش",
+          "audio": "audio/b1/s16/vocab/30-schlecht.mp3"
+        },
+        {
+          "de": "nett",
+          "ar": "لطيف",
+          "audio": "audio/b1/s16/vocab/31-nett.mp3"
+        },
+        {
+          "de": "lecker",
+          "ar": "لذيذ",
+          "audio": "audio/b1/s16/vocab/32-lecker.mp3"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Am Morgen trinke ich immer heißen schwarzen Tee.",
+      "ar": "الصبح بشرب دايمًا شاي أسود سخن.",
+      "audio": "audio/b1/s16/s01-am-morgen-trinke-ich-immer-heissen-schwarzen.mp3"
+    },
+    {
+      "de": "Wir haben heute schlechtes Wetter, deshalb bleiben wir zu Hause.",
+      "ar": "الجو وحش النهارده، عشان كده قاعدين في البيت.",
+      "audio": "audio/b1/s16/s02-wir-haben-heute-schlechtes-wetter-deshalb-bl.mp3"
+    },
+    {
+      "de": "In Italien isst man oft Pizza mit frischem Käse und grünem Basilikum.",
+      "ar": "في إيطاليا بياكلوا بيتزا بجبنة طازجة وريحان أخضر.",
+      "audio": "audio/b1/s16/s03-in-italien-isst-man-oft-pizza-mit-frischem-k.mp3"
+    },
+    {
+      "de": "Ich trage im Winter gern Pullover aus weicher Wolle.",
+      "ar": "في الشتا بحب ألبس بلوفرات من صوف ناعم.",
+      "audio": "audio/b1/s16/s04-ich-trage-im-winter-gern-pullover-aus-weiche.mp3"
+    },
+    {
+      "de": "Auf dem Markt kaufe ich frisches Obst und leckeres Gemüse.",
+      "ar": "في السوق بشتري فاكهة طازجة وخضار لذيذ.",
+      "audio": "audio/b1/s16/s05-auf-dem-markt-kaufe-ich-frisches-obst-und-le.mp3"
+    },
+    {
+      "de": "Die Möbel im Wohnzimmer sind aus massivem Holz.",
+      "ar": "أثاث الصالون مصنوع من خشب مصمت.",
+      "audio": "audio/b1/s16/s06-die-moebel-im-wohnzimmer-sind-aus-massivem-h.mp3"
+    },
+    {
+      "de": "Wir wünschen euch guten Appetit!",
+      "ar": "بالهنا والشفا!",
+      "audio": "audio/b1/s16/s07-wir-wuenschen-euch-guten-appetit.mp3"
+    },
+    {
+      "de": "Gestern habe ich mit netten Leuten auf der Party gesprochen.",
+      "ar": "إمبارح اتكلمت مع ناس لطيفة في الحفلة.",
+      "audio": "audio/b1/s16/s08-gestern-habe-ich-mit-netten-leuten-auf-der-p.mp3"
+    },
+    {
+      "de": "Für diesen Kuchen brauchen wir kalte Milch und weißes Mehl.",
+      "ar": "للكيكة دي محتاجين لبن ساقع ودقيق أبيض.",
+      "audio": "audio/b1/s16/s09-fuer-diesen-kuchen-brauchen-wir-kalte-milch-.mp3"
+    },
+    {
+      "de": "Mein Onkel trinkt lieber starken Kaffee als kaltes Wasser.",
+      "ar": "عمي بيفضل القهوة التقيلة على الماية الساقعة.",
+      "audio": "audio/b1/s16/s10-mein-onkel-trinkt-lieber-starken-kaffee-als-.mp3"
+    },
+    {
+      "de": "In der Bibliothek darf man nur mit leiser Stimme sprechen.",
+      "ar": "في المكتبة ممنوع تتكلم إلا بصوت هادي.",
+      "audio": "audio/b1/s16/s11-in-der-bibliothek-darf-man-nur-mit-leiser-st.mp3"
+    },
+    {
+      "de": "Ich habe heute starke Kopfschmerzen.",
+      "ar": "عندي النهارده صداع قوي.",
+      "audio": "audio/b1/s16/s12-ich-habe-heute-starke-kopfschmerzen.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Kaffee",
+      "ar": "القهوة",
+      "audio": "audio/b1/s16/vocab/01-kaffee.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Tee",
+      "ar": "الشاي",
+      "audio": "audio/b1/s16/vocab/02-tee.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Wasser",
+      "ar": "الماية",
+      "audio": "audio/b1/s16/vocab/03-wasser.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Milch",
+      "ar": "اللبن",
+      "audio": "audio/b1/s16/vocab/04-milch.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Käse",
+      "ar": "الجبنة",
+      "audio": "audio/b1/s16/vocab/05-kaese.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Wolle",
+      "ar": "الصوف",
+      "audio": "audio/b1/s16/vocab/06-wolle.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Holz",
+      "ar": "الخشب",
+      "audio": "audio/b1/s16/vocab/07-holz.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Gold",
+      "ar": "الدهب",
+      "audio": "audio/b1/s16/vocab/08-gold.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Silber",
+      "ar": "الفضة",
+      "audio": "audio/b1/s16/vocab/09-silber.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Mehl",
+      "ar": "الدقيق",
+      "audio": "audio/b1/s16/vocab/10-mehl.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Glas",
+      "ar": "الزجاج",
+      "audio": "audio/b1/s16/vocab/11-glas.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Zitrone",
+      "ar": "الليمون",
+      "audio": "audio/b1/s16/vocab/12-zitrone.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Wetter",
+      "ar": "الجو",
+      "audio": "audio/b1/s16/vocab/13-wetter.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Obst",
+      "ar": "الفاكهة",
+      "audio": "audio/b1/s16/vocab/14-obst.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Gemüse",
+      "ar": "الخضار",
+      "audio": "audio/b1/s16/vocab/15-gemuese.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Appetit",
+      "ar": "الشهية",
+      "audio": "audio/b1/s16/vocab/16-appetit.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Stimme",
+      "ar": "الصوت",
+      "audio": "audio/b1/s16/vocab/17-stimme.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Kopfschmerzen",
+      "ar": "الصداع",
+      "audio": "audio/b1/s16/vocab/18-kopfschmerzen.mp3",
+      "article": "die (Plural)"
+    },
+    {
+      "de": "Motor",
+      "ar": "الموتور",
+      "audio": "audio/b1/s16/vocab/19-motor.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Handy",
+      "ar": "الموبايل",
+      "audio": "audio/b1/s16/vocab/20-handy.mp3",
+      "article": "das"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Wir wünschen euch _______ (gut) Appetit!",
+      "options": [
+        "guten",
+        "guter",
+        "gutes"
+      ],
+      "answer": 0,
+      "why": "Appetit مذكر في المفعول بدون أداة = en (زي den).",
+      "ar": "بالهنا والشفا!"
+    },
+    {
+      "prompt": "Ich kenne viele _______ (nett) Leute.",
+      "options": [
+        "nette",
+        "netten",
+        "nettes"
+      ],
+      "answer": 0,
+      "why": "viele هواء! الجمع في المفعول بدون أداة = e.",
+      "ar": "بعرف ناس لطيفة كتير."
+    },
+    {
+      "prompt": "Die Möbel sind aus _______ (massiv) Holz.",
+      "options": [
+        "massivem",
+        "massives",
+        "massiver"
+      ],
+      "answer": 0,
+      "why": "محايد داتيف بدون أداة = em (زي dem).",
+      "ar": "الأثاث من خشب مصمت."
+    },
+    {
+      "prompt": "Mein Onkel trinkt lieber _______ (stark) Kaffee.",
+      "options": [
+        "starken",
+        "starker",
+        "starkem"
+      ],
+      "answer": 0,
+      "why": "مذكر في المفعول بدون أداة = en.",
+      "ar": "عمي بيفضل القهوة التقيلة."
+    },
+    {
+      "prompt": "In der Bibliothek spricht man nur mit _______ (leise) Stimme.",
+      "options": [
+        "leiser",
+        "leisem",
+        "leise"
+      ],
+      "answer": 0,
+      "why": "مؤنث داتيف بدون أداة = er (زي der).",
+      "ar": "في المكتبة بصوت هادي بس."
+    },
+    {
+      "prompt": "_______ (Lieb) Grüße aus Berlin!",
+      "options": [
+        "Liebe",
+        "Lieben",
+        "Lieber"
+      ],
+      "answer": 0,
+      "why": "جمع فاعل/مفعول بدون أداة = e (زي die).",
+      "ar": "تحياتي من برلين!"
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١٦ من B1: تصريف الصفات بدون أداة مع الأشياء اللي ميتعدش والجمع النكرة. الصفة بتلبس نهاية أداة التعريف، وفخ viele والأرقام، وسر التحيات Guten Tag."
+  },
+  "grammar": [
+    {
+      "title": "الشفرة السحرية",
+      "rule": "مفيش أداة تحمل النهاية، فالصفة بتغش نهاية أداة التعريف الأصلية: der-er، das-es، die-e، den-en، dem-em.",
+      "forms": [
+        "heißer Kaffee (der)",
+        "kaltes Wasser (das)",
+        "frische Milch (die)",
+        "heißen Kaffee (den)",
+        "mit heißem Kaffee (dem)"
+      ],
+      "examples": [
+        {
+          "de": "Am Morgen trinke ich immer heißen schwarzen Tee.",
+          "ar": "الصبح بشرب شاي أسود سخن."
+        }
+      ]
+    },
+    {
+      "title": "امتى بنحذف الأداة؟",
+      "rule": "مع اللي ميتعدش (سوائل وخامات: قهوة، ماية، صوف، دهب) والجمع النكرة (حقائب، ناس).",
+      "forms": [
+        "frisches Obst",
+        "schöne Taschen"
+      ],
+      "examples": [
+        {
+          "de": "Auf dem Markt kaufe ich frisches Obst.",
+          "ar": "في السوق بشتري فاكهة طازجة."
+        }
+      ]
+    },
+    {
+      "title": "فك شفرة التحيات",
+      "rule": "Guten Tag (مذكر مفعول)، Schönes Wochenende (محايد مفعول)، Mit freundlichen Grüßen (جمع داتيف بعد mit).",
+      "forms": [
+        "Guten Tag!",
+        "Schönes Wochenende!",
+        "Mit freundlichen Grüßen"
+      ],
+      "examples": [
+        {
+          "de": "Wir wünschen euch guten Appetit!",
+          "ar": "بالهنا والشفا!"
+        }
+      ]
+    },
+    {
+      "title": "فخ الكلمات الوهمية",
+      "rule": "الأرقام وviele وeinige وmehrere = هواء! عاملها كأنها مش موجودة: الجمع ياخد e مش en.",
+      "forms": [
+        "zwei neue Autos",
+        "viele nette Leute"
+      ],
+      "examples": [
+        {
+          "de": "Ich kenne viele nette Leute.",
+          "ar": "بعرف ناس لطيفة كتير."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "trinke",
+          "Am Morgen",
+          "ich",
+          "immer heißen schwarzen Tee."
+        ],
+        "answer": "Am Morgen trinke ich immer heißen schwarzen Tee.",
+        "ar": "الصبح بشرب شاي أسود سخن."
+      },
+      {
+        "tiles": [
+          "haben",
+          "heute schlechtes Wetter.",
+          "Wir"
+        ],
+        "answer": "Wir haben heute schlechtes Wetter.",
+        "ar": "الجو وحش النهارده."
+      },
+      {
+        "tiles": [
+          "Auf dem Markt",
+          "kaufe",
+          "ich",
+          "frisches Obst."
+        ],
+        "answer": "Auf dem Markt kaufe ich frisches Obst.",
+        "ar": "في السوق بشتري فاكهة طازجة."
+      },
+      {
+        "tiles": [
+          "wünschen",
+          "euch guten Appetit!",
+          "Wir"
+        ],
+        "answer": "Wir wünschen euch guten Appetit!",
+        "ar": "بالهنا والشفا!"
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Ich trinke gerne heißen Tee mit frischer Zitrone.",
+          "Ich trinke gerne heißen Tee mit frischen Zitrone."
+        ],
+        "answer": 0,
+        "why": "مؤنث داتيف بدون أداة = er: frischer.",
+        "ar": "بحب أشرب شاي سخن بالليمون الطازج."
+      },
+      {
+        "options": [
+          "Sie hat viele nette Freunde in Deutschland.",
+          "Sie hat viele netten Freunde in Deutschland."
+        ],
+        "answer": 0,
+        "why": "viele هواء، الصفة تاخد e مش en.",
+        "ar": "عندها صحاب لطيفة كتير في ألمانيا."
+      },
+      {
+        "options": [
+          "Ich wünsche dir einen schönen Tag!",
+          "Ich wünsche dir ein schöner Tag!"
+        ],
+        "answer": 0,
+        "why": "Tag مذكر مفعول = einen schönen.",
+        "ar": "أتمنى لك يوم سعيد!"
+      },
+      {
+        "options": [
+          "Das ist eine Kette aus echtem Silber.",
+          "Das ist eine Kette aus echter Silber."
+        ],
+        "answer": 0,
+        "why": "محايد داتيف بدون أداة = em: echtem.",
+        "ar": "دي سلسلة من فضة أصلية."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "بشرب شاي سخن بليمون طازج.",
+        "de": "Ich trinke heißen Tee mit frischer Zitrone.",
+        "audio": "audio/b1/s16/tr1.mp3"
+      },
+      {
+        "ar": "الجو وحش النهارده، عشان كده قاعدين في البيت.",
+        "de": "Wir haben heute schlechtes Wetter, deshalb bleiben wir zu Hause.",
+        "audio": "audio/b1/s16/tr2.mp3"
+      },
+      {
+        "ar": "بالهنا والشفا!",
+        "de": "Wir wünschen euch guten Appetit!",
+        "audio": "audio/b1/s16/tr3.mp3"
+      },
+      {
+        "ar": "عمي بيفضل القهوة التقيلة على الماية الساقعة.",
+        "de": "Mein Onkel trinkt lieber starken Kaffee als kaltes Wasser.",
+        "audio": "audio/b1/s16/tr4.mp3"
+      }
+    ]
+  }
+}
