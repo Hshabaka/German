@@ -1,8 +1,18 @@
 (function () {
-  var TOTAL = 28, KEY = 'german-site.lang';
+  var KEY = 'german-site.lang';
+  var LEVELS = {
+    a1: { code: 'A1', sessions: [], exam: '28' },
+    a2: { code: 'A2', sessions: ['1', '2', '3', '4', '5', '6', '8', '10', '11', '12', '13', '14', '15', 'rev'] },
+    b1: { code: 'B1', sessions: ['1', '2', '3', '4', '5', '5p2', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15a', '15b', '15c', '16', '17', '18', 'rev'] }
+  };
+  for (var i = 1; i <= 28; i++) LEVELS.a1.sessions.push(String(i));
+  function lvOf(l) { return LEVELS[l] || LEVELS.a1; }
+  function pad2(s) { return /^\d+$/.test(s) && s.length < 2 ? '0' + s : s; }
+  function sdir(sid) { return 's' + pad2(sid); }
+  function slabel(sid) { return sid === 'rev' ? 'Review' : 'S' + pad2(sid); }
   var T = {
-    en: { home: 'Home', learning: 'Learning', deutsch: 'Deutsch', level: 'Level', lessons: 'Lessons', playlist: 'Playlist', files: 'PDF files', prev: 'Previous', next: 'Next', exam: 'Exam practice', soon: 'not available yet', menu: 'Menu', lock: 'Lock', upd: 'Refresh site', lang: 'العربية', langA: 'Switch to Arabic', n28: '28 lessons', theme: 'Dark theme', zoom: 'Zoom', langRow: 'Language', zin: 'Zoom in', zout: 'Zoom out', site: 'Site navigation' },
-    ar: { home: 'الرئيسية', learning: 'التعلّم', deutsch: 'Deutsch', level: 'المستوى', lessons: 'قايمة الدروس', playlist: 'بلاي ليست', files: 'ملفات PDF', prev: 'السابق', next: 'التالي', exam: 'تدريب الامتحان', soon: 'لسه ما اتضافش', menu: 'القائمة', lock: 'قفل', upd: 'تحديث الموقع', lang: 'EN', langA: 'التبديل للإنجليزي', n28: '28 درس', theme: 'الوضع الداكن', zoom: 'تكبير', langRow: 'اللغة', zin: 'تكبير', zout: 'تصغير', site: 'التنقل في الموقع' }
+    en: { home: 'Home', learning: 'Learning', deutsch: 'Deutsch', level: 'Level', lessons: 'Lessons', playlist: 'Playlist', files: 'PDF files', prev: 'Previous', next: 'Next', exam: 'Exam practice', soon: 'not available yet', training: 'Training', menu: 'Menu', lock: 'Lock', upd: 'Refresh site', lang: 'العربية', langA: 'Switch to Arabic', n28: '28 lessons', theme: 'Dark theme', zoom: 'Zoom', langRow: 'Language', zin: 'Zoom in', zout: 'Zoom out', site: 'Site navigation' },
+    ar: { home: 'الرئيسية', learning: 'التعلّم', deutsch: 'Deutsch', level: 'المستوى', lessons: 'قايمة الدروس', playlist: 'بلاي ليست', files: 'ملفات PDF', prev: 'السابق', next: 'التالي', exam: 'تدريب الامتحان', soon: 'لسه ما اتضافش', training: 'التمرين', menu: 'القائمة', lock: 'قفل', upd: 'تحديث الموقع', lang: 'EN', langA: 'التبديل للإنجليزي', n28: '28 درس', theme: 'الوضع الداكن', zoom: 'تكبير', langRow: 'اللغة', zin: 'تكبير', zout: 'تصغير', site: 'التنقل في الموقع' }
   };
   var I = {
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -23,17 +33,17 @@
   var L = getLang();
   function page() {
     var p = location.pathname, m;
-    if (/\/a1\/s28\/exam\/?(index\.html)?$/.test(p)) return { kind: 'exam' };
-    if (/\/a1\/files\/?(index\.html)?$/.test(p)) return { kind: 'files' };
-    if (/\/a1\/playlist\/?(index\.html)?$/.test(p)) return { kind: 'playlist' };
-    if ((m = p.match(/\/a1\/s(\d\d)\/?(index\.html)?$/))) return { kind: 'lesson', n: parseInt(m[1], 10) };
-    if (/\/a1\/(index\.html)?$/.test(p)) return { kind: 'list' };
+    if (/\/a1\/s28\/exam\/?(index\.html)?$/.test(p)) return { kind: 'exam', level: 'a1' };
+    if ((m = p.match(/\/(a1|a2|b1)\/(files|playlist)\/?(index\.html)?$/))) return { kind: m[2], level: m[1] };
+    if ((m = p.match(/\/(a1|a2|b1)\/s([0-9a-z]+)\/?(index\.html)?$/))) { var sid = m[2]; if (/^\d+$/.test(sid)) sid = String(parseInt(sid, 10)); return { kind: 'lesson', level: m[1], sid: sid }; }
+    if ((m = p.match(/\/(a1|a2|b1)\/(index\.html)?$/))) return { kind: 'list', level: m[1] };
     if (/\/learning\/deutsch\/?(index\.html)?$/.test(p)) return { kind: 'deutsch' };
     if (/\/learning\/?(index\.html)?$/.test(p)) return { kind: 'learning' };
     return { kind: 'home' };
   }
   var PG = page(), HUB = /^(home|learning|deutsch)$/.test(PG.kind);
-  function href(n) { return 'a1/s' + (n < 10 ? '0' : '') + n + '/'; }
+  var LV = lvOf(PG.level);
+  function href(sid) { return PG.level + '/' + sdir(sid) + '/'; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function a(h, t, cls) { var e = el('a', cls, t); e.href = h; return e; }
   function dir() { return L === 'ar' ? 'rtl' : 'ltr'; }
@@ -43,8 +53,8 @@
   function title() {
     var t = T[L], k = PG.kind, s = '';
     if (k === 'home') s = t.home; else if (k === 'learning') s = t.learning; else if (k === 'deutsch') s = t.deutsch;
-    else if (k === 'lesson') s = 'A1 · S' + (PG.n < 10 ? '0' : '') + PG.n; else if (k === 'list') s = 'A1 · ' + t.lessons;
-    else if (k === 'playlist') s = 'A1 · ' + t.playlist; else if (k === 'files') s = 'A1 · ' + t.files; else s = 'A1 · S28 · ' + t.exam;
+    else if (k === 'lesson') s = LV.code + ' · ' + slabel(PG.sid); else if (k === 'list') s = LV.code + ' · ' + t.lessons;
+    else if (k === 'playlist') s = LV.code + ' · ' + t.playlist; else if (k === 'files') s = LV.code + ' · ' + t.files; else s = 'A1 · S28 · ' + t.exam;
     return s;
   }
   function drawHeader() {
@@ -56,11 +66,12 @@
       var rtl = L === 'ar';
       function il(h, ic, label) { var e = el('a', 'hb hb-s'); e.href = h; e.setAttribute('aria-label', label); e.title = label; e.appendChild(icon(ic)); return e; }
       var grp = el('div', 'hg');
-      if (PG.n > 1) grp.appendChild(il(href(PG.n - 1), rtl ? 'next' : 'prev', t.prev));
-      if (PG.n < TOTAL) grp.appendChild(il(href(PG.n + 1), rtl ? 'prev' : 'next', t.next));
-      grp.appendChild(il('a1/files/', 'file', t.files));
-      if (PG.n === 28) grp.appendChild(il('a1/s28/exam/', 'list', t.exam));
-      if (PG.n === 1) { var rb = ibtn('reset', RS[L].t, askReset); rb.className += ' hb-s'; grp.appendChild(rb); }
+      var pos = LV.sessions.indexOf(PG.sid);
+      if (pos > 0) grp.appendChild(il(href(LV.sessions[pos - 1]), rtl ? 'next' : 'prev', t.prev));
+      if (pos >= 0 && pos < LV.sessions.length - 1) grp.appendChild(il(href(LV.sessions[pos + 1]), rtl ? 'prev' : 'next', t.next));
+      if (PG.level === 'a1') grp.appendChild(il('a1/files/', 'file', t.files));
+      if (PG.level === 'a1' && PG.sid === '28') grp.appendChild(il('a1/s28/exam/', 'list', t.exam));
+      if (PG.sid === '1') { var rb = ibtn('reset', RS[L].t, askReset); rb.className += ' hb-s'; grp.appendChild(rb); }
       hdr.appendChild(grp);
     }
     updB = ibtn('refresh', t.upd, proxy('upd-btn')); lockB = ibtn('lock', t.lock, proxy('lock-btn')); hdr.appendChild(updB); hdr.appendChild(lockB);
@@ -92,13 +103,15 @@
     row('./', 'home', t.home, k === 'home');
     row('learning/', 'book', t.learning, k === 'learning');
     row('learning/deutsch/', null, t.deutsch, k === 'deutsch', 0, 'De');
-    var inA1 = !HUB;
     row('a1/', null, t.level + ' A1 · ' + t.n28, false, 1, 'A1');
-    row('a1/', 'list', t.lessons, k === 'list', 2);
-    row('a1/playlist/', 'play', t.playlist, k === 'playlist', 2);
-    row('a1/files/', 'file', t.files, k === 'files', 2);
-    row(null, null, t.level + ' A2 · ' + t.soon, false, 1, 'A2', true);
-    row(null, null, t.level + ' B1 · ' + t.soon, false, 1, 'B1', true);
+    row('a1/', 'list', t.lessons, k === 'list' && PG.level === 'a1', 2);
+    row('a1/playlist/', 'play', t.playlist, k === 'playlist' && PG.level === 'a1', 2);
+    row('a1/files/', 'file', t.files, k === 'files' && PG.level === 'a1', 2);
+    row('a2/', null, t.level + ' A2', false, 1, 'A2');
+    row('a2/', 'list', t.lessons, k === 'list' && PG.level === 'a2', 2);
+    row('b1/', null, t.level + ' B1', false, 1, 'B1');
+    row('b1/', 'list', t.lessons, k === 'list' && PG.level === 'b1', 2);
+    row('training/', 'list', t.training, k === 'training');
     var box = el('div', 'ms');
     function srow(label) { var r = el('div', 'sr'); r.appendChild(el('span', 'sl', label)); box.appendChild(r); return r; }
     function sb(txt, aria, fn, pressed) { var b = el('button', 'sbn', txt); b.type = 'button'; b.setAttribute('aria-label', aria); if (pressed != null) b.setAttribute('aria-pressed', pressed ? 'true' : 'false'); b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); return b; }
@@ -113,8 +126,8 @@
   function drawActions() {
     var t = T[L], k = PG.kind, rtl = L === 'ar'; sub.textContent = ''; sub.setAttribute('dir', dir());
     var any = false; function add(x) { sub.appendChild(x); any = true; }
-    if (k === 'list') add(a('a1/playlist/', t.playlist, 'sn-g'));
-    if (k === 'list') add(a('a1/files/', t.files));
+    if (k === 'list' && PG.level === 'a1') add(a('a1/playlist/', t.playlist, 'sn-g'));
+    if (k === 'list' && PG.level === 'a1') add(a('a1/files/', t.files));
     sub.style.display = any ? '' : 'none';
   }
   function applyHub() {
