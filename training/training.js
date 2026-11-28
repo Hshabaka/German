@@ -48,12 +48,12 @@
     load(c);
   });
   var days = [].slice.call(document.querySelectorAll('.tx-day'));
-  var d1 = document.getElementById('tx-day1'), other = document.getElementById('tx-other');
+  var secs = [].slice.call(document.querySelectorAll('.tx-dayc'));
   days.forEach(function (btn) {
     btn.addEventListener('click', function () {
       days.forEach(function (x) { x.classList.toggle('on', x === btn); x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
-      var first = btn.getAttribute('data-day') === '1';
-      d1.hidden = !first; other.hidden = first;
+      var d = btn.getAttribute('data-day');
+      secs.forEach(function (s) { s.hidden = s.getAttribute('data-day') !== d; });
       cards.forEach(unload);
       queue();
     });
