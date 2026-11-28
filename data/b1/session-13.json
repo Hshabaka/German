@@ -1,0 +1,655 @@
+{
+  "id": 13,
+  "level": "b1",
+  "title": "Episode 13: Childhood and school memories (Präteritum)",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=JkoJWqTG9LI",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel",
+    "open_url": "https://www.youtube.com/watch?v=JkoJWqTG9LI"
+  },
+  "vocab": [
+    {
+      "id": "nomen",
+      "label": "Childhood and school (Nomen)",
+      "words": [
+        {
+          "de": "Kindheit",
+          "ar": "الطفولة",
+          "audio": "audio/b1/s13/vocab/01-kindheit.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Erinnerung",
+          "ar": "الذكرى",
+          "audio": "audio/b1/s13/vocab/02-erinnerung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Kindergarten",
+          "ar": "الحضانة",
+          "audio": "audio/b1/s13/vocab/03-kindergarten.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Grundschule",
+          "ar": "المدرسة الابتدائية",
+          "audio": "audio/b1/s13/vocab/04-grundschule.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Gymnasium",
+          "ar": "المدرسة الثانوية",
+          "audio": "audio/b1/s13/vocab/05-gymnasium.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Schulhof",
+          "ar": "فناء المدرسة",
+          "audio": "audio/b1/s13/vocab/06-schulhof.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Fach",
+          "ar": "المادة الدراسية",
+          "audio": "audio/b1/s13/vocab/07-fach.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Zeugnis",
+          "ar": "الشهادة",
+          "audio": "audio/b1/s13/vocab/08-zeugnis.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Note",
+          "ar": "الدرجة / التقييم",
+          "audio": "audio/b1/s13/vocab/09-note.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Prüfung",
+          "ar": "الامتحان",
+          "audio": "audio/b1/s13/vocab/10-pruefung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Abschluss",
+          "ar": "التخرج / المؤهل",
+          "audio": "audio/b1/s13/vocab/11-abschluss.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Hausaufgabe",
+          "ar": "الواجب المنزلي",
+          "audio": "audio/b1/s13/vocab/12-hausaufgabe.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Schüler",
+          "ar": "التلميذ",
+          "audio": "audio/b1/s13/vocab/13-schueler.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Lehrer",
+          "ar": "المعلم",
+          "audio": "audio/b1/s13/vocab/14-lehrer.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Erziehung",
+          "ar": "التربية",
+          "audio": "audio/b1/s13/vocab/15-erziehung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Spielzeug",
+          "ar": "اللعبة",
+          "audio": "audio/b1/s13/vocab/16-spielzeug.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Traum",
+          "ar": "الحلم",
+          "audio": "audio/b1/s13/vocab/17-traum.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Verein",
+          "ar": "النادي / الجمعية",
+          "audio": "audio/b1/s13/vocab/18-verein.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Respekt",
+          "ar": "الاحترام",
+          "audio": "audio/b1/s13/vocab/19-respekt.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Regel",
+          "ar": "القاعدة",
+          "audio": "audio/b1/s13/vocab/20-regel.mp3",
+          "article": "die"
+        }
+      ]
+    },
+    {
+      "id": "verben",
+      "label": "Verbs",
+      "words": [
+        {
+          "de": "sich erinnern an",
+          "ar": "يتذكر",
+          "audio": "audio/b1/s13/vocab/21-sich-erinnern-an.mp3"
+        },
+        {
+          "de": "aufwachsen",
+          "ar": "ينشأ / يتربى",
+          "audio": "audio/b1/s13/vocab/22-aufwachsen.mp3"
+        },
+        {
+          "de": "erziehen",
+          "ar": "يربي",
+          "audio": "audio/b1/s13/vocab/23-erziehen.mp3"
+        },
+        {
+          "de": "träumen von",
+          "ar": "يحلم بـ",
+          "audio": "audio/b1/s13/vocab/24-traeumen-von.mp3"
+        },
+        {
+          "de": "bestehen",
+          "ar": "يجتاز امتحان",
+          "audio": "audio/b1/s13/vocab/25-bestehen.mp3"
+        },
+        {
+          "de": "durchfallen",
+          "ar": "يرسب في امتحان",
+          "audio": "audio/b1/s13/vocab/26-durchfallen.mp3"
+        }
+      ]
+    },
+    {
+      "id": "adj",
+      "label": "Adjectives",
+      "words": [
+        {
+          "de": "streng",
+          "ar": "صارم / حازم",
+          "audio": "audio/b1/s13/vocab/27-streng.mp3"
+        },
+        {
+          "de": "brav",
+          "ar": "مطيع / مهذب",
+          "audio": "audio/b1/s13/vocab/28-brav.mp3"
+        },
+        {
+          "de": "fleißig",
+          "ar": "مجتهد",
+          "audio": "audio/b1/s13/vocab/29-fleissig.mp3"
+        },
+        {
+          "de": "faul",
+          "ar": "كسول",
+          "audio": "audio/b1/s13/vocab/30-faul.mp3"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Früher war ich ein braves Kind.",
+      "ar": "زمان كنت طفل مطيع.",
+      "audio": "audio/b1/s13/s01-frueher-war-ich-ein-braves-kind.mp3"
+    },
+    {
+      "de": "Ich hatte immer gute Noten in der Grundschule.",
+      "ar": "كان عندي دايمًا درجات كويسة في الابتدائي.",
+      "audio": "audio/b1/s13/s02-ich-hatte-immer-gute-noten-in-der-grundschul.mp3"
+    },
+    {
+      "de": "Ich durfte nicht lange auf dem Schulhof spielen.",
+      "ar": "مكنش مسموحلي ألعب كتير في فناء المدرسة.",
+      "audio": "audio/b1/s13/s03-ich-durfte-nicht-lange-auf-dem-schulhof-spie.mp3"
+    },
+    {
+      "de": "Ich musste zuerst meine Hausaufgaben machen.",
+      "ar": "كان لازم أعمل واجبي الأول.",
+      "audio": "audio/b1/s13/s04-ich-musste-zuerst-meine-hausaufgaben-machen.mp3"
+    },
+    {
+      "de": "Als ich 10 Jahre alt war, wollte ich Klavier spielen lernen.",
+      "ar": "لما كان عندي 10 سنين، كنت عايز أتعلم بيانو.",
+      "audio": "audio/b1/s13/s05-als-ich-10-jahre-alt-war-wollte-ich-klavier-.mp3"
+    },
+    {
+      "de": "Wir durften in der Schule nicht das Handy benutzen.",
+      "ar": "مكنش مسموحلنا نستخدم الموبايل في المدرسة.",
+      "audio": "audio/b1/s13/s06-wir-durften-in-der-schule-nicht-das-handy-be.mp3"
+    },
+    {
+      "de": "Ich bin durch die Prüfung gefallen, weil ich nicht gut lernen konnte.",
+      "ar": "رسبت في الامتحان لأني مقدرتش أذاكر كويس.",
+      "audio": "audio/b1/s13/s07-ich-bin-durch-die-pruefung-gefallen-weil-ich.mp3"
+    },
+    {
+      "de": "Er hat das Gymnasium nicht beendet, weil er arbeiten musste.",
+      "ar": "مكملش الثانوية لأنه كان لازم يشتغل.",
+      "audio": "audio/b1/s13/s08-er-hat-das-gymnasium-nicht-beendet-weil-er-a.mp3"
+    },
+    {
+      "de": "Ich bin nicht zum Training gegangen, weil ich keine Zeit hatte.",
+      "ar": "ماروحتش التمرين لأني مكانش عندي وقت.",
+      "audio": "audio/b1/s13/s09-ich-bin-nicht-zum-training-gegangen-weil-ich.mp3"
+    },
+    {
+      "de": "Ich war ein sehr fleißiger Schüler und hatte immer gute Noten.",
+      "ar": "كنت تلميذ مجتهد جدًا ودايمًا درجاتي كويسة.",
+      "audio": "audio/b1/s13/s10-ich-war-ein-sehr-fleissiger-schueler-und-hat.mp3"
+    },
+    {
+      "de": "Meine Lehrer in der Grundschule waren nett, aber sie waren auch streng.",
+      "ar": "معلميني في الابتدائي كانوا لطاف، بس كانوا صرام كمان.",
+      "audio": "audio/b1/s13/s11-meine-lehrer-in-der-grundschule-waren-nett-a.mp3"
+    },
+    {
+      "de": "Ich konnte nicht alles machen, was ich wollte, weil die Regeln zu Hause sehr klar waren.",
+      "ar": "مقدرتش أعمل كل اللي كنت عايزه، لأن القواعد في البيت كانت واضحة جدًا.",
+      "audio": "audio/b1/s13/s12-ich-konnte-nicht-alles-machen-was-ich-wollte.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Kindheit",
+      "ar": "الطفولة",
+      "audio": "audio/b1/s13/vocab/01-kindheit.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Erinnerung",
+      "ar": "الذكرى",
+      "audio": "audio/b1/s13/vocab/02-erinnerung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Kindergarten",
+      "ar": "الحضانة",
+      "audio": "audio/b1/s13/vocab/03-kindergarten.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Grundschule",
+      "ar": "المدرسة الابتدائية",
+      "audio": "audio/b1/s13/vocab/04-grundschule.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Gymnasium",
+      "ar": "المدرسة الثانوية",
+      "audio": "audio/b1/s13/vocab/05-gymnasium.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Schulhof",
+      "ar": "فناء المدرسة",
+      "audio": "audio/b1/s13/vocab/06-schulhof.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Fach",
+      "ar": "المادة الدراسية",
+      "audio": "audio/b1/s13/vocab/07-fach.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Zeugnis",
+      "ar": "الشهادة",
+      "audio": "audio/b1/s13/vocab/08-zeugnis.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Note",
+      "ar": "الدرجة / التقييم",
+      "audio": "audio/b1/s13/vocab/09-note.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Prüfung",
+      "ar": "الامتحان",
+      "audio": "audio/b1/s13/vocab/10-pruefung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Abschluss",
+      "ar": "التخرج / المؤهل",
+      "audio": "audio/b1/s13/vocab/11-abschluss.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Hausaufgabe",
+      "ar": "الواجب المنزلي",
+      "audio": "audio/b1/s13/vocab/12-hausaufgabe.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Schüler",
+      "ar": "التلميذ",
+      "audio": "audio/b1/s13/vocab/13-schueler.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Lehrer",
+      "ar": "المعلم",
+      "audio": "audio/b1/s13/vocab/14-lehrer.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Erziehung",
+      "ar": "التربية",
+      "audio": "audio/b1/s13/vocab/15-erziehung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Spielzeug",
+      "ar": "اللعبة",
+      "audio": "audio/b1/s13/vocab/16-spielzeug.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Traum",
+      "ar": "الحلم",
+      "audio": "audio/b1/s13/vocab/17-traum.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Verein",
+      "ar": "النادي / الجمعية",
+      "audio": "audio/b1/s13/vocab/18-verein.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Respekt",
+      "ar": "الاحترام",
+      "audio": "audio/b1/s13/vocab/19-respekt.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Regel",
+      "ar": "القاعدة",
+      "audio": "audio/b1/s13/vocab/20-regel.mp3",
+      "article": "die"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Früher _______ ich ein braves Kind.",
+      "options": [
+        "war",
+        "hatte",
+        "bin"
+      ],
+      "answer": 0,
+      "why": "sein في الماضي البسيط = war.",
+      "ar": "زمان كنت طفل مطيع."
+    },
+    {
+      "prompt": "Ich _______ immer gute Noten in der Grundschule.",
+      "options": [
+        "hatte",
+        "war",
+        "habe"
+      ],
+      "answer": 0,
+      "why": "haben في الماضي البسيط = hatte.",
+      "ar": "كان عندي دايمًا درجات كويسة."
+    },
+    {
+      "prompt": "Mein Vater war sehr streng. Ich _______ nicht lange auf dem Schulhof spielen.",
+      "options": [
+        "durfte",
+        "musste",
+        "wollte"
+      ],
+      "answer": 0,
+      "why": "ممنوع عليا = مش مسموح = durfte مش.",
+      "ar": "بابا كان صارم، مكنش مسموحلي ألعب كتير."
+    },
+    {
+      "prompt": "Nach der Schule _______ ich zuerst meine Hausaufgaben machen.",
+      "options": [
+        "musste",
+        "durfte",
+        "wollte"
+      ],
+      "answer": 0,
+      "why": "إجبار = musste.",
+      "ar": "كان لازم أعمل واجبي الأول."
+    },
+    {
+      "prompt": "Wir _______ in der Schule nicht das Handy benutzen. Das war verboten.",
+      "options": [
+        "durften",
+        "mussten",
+        "wollten"
+      ],
+      "answer": 0,
+      "why": "ممنوع = verboten = nicht durften.",
+      "ar": "مكنش مسموحلنا نستخدم الموبايل في المدرسة."
+    },
+    {
+      "prompt": "Als ich 10 Jahre alt war, _______ ich Klavier spielen lernen.",
+      "options": [
+        "wollte",
+        "konnte",
+        "hatte"
+      ],
+      "answer": 0,
+      "why": "رغبة = wollte.",
+      "ar": "لما كان عندي 10 سنين، كنت عايز أتعلم بيانو."
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١٣ من B1: ذكريات الطفولة والمدرسة بالماضي البسيط (war/hatte) والأفعال الشكلية (konnte/musste/wollte/durfte). مع 30 كلمة عن المدرسة والتربية وفخ ترتيب الفعل في جملة weil."
+  },
+  "grammar": [
+    {
+      "title": "war و hatte: الاتنين الوحيدين بالبسيط",
+      "rule": "في الكلام اليومي بنستخدم الماضي البسيط مع sein (war) وhaben (hatte) بس، والباقي Perfekt.",
+      "forms": [
+        "ich war - er war",
+        "ich hatte - er hatte"
+      ],
+      "examples": [
+        {
+          "de": "Früher war ich ein braves Kind.",
+          "ar": "زمان كنت طفل مطيع."
+        },
+        {
+          "de": "Ich hatte immer gute Noten.",
+          "ar": "كان عندي دايمًا درجات كويسة."
+        }
+      ]
+    },
+    {
+      "title": "الشكلية في الماضي: شيل الأوملاوت",
+      "rule": "konnte وmusste وwollte وdurfte وsollte - النقطتان بتتحذف في الماضي، وich = er من غير نهايات.",
+      "forms": [
+        "ich konnte = er konnte",
+        "ich musste = er musste"
+      ],
+      "examples": [
+        {
+          "de": "Ich durfte nicht lange spielen.",
+          "ar": "مكنش مسموحلي ألعب كتير."
+        },
+        {
+          "de": "Er musste arbeiten.",
+          "ar": "كان لازم يشتغل."
+        }
+      ]
+    },
+    {
+      "title": "الترتيب: رئيسية وال جانبية",
+      "rule": "في الرئيسية: الفعل رقم 2 والمصدر في الآخر. في الجانبية مع weil: المصرف يروح الآخر بعد المصدر.",
+      "forms": [
+        "Ich musste lernen.",
+        "..., weil ich lernen musste."
+      ],
+      "examples": [
+        {
+          "de": "Ich bin durch die Prüfung gefallen, weil ich nicht gut lernen konnte.",
+          "ar": "رسبت لأني مقدرتش أذاكر كويس."
+        }
+      ]
+    },
+    {
+      "title": "فخ B1: الشكلية من غير ge",
+      "rule": "الأفعال الشكلية مبتتعملش بـ Partizip II في الماضي: konnte مش gekonnt، musste مش gemusst.",
+      "forms": [
+        "konnte",
+        "musste",
+        "wollte",
+        "durfte"
+      ],
+      "examples": [
+        {
+          "de": "Ich konnte nicht alles machen, was ich wollte.",
+          "ar": "مقدرتش أعمل كل اللي كنت عايزه."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "musste gestern",
+          "Ich",
+          "viel lernen."
+        ],
+        "answer": "Ich musste gestern viel lernen.",
+        "ar": "كان لازم أذاكر كتير إمبارح."
+      },
+      {
+        "tiles": [
+          "bin durch die Prüfung gefallen,",
+          "Ich",
+          "weil ich nicht gut lernen konnte."
+        ],
+        "answer": "Ich bin durch die Prüfung gefallen, weil ich nicht gut lernen konnte.",
+        "ar": "رسبت لأني مقدرتش أذاكر كويس."
+      },
+      {
+        "tiles": [
+          "hat das Gymnasium nicht beendet,",
+          "Er",
+          "weil er arbeiten musste."
+        ],
+        "answer": "Er hat das Gymnasium nicht beendet, weil er arbeiten musste.",
+        "ar": "مكملش الثانوية لأنه كان لازم يشتغل."
+      },
+      {
+        "tiles": [
+          "war",
+          "Früher",
+          "ich ein braves Kind."
+        ],
+        "answer": "Früher war ich ein braves Kind.",
+        "ar": "زمان كنت طفل مطيع."
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Ich musste gestern viel lernen.",
+          "Ich musste gestern viel gelernt."
+        ],
+        "answer": 0,
+        "why": "بعد الفعل الشكلي دايمًا مصدر مش Partizip.",
+        "ar": "كان لازم أذاكر كتير إمبارح."
+      },
+      {
+        "options": [
+          "..., weil ich gestern viel lernen musste.",
+          "..., weil ich gestern viel musste lernen."
+        ],
+        "answer": 0,
+        "why": "في الجملة الجانبية الفعل المصرف ييجي بعد المصدر في الآخر.",
+        "ar": "لأني كان لازم أذاكر كتير إمبارح."
+      },
+      {
+        "options": [
+          "Ich bin nicht zum Training gegangen, weil ich keine Zeit hatte.",
+          "Ich bin nicht zum Training gegangen, weil ich hatte keine Zeit."
+        ],
+        "answer": 0,
+        "why": "بعد weil الفعل المصرف في آخر الجملة.",
+        "ar": "ماروحتش التمرين لأني مكانش عندي وقت."
+      },
+      {
+        "options": [
+          "Ich konnte nicht alles machen, was ich wollte.",
+          "Ich gekonnt nicht alles machen, was ich wollte."
+        ],
+        "answer": 0,
+        "why": "الشكلية في الماضي البسيط بتتصرف من غير ge-: konnte مش gekonnt.",
+        "ar": "مقدرتش أعمل كل اللي كنت عايزه."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "أنا لم أستطع اللعب في الشارع لأنني كان يجب أن أعمل واجبي المنزلي، ولأنني كنت مريضًا.",
+        "de": "Ich konnte nicht auf der Straße spielen, weil ich meine Hausaufgabe machen musste, und weil ich krank war.",
+        "audio": "audio/b1/s13/tr1.mp3"
+      },
+      {
+        "ar": "زمان كنت طفل مطيع وعندي دايمًا درجات كويسة.",
+        "de": "Früher war ich ein braves Kind und hatte immer gute Noten.",
+        "audio": "audio/b1/s13/tr2.mp3"
+      },
+      {
+        "ar": "رسبت في الامتحان لأني مقدرتش أذاكر كويس.",
+        "de": "Ich bin durch die Prüfung gefallen, weil ich nicht gut lernen konnte.",
+        "audio": "audio/b1/s13/tr3.mp3"
+      },
+      {
+        "ar": "مكملش الثانوية لأنه كان لازم يشتغل.",
+        "de": "Er hat das Gymnasium nicht beendet, weil er arbeiten musste.",
+        "audio": "audio/b1/s13/tr4.mp3"
+      }
+    ]
+  }
+}
