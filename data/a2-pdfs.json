@@ -1,0 +1,72 @@
+{
+ "1": [
+  {
+   "file": "pdf/a2/lesson-01-1.pdf",
+   "label": "Lektion1_Der_Morgen"
+  }
+ ],
+ "10": [
+  {
+   "file": "pdf/a2/lesson-10-1.pdf",
+   "label": "Lektion10_Deshalb_Trotzdem"
+  }
+ ],
+ "11": [
+  {
+   "file": "pdf/a2/lesson-11-1.pdf",
+   "label": "Lektion11_Weil_Dass"
+  }
+ ],
+ "15": [
+  {
+   "file": "pdf/a2/lesson-15-1.pdf",
+   "label": "A2-Lektion13-Wechselpraepositionen-Wo-Dativ"
+  },
+  {
+   "file": "pdf/a2/lesson-15-2.pdf",
+   "label": "A2-Lektion14-Wechselpraepositionen-Wohin-Akkusativ"
+  }
+ ],
+ "2": [
+  {
+   "file": "pdf/a2/lesson-02-1.pdf",
+   "label": "Lektion2_Mein_Terminplan"
+  }
+ ],
+ "3": [
+  {
+   "file": "pdf/a2/lesson-03-1.pdf",
+   "label": "Lektion3_Konnektoren"
+  }
+ ],
+ "4": [
+  {
+   "file": "pdf/a2/lesson-04-1.pdf",
+   "label": "Lektion4_Dieser_oder_Welcher"
+  }
+ ],
+ "5": [
+  {
+   "file": "pdf/a2/lesson-05-1.pdf",
+   "label": "Lektion5_Meine_Familie"
+  }
+ ],
+ "6": [
+  {
+   "file": "pdf/a2/lesson-06-1.pdf",
+   "label": "Lektion6_Was_hast_du_gestern_gemacht"
+  }
+ ],
+ "8": [
+  {
+   "file": "pdf/a2/lesson-08-1.pdf",
+   "label": "Lektion8_Meine_Kindheit (1)"
+  }
+ ],
+ "rev": [
+  {
+   "file": "pdf/a2/lesson-rev-1.pdf",
+   "label": "Goethe_Station1"
+  }
+ ]
+}
