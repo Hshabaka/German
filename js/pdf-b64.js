@@ -31,20 +31,26 @@ function build(key){
     });
   });
 }
+var panel=null,curUrl=null;
+function closePanel(){if(panel){panel.remove();panel=null;}if(curUrl){var u=curUrl;curUrl=null;setTimeout(function(){URL.revokeObjectURL(u);},60000);}document.documentElement.style.overflow='';}
+function el(t,css,txt){var e=document.createElement(t);e.style.cssText=css||'';if(txt)e.textContent=txt;return e;}
+function show(blob,name){
+  closePanel();var url=curUrl=URL.createObjectURL(blob);var fname=(name||'document')+'.pdf';
+  panel=el('div','position:fixed;inset:0;z-index:99998;background:#0f172a;display:flex;flex-direction:column');
+  panel.setAttribute('role','dialog');panel.setAttribute('aria-label','PDF');
+  var bar=el('div','display:flex;gap:8px;align-items:center;padding:8px 10px;flex:none');
+  var bs='flex:1;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#e2e8f0;color:#0f172a;font:600 15px system-ui,sans-serif;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center';
+  var close=el('button',bs,'Close');close.type='button';close.onclick=closePanel;
+  var openA=el('a',bs,'Open');openA.href=url;openA.target='_blank';openA.rel='noopener';
+  var dl=el('a',bs,'Download');dl.href=url;dl.download=fname;
+  bar.appendChild(close);bar.appendChild(openA);bar.appendChild(dl);
+  var msg=el('div','flex:1;display:flex;align-items:center;justify-content:center;padding:24px;color:#e2e8f0;font:600 17px/1.5 system-ui,sans-serif;text-align:center','PDF ready. Tap Open to view it, or Download to save it. '+fname);
+  panel.appendChild(bar);panel.appendChild(msg);document.body.appendChild(panel);document.documentElement.style.overflow='hidden';
+}
 function open(key,name){
-  var win=null;try{win=window.open('','_blank');}catch(e){}
-  if(win){try{win.opener=null;win.document.title='PDF';win.document.body.textContent='Preparing PDF...';}catch(e){}}
   say('Preparing PDF...','busy');
-  return build(key).then(function(blob){
-    var url=URL.createObjectURL(blob);
-    if(win&&!win.closed){win.location.href=url;say('PDF ready','ok');}
-    else{var a=document.createElement('a');a.href=url;a.download=(name||key.split('/').pop())+'.pdf';document.body.appendChild(a);a.click();a.remove();say('PDF downloaded','ok');}
-    setTimeout(function(){URL.revokeObjectURL(url);},120000);
-    return true;
-  }).catch(function(e){
-    if(win&&!win.closed)try{win.close();}catch(x){}
-    say('Could not open this PDF ('+e.message+'). Check the connection and try again.','err');return false;
-  });
+  return build(key).then(function(blob){say('PDF ready','ok');show(blob,name||key.split('/').pop());return true;})
+  .catch(function(e){say('Could not open this PDF ('+e.message+'). Check the connection and try again.','err');return false;});
 }
 document.addEventListener('click',function(ev){
   var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;
