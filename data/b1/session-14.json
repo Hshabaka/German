@@ -1,0 +1,578 @@
+{
+  "id": 14,
+  "level": "b1",
+  "title": "Episode 14: Time connectors (als, während, sobald ...)",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=3AX5dh7LRXg",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel",
+    "open_url": "https://www.youtube.com/watch?v=3AX5dh7LRXg"
+  },
+  "vocab": [
+    {
+      "id": "nomen",
+      "label": "Working life (Nomen)",
+      "words": [
+        {
+          "de": "Arbeitsvertrag",
+          "ar": "عقد العمل",
+          "audio": "audio/b1/s14/vocab/01-arbeitsvertrag.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Gehalt",
+          "ar": "المرتب",
+          "audio": "audio/b1/s14/vocab/02-gehalt.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Vorstellungsgespräch",
+          "ar": "مقابلة العمل (الانترفيو)",
+          "audio": "audio/b1/s14/vocab/03-vorstellungsgespraech.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Lebenslauf",
+          "ar": "السيرة الذاتية",
+          "audio": "audio/b1/s14/vocab/04-lebenslauf.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Arbeitgeber",
+          "ar": "صاحب العمل",
+          "audio": "audio/b1/s14/vocab/05-arbeitgeber.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Arbeitnehmer",
+          "ar": "الموظف",
+          "audio": "audio/b1/s14/vocab/06-arbeitnehmer.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Abteilung",
+          "ar": "القسم في الشركة",
+          "audio": "audio/b1/s14/vocab/07-abteilung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Feierabend",
+          "ar": "نهاية وقت الشغل",
+          "audio": "audio/b1/s14/vocab/08-feierabend.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Überstunden",
+          "ar": "الساعات الإضافية",
+          "audio": "audio/b1/s14/vocab/09-ueberstunden.mp3",
+          "article": "die (Plural)"
+        },
+        {
+          "de": "Bewerbung",
+          "ar": "طلب التوظيف",
+          "audio": "audio/b1/s14/vocab/10-bewerbung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Kündigung",
+          "ar": "الاستقالة / الإقالة",
+          "audio": "audio/b1/s14/vocab/11-kuendigung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Kollege",
+          "ar": "الزميل",
+          "audio": "audio/b1/s14/vocab/12-kollege.mp3",
+          "article": "der"
+        },
+        {
+          "de": "Kollegin",
+          "ar": "الزميلة",
+          "audio": "audio/b1/s14/vocab/13-kollegin.mp3",
+          "article": "die"
+        }
+      ]
+    },
+    {
+      "id": "verben",
+      "label": "Verbs",
+      "words": [
+        {
+          "de": "sich bewerben um",
+          "ar": "يتقدم لوظيفة",
+          "audio": "audio/b1/s14/vocab/14-sich-bewerben-um.mp3"
+        },
+        {
+          "de": "einstellen",
+          "ar": "يوظف",
+          "audio": "audio/b1/s14/vocab/15-einstellen.mp3"
+        },
+        {
+          "de": "kündigen",
+          "ar": "يستقيل / يقيل",
+          "audio": "audio/b1/s14/vocab/16-kuendigen.mp3"
+        },
+        {
+          "de": "verdienen",
+          "ar": "يكسب فلوس",
+          "audio": "audio/b1/s14/vocab/17-verdienen.mp3"
+        },
+        {
+          "de": "unterschreiben",
+          "ar": "يوقع عقد",
+          "audio": "audio/b1/s14/vocab/18-unterschreiben.mp3"
+        },
+        {
+          "de": "teilnehmen an",
+          "ar": "يشارك في اجتماع",
+          "audio": "audio/b1/s14/vocab/19-teilnehmen-an.mp3"
+        }
+      ]
+    },
+    {
+      "id": "konj",
+      "label": "Time connectors",
+      "words": [
+        {
+          "de": "als",
+          "ar": "عندما (مرة واحدة في الماضي)",
+          "audio": "audio/b1/s14/vocab/20-als.mp3"
+        },
+        {
+          "de": "während",
+          "ar": "أثناء / بينما",
+          "audio": "audio/b1/s14/vocab/21-waehrend.mp3"
+        },
+        {
+          "de": "bis",
+          "ar": "حتى / لغاية",
+          "audio": "audio/b1/s14/vocab/22-bis.mp3"
+        },
+        {
+          "de": "seitdem",
+          "ar": "منذ أن",
+          "audio": "audio/b1/s14/vocab/23-seitdem.mp3"
+        },
+        {
+          "de": "sobald",
+          "ar": "بمجرد أن",
+          "audio": "audio/b1/s14/vocab/24-sobald.mp3"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Als ich ein Kind war, wollte ich Pilot werden.",
+      "ar": "لما كنت طفل، كنت عايز أبقى طيار.",
+      "audio": "audio/b1/s14/s01-als-ich-ein-kind-war-wollte-ich-pilot-werden.mp3"
+    },
+    {
+      "de": "Wenn ich morgens im Büro ankomme, trinke ich zuerst einen Kaffee.",
+      "ar": "لما بوصل المكتب الصبح، بشرب قهوة الأول.",
+      "audio": "audio/b1/s14/s02-wenn-ich-morgens-im-buero-ankomme-trinke-ich.mp3"
+    },
+    {
+      "de": "Als ich gestern das Vorstellungsgespräch hatte, war ich sehr nervös.",
+      "ar": "لما كان عندي الانترفيو إمبارح، كنت متوتر جدًا.",
+      "audio": "audio/b1/s14/s03-als-ich-gestern-das-vorstellungsgespraech-ha.mp3"
+    },
+    {
+      "de": "Wenn mein Chef schlechte Laune hat, spreche ich nicht mit ihm.",
+      "ar": "لما مديري بيبقى مضايق، مبتكلمش معاه.",
+      "audio": "audio/b1/s14/s04-wenn-mein-chef-schlechte-laune-hat-spreche-i.mp3"
+    },
+    {
+      "de": "Während ich am Computer arbeite, telefoniert mein Kollege mit einem Kunden.",
+      "ar": "بينما أنا شغال على الكمبيوتر، زميلي بيكلم عميل في التليفون.",
+      "audio": "audio/b1/s14/s05-waehrend-ich-am-computer-arbeite-telefoniert.mp3"
+    },
+    {
+      "de": "Bevor ich den Arbeitsvertrag unterschreibe, lese ich ihn genau.",
+      "ar": "قبل ما أوقع عقد العمل، بقراه كويس.",
+      "audio": "audio/b1/s14/s06-bevor-ich-den-arbeitsvertrag-unterschreibe-l.mp3"
+    },
+    {
+      "de": "Sobald ich mein erstes Gehalt bekomme, kaufe ich einen neuen Laptop.",
+      "ar": "بمجرد ما أستلم أول مرتب، هشتري لابتوب جديد.",
+      "audio": "audio/b1/s14/s07-sobald-ich-mein-erstes-gehalt-bekomme-kaufe-.mp3"
+    },
+    {
+      "de": "Seitdem ich bei dieser Firma arbeite, lerne ich jeden Tag etwas Neues.",
+      "ar": "منذ ما بدأت الشغل في الشركة دي، بتعلم كل يوم حاجة جديدة.",
+      "audio": "audio/b1/s14/s08-seitdem-ich-bei-dieser-firma-arbeite-lerne-i.mp3"
+    },
+    {
+      "de": "Als ich gestern in Berlin war, konnte ich dich leider nicht besuchen.",
+      "ar": "لما كنت في برلين إمبارح، للأسف مقدرتش أزورك.",
+      "audio": "audio/b1/s14/s09-als-ich-gestern-in-berlin-war-konnte-ich-dic.mp3"
+    },
+    {
+      "de": "Sobald ich mein Gehalt bekomme, schicke ich es dir, damit du die Miete bezahlst.",
+      "ar": "بمجرد ما أستلم مرتبي، هبعتهولك عشان تدفع الإيجار.",
+      "audio": "audio/b1/s14/s10-sobald-ich-mein-gehalt-bekomme-schicke-ich-e.mp3"
+    },
+    {
+      "de": "Während mein Chef spricht, versuche ich, Notizen zu machen.",
+      "ar": "أثناء ما مديري بيتكلم، بحاول أكتب ملاحظات.",
+      "audio": "audio/b1/s14/s11-waehrend-mein-chef-spricht-versuche-ich-noti.mp3"
+    },
+    {
+      "de": "Sobald ich meinen ersten Arbeitstag beende, rufe ich dich an.",
+      "ar": "بمجرد ما أخلص أول يوم شغل، هكلمك.",
+      "audio": "audio/b1/s14/s12-sobald-ich-meinen-ersten-arbeitstag-beende-r.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Arbeitsvertrag",
+      "ar": "عقد العمل",
+      "audio": "audio/b1/s14/vocab/01-arbeitsvertrag.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Gehalt",
+      "ar": "المرتب",
+      "audio": "audio/b1/s14/vocab/02-gehalt.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Vorstellungsgespräch",
+      "ar": "مقابلة العمل (الانترفيو)",
+      "audio": "audio/b1/s14/vocab/03-vorstellungsgespraech.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Lebenslauf",
+      "ar": "السيرة الذاتية",
+      "audio": "audio/b1/s14/vocab/04-lebenslauf.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Arbeitgeber",
+      "ar": "صاحب العمل",
+      "audio": "audio/b1/s14/vocab/05-arbeitgeber.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Arbeitnehmer",
+      "ar": "الموظف",
+      "audio": "audio/b1/s14/vocab/06-arbeitnehmer.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Abteilung",
+      "ar": "القسم في الشركة",
+      "audio": "audio/b1/s14/vocab/07-abteilung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Feierabend",
+      "ar": "نهاية وقت الشغل",
+      "audio": "audio/b1/s14/vocab/08-feierabend.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Überstunden",
+      "ar": "الساعات الإضافية",
+      "audio": "audio/b1/s14/vocab/09-ueberstunden.mp3",
+      "article": "die (Plural)"
+    },
+    {
+      "de": "Bewerbung",
+      "ar": "طلب التوظيف",
+      "audio": "audio/b1/s14/vocab/10-bewerbung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Kündigung",
+      "ar": "الاستقالة / الإقالة",
+      "audio": "audio/b1/s14/vocab/11-kuendigung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Kollege",
+      "ar": "الزميل",
+      "audio": "audio/b1/s14/vocab/12-kollege.mp3",
+      "article": "der"
+    },
+    {
+      "de": "Kollegin",
+      "ar": "الزميلة",
+      "audio": "audio/b1/s14/vocab/13-kollegin.mp3",
+      "article": "die"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "_______ ich ein Kind war, wollte ich Pilot werden.",
+      "options": [
+        "Als",
+        "Wenn",
+        "Während"
+      ],
+      "answer": 0,
+      "why": "حدث واحد في الماضي = als.",
+      "ar": "لما كنت طفل، كنت عايز أبقى طيار."
+    },
+    {
+      "prompt": "_______ ich morgens im Büro ankomme, trinke ich zuerst einen Kaffee.",
+      "options": [
+        "Wenn",
+        "Als",
+        "Sobald"
+      ],
+      "answer": 0,
+      "why": "روتين متكرر في الحاضر = wenn.",
+      "ar": "كل ما بوصل المكتب الصبح، بشرب قهوة."
+    },
+    {
+      "prompt": "_______ ich gestern das Vorstellungsgespräch hatte, war ich sehr nervös.",
+      "options": [
+        "Als",
+        "Wenn",
+        "Sobald"
+      ],
+      "answer": 0,
+      "why": "إمبارح = مرة واحدة في الماضي = als.",
+      "ar": "لما كان عندي الانترفيو إمبارح، كنت متوتر."
+    },
+    {
+      "prompt": "_______ mein Chef schlechte Laune hat, spreche ich nicht mit ihm.",
+      "options": [
+        "Wenn",
+        "Als",
+        "Während"
+      ],
+      "answer": 0,
+      "why": "حاجة بتتكرر في الحاضر = wenn.",
+      "ar": "لما مديري بيبقى مضايق، مبتكلمش معاه."
+    },
+    {
+      "prompt": "_______ ich mein erstes Gehalt bekomme, kaufe ich einen neuen Laptop.",
+      "options": [
+        "Sobald",
+        "Seitdem",
+        "Während"
+      ],
+      "answer": 0,
+      "why": "تتابع سريع: بمجرد استلام المرتب، الشراء على طول = sobald.",
+      "ar": "بمجرد ما أستلم أول مرتب، هشتري لابتوب."
+    },
+    {
+      "prompt": "_______ ich bei dieser Firma arbeite, lerne ich jeden Tag etwas Neues.",
+      "options": [
+        "Seitdem",
+        "Bis",
+        "Als"
+      ],
+      "answer": 0,
+      "why": "بدأ في الماضي ولسه مستمر = seitdem.",
+      "ar": "منذ ما اشتغلت هنا، بتعلم كل يوم حاجة جديدة."
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١٤ من B1: الروابط الزمنية als/wenn/während/bis/seitdem/sobald على موضوع عالم العمل. قاعدة als مرة واحدة في الماضي ضد wenn للمتكرر، وقاموس الحياة المهنية كامل."
+  },
+  "grammar": [
+    {
+      "title": "als وال wenn: مرة وال كل مرة",
+      "rule": "als لحدث وقع مرة واحدة في الماضي. wenn للحاضر والمتكرر والمستقبل ولو.",
+      "forms": [
+        "Als ich ein Kind war, ...",
+        "Wenn ich ankomme, ..."
+      ],
+      "examples": [
+        {
+          "de": "Als ich gestern das Vorstellungsgespräch hatte, war ich sehr nervös.",
+          "ar": "لما كان عندي الانترفيو إمبارح، كنت متوتر."
+        },
+        {
+          "de": "Wenn mein Chef schlechte Laune hat, spreche ich nicht mit ihm.",
+          "ar": "لما مديري بيبقى مضايق، مبتكلمش معاه."
+        }
+      ]
+    },
+    {
+      "title": "während و bis و seitdem و sobald",
+      "rule": "während حدثين في نفس الوقت، bis لغاية نقطة، seitdem منذ (بدأ ولسه مستمر)، sobald بمجرد (تتابع سريع).",
+      "forms": [
+        "während - أثناء",
+        "bis - حتى",
+        "seitdem - منذ",
+        "sobald - بمجرد"
+      ],
+      "examples": [
+        {
+          "de": "Während ich am Computer arbeite, telefoniert mein Kollege.",
+          "ar": "بينما أنا شغال، زميلي بيتكلم تليفون."
+        },
+        {
+          "de": "Sobald ich mein erstes Gehalt bekomme, kaufe ich einen neuen Laptop.",
+          "ar": "بمجرد ما أستلم أول مرتب، هشتري لابتوب."
+        }
+      ]
+    },
+    {
+      "title": "القاعدة الذهبية: كلهم مغناطيس",
+      "rule": "كل الروابط الزمنية بتعمل جملة جانبية: الفعل المصرف يطير لآخر الجملة. ولو الجملة بدأت بالرابط، التانية تبدأ بالفعل.",
+      "forms": [
+        "Als ..., wollte ich ...",
+        "Während ..., versuche ich ..."
+      ],
+      "examples": [
+        {
+          "de": "Bevor ich den Arbeitsvertrag unterschreibe, lese ich ihn genau.",
+          "ar": "قبل ما أوقع العقد، بقراه كويس."
+        }
+      ]
+    },
+    {
+      "title": "قاموس الحياة المهنية",
+      "rule": "كلمات الشغل أساس امتحان جوته B1: العقد والمرتب والانترفيو والسيرة الذاتية والاستقالة.",
+      "forms": [
+        "der Arbeitsvertrag",
+        "das Gehalt",
+        "das Vorstellungsgespräch",
+        "die Kündigung"
+      ],
+      "examples": [
+        {
+          "de": "Ich bewerbe mich um die Stelle.",
+          "ar": "بقدم على الوظيفة."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "Als ich ein Kind war,",
+          "wollte ich",
+          "Pilot werden."
+        ],
+        "answer": "Als ich ein Kind war, wollte ich Pilot werden.",
+        "ar": "لما كنت طفل، كنت عايز أبقى طيار."
+      },
+      {
+        "tiles": [
+          "Während ich am Computer arbeite,",
+          "telefoniert mein Kollege",
+          "mit einem Kunden."
+        ],
+        "answer": "Während ich am Computer arbeite, telefoniert mein Kollege mit einem Kunden.",
+        "ar": "بينما أنا شغال، زميلي بيكلم عميل."
+      },
+      {
+        "tiles": [
+          "Sobald ich mein erstes Gehalt bekomme,",
+          "kaufe ich",
+          "einen neuen Laptop."
+        ],
+        "answer": "Sobald ich mein erstes Gehalt bekomme, kaufe ich einen neuen Laptop.",
+        "ar": "بمجرد ما أستلم أول مرتب، هشتري لابتوب."
+      },
+      {
+        "tiles": [
+          "Seitdem ich bei dieser Firma arbeite,",
+          "lerne ich",
+          "jeden Tag etwas Neues."
+        ],
+        "answer": "Seitdem ich bei dieser Firma arbeite, lerne ich jeden Tag etwas Neues.",
+        "ar": "منذ ما اشتغلت هنا، بتعلم حاجة جديدة كل يوم."
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Als ich ein Kind war, wollte ich Pilot werden.",
+          "Wenn ich ein Kind war, wollte ich Pilot werden."
+        ],
+        "answer": 0,
+        "why": "مرة واحدة في الماضي = als؛ wenn للمتكرر أو الحاضر.",
+        "ar": "لما كنت طفل، كنت عايز أبقى طيار."
+      },
+      {
+        "options": [
+          "Während mein Chef spricht, versuche ich, Notizen zu machen.",
+          "Während mein Chef spricht, ich versuche, Notizen zu machen."
+        ],
+        "answer": 0,
+        "why": "لو بدأنا بالرابط، الجملة التانية تبدأ بالفعل على طول.",
+        "ar": "أثناء ما مديري بيتكلم، بحاول أكتب ملاحظات."
+      },
+      {
+        "options": [
+          "Bevor ich den Arbeitsvertrag unterschreibe, lese ich ihn genau.",
+          "Bevor ich unterschreibe den Arbeitsvertrag, lese ich ihn genau."
+        ],
+        "answer": 0,
+        "why": "الفعل المنفصل بيلم نفسه في آخر الجملة الجانبية.",
+        "ar": "قبل ما أوقع العقد، بقراه كويس."
+      },
+      {
+        "options": [
+          "Sobald ich mein Gehalt bekomme, schicke ich es dir.",
+          "Sobald ich bekomme mein Gehalt, schicke ich es dir."
+        ],
+        "answer": 0,
+        "why": "الفعل المصرف في آخر جملة الرابط.",
+        "ar": "بمجرد ما أستلم مرتبي، هبعتهولك."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "لم أستطع للأسف زيارتك، عندما كنت في برلين أمس.",
+        "de": "Als ich gestern in Berlin war, konnte ich dich leider nicht besuchen.",
+        "audio": "audio/b1/s14/tr1.mp3"
+      },
+      {
+        "ar": "سأرسله لك لكي تدفع الإيجار، بمجرد أن أستلم راتبي.",
+        "de": "Sobald ich mein Gehalt bekomme, schicke ich es dir, damit du die Miete bezahlst.",
+        "audio": "audio/b1/s14/tr2.mp3"
+      },
+      {
+        "ar": "أحاول أنا أن أكتب ملاحظات، أثناء ما مديري يتحدث.",
+        "de": "Während mein Chef spricht, versuche ich, Notizen zu machen.",
+        "audio": "audio/b1/s14/tr3.mp3"
+      },
+      {
+        "ar": "لما كان عندي الانترفيو الأسبوع الماضي، كان لازم أجاوب على أسئلة كتير.",
+        "de": "Als ich letzte Woche das Vorstellungsgespräch hatte, musste ich viele Fragen beantworten.",
+        "audio": "audio/b1/s14/tr4.mp3"
+      }
+    ]
+  }
+}
