@@ -25,6 +25,32 @@
     busy[slug].catch(function(){delete busy[slug];});
     return busy[slug];
   }
+
+  var MM_REGIONS={'Chest':['chest'],'Shoulders':['delts-front','delts-rear'],'Back':['lats'],'Trapezius':['traps-front','traps-back'],'Biceps':['biceps'],'Triceps':['triceps'],'Forearms':['forearms-front','forearms-back'],'Abs':['abs','obliques'],'Quads':['quads'],'Hamstrings':['hamstrings'],'Glutes':['glutes'],'Calves':['calves-front','calves-back'],'Lower Back':['lower-back'],'Abductors':['abductors']};
+  function renderMap(card){
+    var box=card.querySelector('.tx-map');
+    if(!box||box.getAttribute('data-done'))return;
+    var tpl=document.getElementById('tx-muscle-map');
+    if(!tpl)return;
+    box.innerHTML=tpl.innerHTML;
+    var lg=(document.querySelector('.tx')||document.documentElement).getAttribute('lang')||'en';
+    [].forEach.call(box.querySelectorAll('[data-en]'),function(n){var v=n.getAttribute('data-'+lg);if(v)n.textContent=v;});
+    var paint=function(list,color,skipColor){
+      list.forEach(function(m){
+        m=m.trim();if(!m)return;
+        (MM_REGIONS[m]||[]).forEach(function(r){
+          var ps=box.querySelectorAll('[data-r="'+r+'"]');
+          for(var i=0;i<ps.length;i++){
+            if(skipColor&&ps[i].getAttribute('fill')===skipColor)continue;
+            ps[i].setAttribute('fill',color);
+          }
+        });
+      });
+    };
+    paint((box.getAttribute('data-p')||'').split(','),'#F2305A');
+    paint((box.getAttribute('data-s')||'').split(','),'#41BD98','#F2305A');
+    box.setAttribute('data-done','1');
+  }
   function ph(v,txt){var p=v.parentNode.querySelector('.tx-ph');if(p)p.textContent=txt||'';}
   function play(v){
     var slug=v.getAttribute('data-slug');
@@ -57,6 +83,7 @@
     var open=b.getAttribute('aria-expanded')==='true';
     b.setAttribute('aria-expanded',open?'false':'true');
     panel.hidden=open;
+    if(!open)renderMap(b.closest('.tx-card'));
   });
   var days=[].slice.call(document.querySelectorAll('.tx-day')),secs=[].slice.call(document.querySelectorAll('.tx-dayc'));
   days.forEach(function(btn){btn.addEventListener('click',function(){
@@ -70,6 +97,7 @@
     var root=document.querySelector('.tx');if(!root)return;
     var KEY='training.lang',lang='en';
     try{if(localStorage.getItem(KEY)==='ar')lang='ar';}catch(e){}
+    try{var ql=new URLSearchParams(location.search).get('lang');if(ql==='ar'||ql==='en')lang=ql;}catch(e){}
     var bar=document.createElement('div');bar.className='tx-lang';
     var btn=document.createElement('button');btn.type='button';bar.appendChild(btn);root.insertBefore(bar,root.firstChild);
     function apply(){
