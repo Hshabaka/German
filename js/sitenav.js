@@ -39,9 +39,10 @@
     if ((m = p.match(/\/(a1|a2|b1)\/(index\.html)?$/))) return { kind: 'list', level: m[1] };
     if (/\/learning\/deutsch\/?(index\.html)?$/.test(p)) return { kind: 'deutsch' };
     if (/\/learning\/?(index\.html)?$/.test(p)) return { kind: 'learning' };
+    if (/\/training\/?(index\.html)?$/.test(p)) return { kind: 'training' };
     return { kind: 'home' };
   }
-  var PG = page(), HUB = /^(home|learning|deutsch)$/.test(PG.kind);
+  var PG = page(), HUB = /^(home|learning|deutsch|training)$/.test(PG.kind);
   var LV = lvOf(PG.level);
   function href(sid) { return PG.level + '/' + sdir(sid) + '/'; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -52,7 +53,7 @@
   function proxy(id) { return function () { var o = document.getElementById(id); if (o) o.click(); }; }
   function title() {
     var t = T[L], k = PG.kind, s = '';
-    if (k === 'home') s = t.home; else if (k === 'learning') s = t.learning; else if (k === 'deutsch') s = t.deutsch;
+    if (k === 'home') s = t.home; else if (k === 'learning') s = t.learning; else if (k === 'deutsch') s = t.deutsch; else if (k === 'training') s = t.training;
     else if (k === 'lesson') s = LV.code + ' · ' + slabel(PG.sid); else if (k === 'list') s = LV.code + ' · ' + t.lessons;
     else if (k === 'playlist') s = LV.code + ' · ' + t.playlist; else if (k === 'files') s = LV.code + ' · ' + t.files; else s = 'A1 · S28 · ' + t.exam;
     return s;
