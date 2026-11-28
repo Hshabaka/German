@@ -58,4 +58,41 @@
       queue();
     });
   });
+  /* Training-local language switch. Own key, does not touch the site language or sitenav. */
+  (function () {
+    var root = document.querySelector('.tx');
+    if (!root) return;
+    var KEY = 'training.lang', lang = 'en';
+    try { if (localStorage.getItem(KEY) === 'ar') lang = 'ar'; } catch (e) {}
+    var bar = document.createElement('div');
+    bar.className = 'tx-lang';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    bar.appendChild(btn);
+    root.insertBefore(bar, root.firstChild);
+    var busy = false;
+    function apply() {
+      busy = true;
+      root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      root.setAttribute('lang', lang);
+      [].forEach.call(root.querySelectorAll('[data-en]'), function (n) {
+        var v = n.getAttribute('data-' + lang);
+        if (v && n.textContent !== v) n.textContent = v;
+      });
+      btn.textContent = lang === 'ar' ? 'English' : 'عربي';
+      btn.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربي');
+      setTimeout(function () { busy = false; }, 0);
+    }
+    btn.addEventListener('click', function () {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem(KEY, lang); } catch (e) {}
+      apply();
+    });
+    /* the site script may rewrite text after load; re-apply when it does */
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () { if (!busy) apply(); })
+        .observe(root, { childList: true, characterData: true, subtree: true });
+    }
+    apply();
+  })();
 })();
