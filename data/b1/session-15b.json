@@ -1,0 +1,611 @@
+{
+  "id": "15b",
+  "level": "b1",
+  "title": "Episode 15b: Adjective endings, feminine and neutral",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=M4zmEAF0DLs",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel (part 2 of 3)",
+    "open_url": "https://www.youtube.com/watch?v=M4zmEAF0DLs"
+  },
+  "vocab": [
+    {
+      "id": "feminin",
+      "label": "Feminine nouns (die)",
+      "words": [
+        {
+          "de": "Jacke",
+          "ar": "الجاكيت",
+          "audio": "audio/b1/s15b/vocab/01-jacke.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Hose",
+          "ar": "البنطلون",
+          "audio": "audio/b1/s15b/vocab/02-hose.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Bluse",
+          "ar": "البلوزة",
+          "audio": "audio/b1/s15b/vocab/03-bluse.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Krawatte",
+          "ar": "الكرافتة",
+          "audio": "audio/b1/s15b/vocab/04-krawatte.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Mütze",
+          "ar": "الطاقية",
+          "audio": "audio/b1/s15b/vocab/05-muetze.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Tasche",
+          "ar": "الشنطة",
+          "audio": "audio/b1/s15b/vocab/06-tasche.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Brille",
+          "ar": "النظارة",
+          "audio": "audio/b1/s15b/vocab/07-brille.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Uhr",
+          "ar": "الساعة",
+          "audio": "audio/b1/s15b/vocab/08-uhr.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Größe",
+          "ar": "المقاس",
+          "audio": "audio/b1/s15b/vocab/09-groesse.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Rechnung",
+          "ar": "الفاتورة",
+          "audio": "audio/b1/s15b/vocab/10-rechnung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Umkleidekabine",
+          "ar": "غرفة القياس (البروفة)",
+          "audio": "audio/b1/s15b/vocab/11-umkleidekabine.mp3",
+          "article": "die"
+        }
+      ]
+    },
+    {
+      "id": "neutral",
+      "label": "Neutral nouns (das)",
+      "words": [
+        {
+          "de": "Hemd",
+          "ar": "القميص",
+          "audio": "audio/b1/s15b/vocab/12-hemd.mp3",
+          "article": "das"
+        },
+        {
+          "de": "T-Shirt",
+          "ar": "التي شيرت",
+          "audio": "audio/b1/s15b/vocab/13-t-shirt.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Kleid",
+          "ar": "الفستان",
+          "audio": "audio/b1/s15b/vocab/14-kleid.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Sakko",
+          "ar": "البليزر",
+          "audio": "audio/b1/s15b/vocab/15-sakko.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Schuhgeschäft",
+          "ar": "محل الأحذية",
+          "audio": "audio/b1/s15b/vocab/16-schuhgeschaeft.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Angebot",
+          "ar": "العرض / التخفيض",
+          "audio": "audio/b1/s15b/vocab/17-angebot.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Material",
+          "ar": "الخامة",
+          "audio": "audio/b1/s15b/vocab/18-material.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Schaufenster",
+          "ar": "الفاترينة",
+          "audio": "audio/b1/s15b/vocab/19-schaufenster.mp3",
+          "article": "das"
+        }
+      ]
+    },
+    {
+      "id": "adj",
+      "label": "Adjectives",
+      "words": [
+        {
+          "de": "dunkel",
+          "ar": "غامق (dunkle عند التصريف)",
+          "audio": "audio/b1/s15b/vocab/20-dunkel.mp3"
+        },
+        {
+          "de": "hell",
+          "ar": "فاتح",
+          "audio": "audio/b1/s15b/vocab/21-hell.mp3"
+        },
+        {
+          "de": "kurz",
+          "ar": "قصير",
+          "audio": "audio/b1/s15b/vocab/22-kurz.mp3"
+        },
+        {
+          "de": "lang",
+          "ar": "طويل",
+          "audio": "audio/b1/s15b/vocab/23-lang.mp3"
+        },
+        {
+          "de": "sportlich",
+          "ar": "رياضي",
+          "audio": "audio/b1/s15b/vocab/24-sportlich.mp3"
+        },
+        {
+          "de": "klassisch",
+          "ar": "كلاسيكي",
+          "audio": "audio/b1/s15b/vocab/25-klassisch.mp3"
+        },
+        {
+          "de": "kaputt",
+          "ar": "مقطوع / بايز",
+          "audio": "audio/b1/s15b/vocab/26-kaputt.mp3"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Ich glaube, dass die neue Jacke perfekt zu meiner schwarzen Hose passt.",
+      "ar": "أعتقد إن الجاكيت الجديد بيناسب البنطلون الأسود تمامًا.",
+      "audio": "audio/b1/s15b/s01-ich-glaube-dass-die-neue-jacke-perfekt-zu-me.mp3"
+    },
+    {
+      "de": "Obwohl das weiße Hemd sehr teuer ist, kaufe ich ein ähnliches T-Shirt.",
+      "ar": "رغم إن القميص الأبيض غالي جدًا، هشتري تي شيرت مشابه.",
+      "audio": "audio/b1/s15b/s02-obwohl-das-weisse-hemd-sehr-teuer-ist-kaufe-.mp3"
+    },
+    {
+      "de": "Ich suche ein kurzes Kleid für die Party, weil das alte Kleid leider kaputt ist.",
+      "ar": "بدور على فستان قصير للحفلة، لأن الفستان القديم مقطوع.",
+      "audio": "audio/b1/s15b/s03-ich-suche-ein-kurzes-kleid-fuer-die-party-we.mp3"
+    },
+    {
+      "de": "Wir haben heute eine riesige Tasche gekauft, um mit der kleinen Familie ans Meer zu fahren.",
+      "ar": "اشترينا النهارده شنطة ضخمة عشان نروح البحر مع العيلة الصغيرة.",
+      "audio": "audio/b1/s15b/s04-wir-haben-heute-eine-riesige-tasche-gekauft-.mp3"
+    },
+    {
+      "de": "Mein sportliches Sakko sieht sehr gut aus, aber ich brauche es heute nicht.",
+      "ar": "البليزر الرياضي بتاعي شكله حلو أوي، بس مش محتاجه النهارده.",
+      "audio": "audio/b1/s15b/s05-mein-sportliches-sakko-sieht-sehr-gut-aus-ab.mp3"
+    },
+    {
+      "de": "Ich muss die falsche Größe umtauschen, die ich gestern gekauft habe.",
+      "ar": "لازم أبدل المقاس الغلط اللي اشتريته إمبارح.",
+      "audio": "audio/b1/s15b/s06-ich-muss-die-falsche-groesse-umtauschen-die-.mp3"
+    },
+    {
+      "de": "Frau Müller geht mit einer dunklen Brille nach draußen, weil die Sonne stark scheint.",
+      "ar": "الست مولر خارجة بنظارة غامقة، لأن الشمس قوية.",
+      "audio": "audio/b1/s15b/s07-frau-mueller-geht-mit-einer-dunklen-brille-n.mp3"
+    },
+    {
+      "de": "Hast du das rote Kleid gesehen, das im Schaufenster hängt?",
+      "ar": "شفت الفستان الأحمر اللي معلق في الفاترينة؟",
+      "audio": "audio/b1/s15b/s08-hast-du-das-rote-kleid-gesehen-das-im-schauf.mp3"
+    },
+    {
+      "de": "Wenn du in einem schicken Restaurant essen möchtest, musst du eine elegante Krawatte tragen.",
+      "ar": "لو عايز تاكل في مطعم شيك، لازم تلبس كرافتة أنيقة.",
+      "audio": "audio/b1/s15b/s09-wenn-du-in-einem-schicken-restaurant-essen-m.mp3"
+    },
+    {
+      "de": "Aus welchem weichen Material ist dieses schöne T-Shirt gemacht?",
+      "ar": "التي شيرت الحلو ده معمول من أنهي خامة ناعمة؟",
+      "audio": "audio/b1/s15b/s10-aus-welchem-weichen-material-ist-dieses-scho.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Jacke",
+      "ar": "الجاكيت",
+      "audio": "audio/b1/s15b/vocab/01-jacke.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Hose",
+      "ar": "البنطلون",
+      "audio": "audio/b1/s15b/vocab/02-hose.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Bluse",
+      "ar": "البلوزة",
+      "audio": "audio/b1/s15b/vocab/03-bluse.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Krawatte",
+      "ar": "الكرافتة",
+      "audio": "audio/b1/s15b/vocab/04-krawatte.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Mütze",
+      "ar": "الطاقية",
+      "audio": "audio/b1/s15b/vocab/05-muetze.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Tasche",
+      "ar": "الشنطة",
+      "audio": "audio/b1/s15b/vocab/06-tasche.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Brille",
+      "ar": "النظارة",
+      "audio": "audio/b1/s15b/vocab/07-brille.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Uhr",
+      "ar": "الساعة",
+      "audio": "audio/b1/s15b/vocab/08-uhr.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Größe",
+      "ar": "المقاس",
+      "audio": "audio/b1/s15b/vocab/09-groesse.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Rechnung",
+      "ar": "الفاتورة",
+      "audio": "audio/b1/s15b/vocab/10-rechnung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Umkleidekabine",
+      "ar": "غرفة القياس (البروفة)",
+      "audio": "audio/b1/s15b/vocab/11-umkleidekabine.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Hemd",
+      "ar": "القميص",
+      "audio": "audio/b1/s15b/vocab/12-hemd.mp3",
+      "article": "das"
+    },
+    {
+      "de": "T-Shirt",
+      "ar": "التي شيرت",
+      "audio": "audio/b1/s15b/vocab/13-t-shirt.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Kleid",
+      "ar": "الفستان",
+      "audio": "audio/b1/s15b/vocab/14-kleid.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Sakko",
+      "ar": "البليزر",
+      "audio": "audio/b1/s15b/vocab/15-sakko.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Schuhgeschäft",
+      "ar": "محل الأحذية",
+      "audio": "audio/b1/s15b/vocab/16-schuhgeschaeft.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Angebot",
+      "ar": "العرض / التخفيض",
+      "audio": "audio/b1/s15b/vocab/17-angebot.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Material",
+      "ar": "الخامة",
+      "audio": "audio/b1/s15b/vocab/18-material.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Schaufenster",
+      "ar": "الفاترينة",
+      "audio": "audio/b1/s15b/vocab/19-schaufenster.mp3",
+      "article": "das"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Die neue Jacke passt perfekt zu meiner _______ (schwarz) Hose.",
+      "options": [
+        "schwarzen",
+        "schwarze",
+        "schwarzes"
+      ],
+      "answer": 0,
+      "why": "داتيف مؤنث بعد zu = دايمًا en.",
+      "ar": "الجاكيت بيناسب البنطلون الأسود."
+    },
+    {
+      "prompt": "Obwohl das _______ (weiß) Hemd sehr teuer ist, kaufe ich es nicht.",
+      "options": [
+        "weiße",
+        "weißes",
+        "weißen"
+      ],
+      "answer": 0,
+      "why": "محايد معرفة في الفاعل = e.",
+      "ar": "رغم إن القميص الأبيض غالي، مش هشتريه."
+    },
+    {
+      "prompt": "Ich suche ein _______ (kurz) Kleid für die Party.",
+      "options": [
+        "kurzes",
+        "kurze",
+        "kurzen"
+      ],
+      "answer": 0,
+      "why": "محايد نكرة في المفعول = الصفة تشد حيلها: es.",
+      "ar": "بدور على فستان قصير للحفلة."
+    },
+    {
+      "prompt": "Wir haben eine _______ (riesig) Tasche gekauft.",
+      "options": [
+        "riesige",
+        "riesiges",
+        "riesigen"
+      ],
+      "answer": 0,
+      "why": "مؤنث فاعل ومفعول زي بعض: دايمًا e.",
+      "ar": "اشترينا شنطة ضخمة."
+    },
+    {
+      "prompt": "Frau Müller geht mit einer _______ (dunkel) Brille nach draußen.",
+      "options": [
+        "dunklen",
+        "dunkle",
+        "dunkeler"
+      ],
+      "answer": 0,
+      "why": "داتيف = en، وdunkel بتحذف حرف الـ e.",
+      "ar": "خارجة بنظارة غامقة."
+    },
+    {
+      "prompt": "Hast du das _______ (rot) Kleid gesehen?",
+      "options": [
+        "rote",
+        "rotes",
+        "roten"
+      ],
+      "answer": 0,
+      "why": "محايد معرفة في المفعول = e.",
+      "ar": "شفت الفستان الأحمر؟"
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١٥ ب من B1: نهايات الصفة مع المؤنث والمحايد. المؤنث دايمًا e (إلا مجرور en)، والمحايد e للمعرفة وes للنكرة. مع قاموس الملابس والتسوق كامل."
+  },
+  "grammar": [
+    {
+      "title": "المؤنث: أسهل حالة",
+      "rule": "فاعل أو مفعول: الصفة دايمًا e (معرفة أو نكرة). مجرور: دايمًا en.",
+      "forms": [
+        "die/eine schöne Jacke",
+        "der/einer schönen Jacke"
+      ],
+      "examples": [
+        {
+          "de": "Ich muss die falsche Größe umtauschen.",
+          "ar": "لازم أبدل المقاس الغلط."
+        }
+      ]
+    },
+    {
+      "title": "المحايد: e وال es",
+      "rule": "معرفة = e (das rote Hemd)، نكرة = es (ein rotes Hemd). مجرور: دايمًا en.",
+      "forms": [
+        "das rote Hemd",
+        "ein rotes Hemd",
+        "dem roten Hemd"
+      ],
+      "examples": [
+        {
+          "de": "Ich suche ein kurzes Kleid für die Party.",
+          "ar": "بدور على فستان قصير للحفلة."
+        }
+      ]
+    },
+    {
+      "title": "تريكة dunkel",
+      "rule": "زي teuer بالظبط: dunkel بتحذف حرف الـ e عند التصريف: dunkle/dunklen مش dunkele.",
+      "forms": [
+        "dunkel - eine dunkle Brille"
+      ],
+      "examples": [
+        {
+          "de": "Frau Müller geht mit einer dunklen Brille nach draußen.",
+          "ar": "الست مولر خارجة بنظارة غامقة."
+        }
+      ]
+    },
+    {
+      "title": "فخ dieses",
+      "rule": "dieses بتتعامل زي المعرفة بالظبط: الصفة بعدها e مش es: dieses schöne T-Shirt.",
+      "forms": [
+        "dieses schöne T-Shirt"
+      ],
+      "examples": [
+        {
+          "de": "Aus welchem weichen Material ist dieses schöne T-Shirt gemacht?",
+          "ar": "التي شيرت ده معمول من أنهي خامة؟"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "glaube,",
+          "Ich",
+          "dass die neue Jacke",
+          "perfekt passt."
+        ],
+        "answer": "Ich glaube, dass die neue Jacke perfekt passt.",
+        "ar": "أعتقد إن الجاكيت الجديد بيناسب تمامًا."
+      },
+      {
+        "tiles": [
+          "suche",
+          "ein kurzes Kleid",
+          "Ich",
+          "für die Party."
+        ],
+        "answer": "Ich suche ein kurzes Kleid für die Party.",
+        "ar": "بدور على فستان قصير للحفلة."
+      },
+      {
+        "tiles": [
+          "muss",
+          "die falsche Größe",
+          "Ich",
+          "umtauschen."
+        ],
+        "answer": "Ich muss die falsche Größe umtauschen.",
+        "ar": "لازم أبدل المقاس الغلط."
+      },
+      {
+        "tiles": [
+          "geht",
+          "mit einer dunklen Brille",
+          "Frau Müller",
+          "nach draußen."
+        ],
+        "answer": "Frau Müller geht mit einer dunklen Brille nach draußen.",
+        "ar": "الست مولر خارجة بنظارة غامقة."
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Das rote Hemd ist im Angebot.",
+          "Das rotes Hemd ist im Angebot."
+        ],
+        "answer": 0,
+        "why": "محايد معرفة = e؛ الـ es للنكرة بس.",
+        "ar": "القميص الأحمر في العرض."
+      },
+      {
+        "options": [
+          "Ich kaufe ein rotes Hemd.",
+          "Ich kaufe ein rote Hemd."
+        ],
+        "answer": 0,
+        "why": "محايد نكرة = es.",
+        "ar": "هشتري قميص أحمر."
+      },
+      {
+        "options": [
+          "Die schöne Jacke ist teuer.",
+          "Die schönen Jacke ist teuer."
+        ],
+        "answer": 0,
+        "why": "مؤنث في الفاعل والمفعول: دايمًا e.",
+        "ar": "الجاكيت الحلو غالي."
+      },
+      {
+        "options": [
+          "Sie geht mit einer dunklen Brille raus.",
+          "Sie geht mit einer dunkele Brille raus."
+        ],
+        "answer": 0,
+        "why": "dunkel بتحذف الـ e عند التصريف: dunklen.",
+        "ar": "خارجة بنظارة غامقة."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "أبحث عن فستان قصير للحفلة لأن الفستان القديم مقطوع.",
+        "de": "Ich suche ein kurzes Kleid für die Party, weil das alte Kleid leider kaputt ist.",
+        "audio": "audio/b1/s15b/tr1.mp3"
+      },
+      {
+        "ar": "شفت الفستان الأحمر اللي في الفاترينة؟",
+        "de": "Hast du das rote Kleid gesehen, das im Schaufenster hängt?",
+        "audio": "audio/b1/s15b/tr2.mp3"
+      },
+      {
+        "ar": "لازم أبدل المقاس الغلط اللي اشتريته إمبارح.",
+        "de": "Ich muss die falsche Größe umtauschen, die ich gestern gekauft habe.",
+        "audio": "audio/b1/s15b/tr3.mp3"
+      },
+      {
+        "ar": "لو عايز تاكل في مطعم شيك، لازم تلبس كرافتة أنيقة.",
+        "de": "Wenn du in einem schicken Restaurant essen möchtest, musst du eine elegante Krawatte tragen.",
+        "audio": "audio/b1/s15b/tr4.mp3"
+      }
+    ]
+  }
+}
