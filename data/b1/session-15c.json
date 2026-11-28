@@ -1,0 +1,450 @@
+{
+  "id": "15c",
+  "level": "b1",
+  "title": "Episode 15c: Adjective endings, plural and spelling traps",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=mY7J86fxUEI",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel (part 3 of 3)",
+    "open_url": "https://www.youtube.com/watch?v=mY7J86fxUEI"
+  },
+  "vocab": [
+    {
+      "id": "plural",
+      "label": "Plural clothing nouns (die ... Plural)",
+      "words": [
+        {
+          "de": "Schuhe",
+          "ar": "الأحذية",
+          "audio": "audio/b1/s15c/vocab/01-schuhe.mp3",
+          "article": "die (Plural)"
+        },
+        {
+          "de": "Stiefel",
+          "ar": "البوتس",
+          "audio": "audio/b1/s15c/vocab/02-stiefel.mp3",
+          "article": "die (Plural)"
+        },
+        {
+          "de": "Socken",
+          "ar": "الشرابات",
+          "audio": "audio/b1/s15c/vocab/03-socken.mp3",
+          "article": "die (Plural)"
+        },
+        {
+          "de": "Klamotten",
+          "ar": "الهدوم",
+          "audio": "audio/b1/s15c/vocab/04-klamotten.mp3",
+          "article": "die (Plural)"
+        },
+        {
+          "de": "Handschuhe",
+          "ar": "الجوانتيات",
+          "audio": "audio/b1/s15c/vocab/05-handschuhe.mp3",
+          "article": "die (Plural)"
+        },
+        {
+          "de": "Armband",
+          "ar": "الإسوارة",
+          "audio": "audio/b1/s15c/vocab/06-armband.mp3",
+          "article": "das"
+        }
+      ]
+    },
+    {
+      "id": "adj",
+      "label": "Adjectives and spelling traps",
+      "words": [
+        {
+          "de": "bequem",
+          "ar": "مريح",
+          "audio": "audio/b1/s15c/vocab/07-bequem.mp3"
+        },
+        {
+          "de": "günstig",
+          "ar": "رخيص / في متناول اليد",
+          "audio": "audio/b1/s15c/vocab/08-guenstig.mp3"
+        },
+        {
+          "de": "elegant",
+          "ar": "أنيق / شيك",
+          "audio": "audio/b1/s15c/vocab/09-elegant.mp3"
+        },
+        {
+          "de": "kariert",
+          "ar": "كاروهات",
+          "audio": "audio/b1/s15c/vocab/10-kariert.mp3"
+        },
+        {
+          "de": "dunkel",
+          "ar": "غامق (dunkle)",
+          "audio": "audio/b1/s15c/vocab/11-dunkel.mp3"
+        },
+        {
+          "de": "teuer",
+          "ar": "غالي (teure)",
+          "audio": "audio/b1/s15c/vocab/12-teuer.mp3"
+        },
+        {
+          "de": "hoch",
+          "ar": "عالي (hohe)",
+          "audio": "audio/b1/s15c/vocab/13-hoch.mp3"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Ich kaufe die schönen Taschen.",
+      "ar": "أنا بشتري الشنط الجميلة.",
+      "audio": "audio/b1/s15c/s01-ich-kaufe-die-schoenen-taschen.mp3"
+    },
+    {
+      "de": "Obwohl ich das teure schwarze Kleid sehr schön finde, kaufe ich lieber den günstigen Pullover.",
+      "ar": "رغم إني شايف الفستان الأسود الغالي حلو جدًا، هشتري البلوفر الرخيص على طول.",
+      "audio": "audio/b1/s15c/s02-obwohl-ich-das-teure-schwarze-kleid-sehr-sch.mp3"
+    },
+    {
+      "de": "Herr Müller fährt jeden Morgen mit seinem neuen schnellen Auto zur Arbeit.",
+      "ar": "الأستاذ مولر بيسوق كل صبح بعربيته الجديدة السريعة للشغل.",
+      "audio": "audio/b1/s15c/s03-herr-mueller-faehrt-jeden-morgen-mit-seinem-.mp3"
+    },
+    {
+      "de": "Hast du die neuen bequemen Schuhe gesehen?",
+      "ar": "شفت الجزمة الجديدة المريحة؟",
+      "audio": "audio/b1/s15c/s04-hast-du-die-neuen-bequemen-schuhe-gesehen.mp3"
+    },
+    {
+      "de": "Wir haben uns für das kleine Hotel entschieden, weil es in einer ruhigen dunklen Straße liegt.",
+      "ar": "اخترنا الأوتيل الصغير، لأنه في شارع هادي ومضلل.",
+      "audio": "audio/b1/s15c/s05-wir-haben-uns-fuer-das-kleine-hotel-entschie.mp3"
+    },
+    {
+      "de": "Nachdem ich meine alten Klamotten gespendet habe, brauche ich einen warmen dicken Mantel.",
+      "ar": "بعد ما تبرعت بهدومي القديمة، محتاج بالطو تقيل ودافي.",
+      "audio": "audio/b1/s15c/s06-nachdem-ich-meine-alten-klamotten-gespendet-.mp3"
+    },
+    {
+      "de": "Wir wohnen in einem hohen Gebäude, das neben dem alten Bahnhof liegt.",
+      "ar": "إحنا ساكنين في عمارة عالية جنب المحطة القديمة.",
+      "audio": "audio/b1/s15c/s07-wir-wohnen-in-einem-hohen-gebaeude-das-neben.mp3"
+    },
+    {
+      "de": "Ich trage heute keinen schweren Rucksack, weil mein Rücken weh tut.",
+      "ar": "مش لابس شنطة ضهر تقيلة النهارده، لأن ضهري بيوجعني.",
+      "audio": "audio/b1/s15c/s08-ich-trage-heute-keinen-schweren-rucksack-wei.mp3"
+    },
+    {
+      "de": "Sie hat ein dunkles T-Shirt und eine kurze Jeans an.",
+      "ar": "هي لابسة تي شيرت غامق وجينز قصير.",
+      "audio": "audio/b1/s15c/s09-sie-hat-ein-dunkles-t-shirt-und-eine-kurze-j.mp3"
+    },
+    {
+      "de": "Gefällt dir der karierte Rock oder bevorzugst du die einfarbige Hose?",
+      "ar": "عاجبك الجيبون الكاروهات ولا بتفضل البنطلون السادة؟",
+      "audio": "audio/b1/s15c/s10-gefaellt-dir-der-karierte-rock-oder-bevorzug.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Schuhe",
+      "ar": "الأحذية",
+      "audio": "audio/b1/s15c/vocab/01-schuhe.mp3",
+      "article": "die (Plural)"
+    },
+    {
+      "de": "Stiefel",
+      "ar": "البوتس",
+      "audio": "audio/b1/s15c/vocab/02-stiefel.mp3",
+      "article": "die (Plural)"
+    },
+    {
+      "de": "Socken",
+      "ar": "الشرابات",
+      "audio": "audio/b1/s15c/vocab/03-socken.mp3",
+      "article": "die (Plural)"
+    },
+    {
+      "de": "Klamotten",
+      "ar": "الهدوم",
+      "audio": "audio/b1/s15c/vocab/04-klamotten.mp3",
+      "article": "die (Plural)"
+    },
+    {
+      "de": "Handschuhe",
+      "ar": "الجوانتيات",
+      "audio": "audio/b1/s15c/vocab/05-handschuhe.mp3",
+      "article": "die (Plural)"
+    },
+    {
+      "de": "Armband",
+      "ar": "الإسوارة",
+      "audio": "audio/b1/s15c/vocab/06-armband.mp3",
+      "article": "das"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Hast du die _______ (neu) _______ (bequem) Schuhe gesehen?",
+      "options": [
+        "neuen bequemen",
+        "neue bequeme",
+        "neuen bequem"
+      ],
+      "answer": 0,
+      "why": "جمع مع أداة = كل الصفات en.",
+      "ar": "شفت الجزمة الجديدة المريحة؟"
+    },
+    {
+      "prompt": "Wir wohnen in einem _______ (hoch) Gebäude.",
+      "options": [
+        "hohen",
+        "hochen",
+        "hohe"
+      ],
+      "answer": 0,
+      "why": "hoch بتفقد حرف الـ c عند التصريف.",
+      "ar": "ساكنين في عمارة عالية."
+    },
+    {
+      "prompt": "Das ist ein _______ (teuer) Auto.",
+      "options": [
+        "teures",
+        "teueres",
+        "teuer"
+      ],
+      "answer": 0,
+      "why": "نكرة محايد = es، وteuer بتحذف الـ e.",
+      "ar": "دي عربية غالية."
+    },
+    {
+      "prompt": "Er wohnt in einer _______ (laut) Straße.",
+      "options": [
+        "lauten",
+        "lautem",
+        "laute"
+      ],
+      "answer": 0,
+      "why": "مجرور = دايمًا en.",
+      "ar": "ساكن في شارع صاخب."
+    },
+    {
+      "prompt": "Das sind meine _______ (neu) Schuhe.",
+      "options": [
+        "neuen",
+        "neue",
+        "neues"
+      ],
+      "answer": 0,
+      "why": "جمع مع meine = en.",
+      "ar": "دي جزمتي الجديدة."
+    },
+    {
+      "prompt": "Sie hat ein _______ (dunkel) T-Shirt an.",
+      "options": [
+        "dunkles",
+        "dunkeles",
+        "dunkle"
+      ],
+      "answer": 0,
+      "why": "نكرة محايد = es، وdunkel بتحذف الـ e.",
+      "ar": "لابسة تي شيرت غامق."
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١٥ ج من B1: تصريف الصفات في الجمع (كلهم en)، تراكم الصفات، ومطبات الإملاء dunkel وteuer وhoch، مع الخلاصة السحرية للقاعدة كلها."
+  },
+  "grammar": [
+    {
+      "title": "الجمع: أسهل حالة",
+      "rule": "بمجرد وجود أداة قبل اسم الجمع، كل الصفات تاخد en: die schönen Taschen، meine neuen Schuhe.",
+      "forms": [
+        "die schönen Taschen",
+        "keine alten Klamotten"
+      ],
+      "examples": [
+        {
+          "de": "Ich kaufe die schönen Taschen.",
+          "ar": "بشتري الشنط الجميلة."
+        }
+      ]
+    },
+    {
+      "title": "تراكم الصفات",
+      "rule": "لو فيه صفتين ورا بعض، الاتنين بياخدوا نفس النهاية حسب القاعدة: das teure schwarze Kleid، die neuen bequemen Schuhe.",
+      "forms": [
+        "das teure schwarze Kleid",
+        "sein neues schnelles Auto"
+      ],
+      "examples": [
+        {
+          "de": "Herr Müller fährt mit seinem neuen schnellen Auto zur Arbeit.",
+          "ar": "مولر بيسوق بعربيته الجديدة السريعة للشغل."
+        }
+      ]
+    },
+    {
+      "title": "مطبات الإملاء الثلاثة",
+      "rule": "dunkel بتحذف الـ e (dunkle)، teuer بتحذف الـ e (teure)، hoch بتفقد الـ c (hohe). احفظهم كأغنية: dunkel-teuer-hoch.",
+      "forms": [
+        "dunkel - dunkle",
+        "teuer - teure",
+        "hoch - hohe"
+      ],
+      "examples": [
+        {
+          "de": "Wir wohnen in einem hohen Gebäude.",
+          "ar": "ساكنين في عمارة عالية."
+        }
+      ]
+    },
+    {
+      "title": "القاعدة السحرية",
+      "rule": "المذكر en دايمًا (إلا فاعل). المؤنث والمحايد e (معرفة) وes (نكرة محايد). المجرور والجمع en دايمًا.",
+      "forms": [
+        "der neue Mann / einen neuen Mann",
+        "die neue Tasche",
+        "das neue Hemd / ein neues Hemd",
+        "mit dem neuen Auto"
+      ],
+      "examples": [
+        {
+          "de": "Ich trage heute keinen schweren Rucksack.",
+          "ar": "مش لابس شنطة ضهر تقيلة النهارده."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "kaufe",
+          "die schönen Taschen.",
+          "Ich"
+        ],
+        "answer": "Ich kaufe die schönen Taschen.",
+        "ar": "بشتري الشنط الجميلة."
+      },
+      {
+        "tiles": [
+          "fährt",
+          "mit seinem neuen schnellen Auto",
+          "Herr Müller",
+          "zur Arbeit."
+        ],
+        "answer": "Herr Müller fährt mit seinem neuen schnellen Auto zur Arbeit.",
+        "ar": "مولر بيسوق بعربيته الجديدة السريعة للشغل."
+      },
+      {
+        "tiles": [
+          "wohnen",
+          "in einem hohen Gebäude.",
+          "Wir"
+        ],
+        "answer": "Wir wohnen in einem hohen Gebäude.",
+        "ar": "ساكنين في عمارة عالية."
+      },
+      {
+        "tiles": [
+          "trage",
+          "heute keinen schweren Rucksack.",
+          "Ich"
+        ],
+        "answer": "Ich trage heute keinen schweren Rucksack.",
+        "ar": "مش لابس شنطة ضهر تقيلة النهارده."
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Ich trinke gerne einen starken Kaffee am Morgen.",
+          "Ich trinke gerne einen starker Kaffee am Morgen."
+        ],
+        "answer": 0,
+        "why": "مذكر في المفعول = en.",
+        "ar": "بحب أشرب قهوة قوية الصبح."
+      },
+      {
+        "options": [
+          "Sie geht mit ihrer kleinen Schwester in den Zoo.",
+          "Sie geht mit ihrer kleine Schwester in den Zoo."
+        ],
+        "answer": 0,
+        "why": "مجرور مؤنث = en.",
+        "ar": "رايحة مع أختها الصغيرة للجنينة."
+      },
+      {
+        "options": [
+          "Wir haben ein teures Auto gekauft.",
+          "Wir haben ein teueres Auto gekauft."
+        ],
+        "answer": 0,
+        "why": "teuer بتحذف الـ e: teures.",
+        "ar": "اشترينا عربية غالية."
+      },
+      {
+        "options": [
+          "Hast du meine neuen sportlichen Schuhe gesehen?",
+          "Hast du meine neue sportliche Schuhe gesehen?"
+        ],
+        "answer": 0,
+        "why": "جمع = الصفات كلها en.",
+        "ar": "شفت جزمتي الرياضية الجديدة؟"
+      }
+    ],
+    "translate": [
+      {
+        "ar": "أنا أشتري الشنط الجميلة.",
+        "de": "Ich kaufe die schönen Taschen.",
+        "audio": "audio/b1/s15c/tr1.mp3"
+      },
+      {
+        "ar": "شفت الجزمة الجديدة المريحة؟",
+        "de": "Hast du die neuen bequemen Schuhe gesehen?",
+        "audio": "audio/b1/s15c/tr2.mp3"
+      },
+      {
+        "ar": "بعد ما تبرعت بهدومي القديمة، محتاج بالطو تقيل دافي.",
+        "de": "Nachdem ich meine alten Klamotten gespendet habe, brauche ich einen warmen dicken Mantel.",
+        "audio": "audio/b1/s15c/tr3.mp3"
+      },
+      {
+        "ar": "ساكنين في عمارة عالية جنب المحطة القديمة.",
+        "de": "Wir wohnen in einem hohen Gebäude, das neben dem alten Bahnhof liegt.",
+        "audio": "audio/b1/s15c/tr4.mp3"
+      }
+    ]
+  }
+}
