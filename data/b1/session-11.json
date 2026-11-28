@@ -1,0 +1,424 @@
+{
+  "id": 11,
+  "level": "b1",
+  "title": "Episode 11: After that (nachdem and time order)",
+  "video": {
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=gIvUFzTZ-pc",
+    "backup": "Copied in Notion",
+    "note": "Lesson video from the teacher's YouTube channel",
+    "open_url": "https://www.youtube.com/watch?v=gIvUFzTZ-pc"
+  },
+  "vocab": [
+    {
+      "id": "verben",
+      "label": "Verbs",
+      "words": [
+        {
+          "de": "bestehen",
+          "ar": "ينجح في امتحان (hat bestanden)",
+          "audio": "audio/b1/s11/vocab/01-bestehen.mp3"
+        },
+        {
+          "de": "abschließen",
+          "ar": "ينهي / يتم دراسة (hat abgeschlossen)",
+          "audio": "audio/b1/s11/vocab/02-abschliessen.mp3"
+        },
+        {
+          "de": "sich bewerben",
+          "ar": "يتقدم لوظيفة (hat sich beworben)",
+          "audio": "audio/b1/s11/vocab/03-sich-bewerben.mp3"
+        },
+        {
+          "de": "aufräumen",
+          "ar": "يرتب (hat aufgeräumt)",
+          "audio": "audio/b1/s11/vocab/04-aufraeumen.mp3"
+        },
+        {
+          "de": "abwaschen",
+          "ar": "يغسل الأطباق (hat abgewaschen)",
+          "audio": "audio/b1/s11/vocab/05-abwaschen.mp3"
+        },
+        {
+          "de": "duschen",
+          "ar": "يستحمى (hat geduscht)",
+          "audio": "audio/b1/s11/vocab/06-duschen.mp3"
+        }
+      ]
+    },
+    {
+      "id": "woerter",
+      "label": "Nouns",
+      "words": [
+        {
+          "de": "Studium",
+          "ar": "الدراسة الجامعية",
+          "audio": "audio/b1/s11/vocab/07-studium.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Bewerbung",
+          "ar": "طلب التوظيف",
+          "audio": "audio/b1/s11/vocab/08-bewerbung.mp3",
+          "article": "die"
+        },
+        {
+          "de": "Geschirr",
+          "ar": "الأطباق / المائدة",
+          "audio": "audio/b1/s11/vocab/09-geschirr.mp3",
+          "article": "das"
+        },
+        {
+          "de": "Abteilung",
+          "ar": "القسم في شركة",
+          "audio": "audio/b1/s11/vocab/10-abteilung.mp3",
+          "article": "die"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "de": "Nachdem ich die Hausaufgaben gemacht habe, treffe ich meine Freunde.",
+      "ar": "بعد ما بخلص الواجب، بقابل أصحابي.",
+      "audio": "audio/b1/s11/s01-nachdem-ich-die-hausaufgaben-gemacht-habe-tr.mp3"
+    },
+    {
+      "de": "Nachdem ich die Hausaufgaben gemacht hatte, habe ich meine Freunde getroffen.",
+      "ar": "بعد ما خلصت الواجب، قابلت أصحابي.",
+      "audio": "audio/b1/s11/s02-nachdem-ich-die-hausaufgaben-gemacht-hatte-h.mp3"
+    },
+    {
+      "de": "Nachdem er das Auto repariert hatte, fuhr er in den Urlaub.",
+      "ar": "بعد ما صلح العربية، سافر في الأجازة.",
+      "audio": "audio/b1/s11/s03-nachdem-er-das-auto-repariert-hatte-fuhr-er-.mp3"
+    },
+    {
+      "de": "Nachdem ich die Wohnung aufgeräumt habe, sehe ich einen Film.",
+      "ar": "بعد ما برتب الشقة، بتفرج على فيلم.",
+      "audio": "audio/b1/s11/s04-nachdem-ich-die-wohnung-aufgeraeumt-habe-seh.mp3"
+    },
+    {
+      "de": "Nachdem Ahmed sein Studium abgeschlossen hatte, suchte er einen Job.",
+      "ar": "بعد ما أحمد أنهى دراسته، دوّر على شغل.",
+      "audio": "audio/b1/s11/s05-nachdem-ahmed-sein-studium-abgeschlossen-hat.mp3"
+    },
+    {
+      "de": "Nachdem wir gegessen hatten, haben wir das Geschirr abgewaschen.",
+      "ar": "بعد ما كلنا، غسلنا الأطباق.",
+      "audio": "audio/b1/s11/s06-nachdem-wir-gegessen-hatten-haben-wir-das-ge.mp3"
+    },
+    {
+      "de": "Ich gehe oft spazieren, nachdem ich das Abendessen gekocht habe.",
+      "ar": "بتمشى كتير بعد ما أطبخ العشا.",
+      "audio": "audio/b1/s11/s07-ich-gehe-oft-spazieren-nachdem-ich-das-abend.mp3"
+    },
+    {
+      "de": "Nachdem sie in Deutschland angekommen war, hat sie einen Sprachkurs besucht.",
+      "ar": "بعد ما وصلت ألمانيا، حضرت كورس لغة.",
+      "audio": "audio/b1/s11/s08-nachdem-sie-in-deutschland-angekommen-war-ha.mp3"
+    },
+    {
+      "de": "Nachdem der Chef die E-Mail gelesen hatte, antwortete er sofort.",
+      "ar": "بعد ما المدير قرا الإيميل، رد على طول.",
+      "audio": "audio/b1/s11/s09-nachdem-der-chef-die-e-mail-gelesen-hatte-an.mp3"
+    },
+    {
+      "de": "Nachdem ich gefrühstückt habe, gehe ich zur Arbeit.",
+      "ar": "بعد ما بفطر، بروح الشغل.",
+      "audio": "audio/b1/s11/s10-nachdem-ich-gefruehstueckt-habe-gehe-ich-zur.mp3"
+    },
+    {
+      "de": "Nachdem ich mein Zimmer aufgeräumt hatte, bin ich ins Bett gegangen.",
+      "ar": "بعد ما رتبت أوضتي، رحت نمت.",
+      "audio": "audio/b1/s11/s11-nachdem-ich-mein-zimmer-aufgeraeumt-hatte-bi.mp3"
+    },
+    {
+      "de": "Nachdem ich Deutsch gelernt habe, fliege ich nach Berlin.",
+      "ar": "بعد ما أتعلم ألماني، هسافر برلين.",
+      "audio": "audio/b1/s11/s12-nachdem-ich-deutsch-gelernt-habe-fliege-ich-.mp3"
+    }
+  ],
+  "cards": [
+    {
+      "de": "Studium",
+      "ar": "الدراسة الجامعية",
+      "audio": "audio/b1/s11/vocab/07-studium.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Bewerbung",
+      "ar": "طلب التوظيف",
+      "audio": "audio/b1/s11/vocab/08-bewerbung.mp3",
+      "article": "die"
+    },
+    {
+      "de": "Geschirr",
+      "ar": "الأطباق / المائدة",
+      "audio": "audio/b1/s11/vocab/09-geschirr.mp3",
+      "article": "das"
+    },
+    {
+      "de": "Abteilung",
+      "ar": "القسم في شركة",
+      "audio": "audio/b1/s11/vocab/10-abteilung.mp3",
+      "article": "die"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Nachdem er das Auto repariert _______, fuhr er in den Urlaub.",
+      "options": [
+        "hatte",
+        "hat",
+        "war"
+      ],
+      "answer": 0,
+      "why": "الجملة التانية ماضي (fuhr) يبقى الحدث الأول أقدم: Plusquamperfekt.",
+      "ar": "بعد ما صلح العربية، سافر."
+    },
+    {
+      "prompt": "Nachdem ich die Wohnung aufgeräumt habe, _______ ich einen Film.",
+      "options": [
+        "sehe",
+        "habe gesehen",
+        "sah"
+      ],
+      "answer": 0,
+      "why": "Perfekt بعد nachdem يعني روتين حاضر، والجملة التانية مضارع.",
+      "ar": "بعد ما برتب الشقة، بتفرج على فيلم."
+    },
+    {
+      "prompt": "_______ Ahmed sein Studium abgeschlossen hatte, suchte er einen Job.",
+      "options": [
+        "Nachdem",
+        "Bevor",
+        "Wenn"
+      ],
+      "answer": 0,
+      "why": "إنهاء الدراسة حصل الأول (hatte) وبعدين دوّر على شغل: بعد أن.",
+      "ar": "بعد ما أنهى دراسته، دوّر على شغل."
+    },
+    {
+      "prompt": "Nachdem wir gegessen _______, haben wir das Geschirr abgewaschen.",
+      "options": [
+        "hatten",
+        "haben",
+        "waren"
+      ],
+      "answer": 0,
+      "why": "غسيل الأطباق ماضي، يبقى الأكل قبله ماضي تام: hatten.",
+      "ar": "بعد ما كلنا، غسلنا الأطباق."
+    },
+    {
+      "prompt": "Ich gehe oft spazieren, nachdem ich das Abendessen gekocht _______.",
+      "options": [
+        "habe",
+        "hatte",
+        "bin"
+      ],
+      "answer": 0,
+      "why": "الجملة التانية مضارع (gehe) يبقى بعد nachdem ييجي Perfekt.",
+      "ar": "بتمشى بعد ما أطبخ العشا."
+    },
+    {
+      "prompt": "Nachdem sie in Deutschland angekommen _______, hat sie einen Sprachkurs besucht.",
+      "options": [
+        "war",
+        "hatte",
+        "ist"
+      ],
+      "answer": 0,
+      "why": "ankommen فعل انتقال ياخد sein: war.",
+      "ar": "بعد ما وصلت ألمانيا، حضرت كورس."
+    }
+  ],
+  "tracker": [
+    {
+      "id": "read-vocab",
+      "title": "Read the words in the tabs"
+    },
+    {
+      "id": "heard-sentences",
+      "title": "Listened to the sentences and repeated them out loud"
+    },
+    {
+      "id": "did-cards",
+      "title": "Finished the word cards"
+    },
+    {
+      "id": "did-quiz",
+      "title": "Finished the short test"
+    },
+    {
+      "id": "review-1d",
+      "title": "Reviewed after 1 day"
+    },
+    {
+      "id": "review-7d",
+      "title": "Reviewed after 7 days"
+    },
+    {
+      "id": "did-practice",
+      "title": "Finished the sentence exercises (order and correct)"
+    }
+  ],
+  "lesson": {
+    "summary": "الحلقة ١١ من B1: بعد ما والترتيب الزمني (nachdem). في الماضي: ماضي تام ثم ماضي عادي. في الحاضر: ماضي قريب ثم مضارع. مع أفعال النجاح والروتين اليومي."
+  },
+  "grammar": [
+    {
+      "title": "nachdem المتسلطة: الحدث الأول يرجع خطوة",
+      "rule": "nachdem (بعد أن) بتجبر الحدث اللي وراها (الأقدم) يرجع خطوة في الزمن مقارنة بالحدث التاني. وبترمي الفعل في آخر جملتها.",
+      "forms": [
+        "Nachdem ..., [فعل] ..."
+      ],
+      "examples": [
+        {
+          "de": "Nachdem ich die Hausaufgaben gemacht habe, treffe ich meine Freunde.",
+          "ar": "بعد ما بخلص الواجب، بقابل أصحابي."
+        }
+      ]
+    },
+    {
+      "title": "في الماضي: Plusquamperfekt + Perfekt",
+      "rule": "موقف حصل وانتهى؟ الحدث الأقدم hatte/war + Partizip II، والأحدث ماضي عادي.",
+      "forms": [
+        "Nachdem ... hatte, ... habe/hat ..."
+      ],
+      "examples": [
+        {
+          "de": "Nachdem Ahmed sein Studium abgeschlossen hatte, suchte er einen Job.",
+          "ar": "بعد ما أنهى دراسته، دوّر على شغل."
+        }
+      ]
+    },
+    {
+      "title": "في الحاضر: Perfekt + Präsens",
+      "rule": "روتين أو خطة؟ الحدث الأول habe/bin + Partizip II، والتاني مضارع عادي.",
+      "forms": [
+        "Nachdem ... habe, ... [مضارع] ..."
+      ],
+      "examples": [
+        {
+          "de": "Nachdem ich gefrühstückt habe, gehe ich zur Arbeit.",
+          "ar": "بعد ما بفطر، بروح الشغل."
+        }
+      ]
+    },
+    {
+      "title": "فخ التوافق الزمني",
+      "rule": "ممنوع تلخبط الأزمنة: ماضي مع ماضي تام، وحاضر مع ماضي قريب. وankommen وأمثالها تاخد war مش hatte.",
+      "forms": [
+        "bestanden hatte - gefeiert",
+        "gefrühstückt habe - gehe"
+      ],
+      "examples": [
+        {
+          "de": "Nachdem sie in Deutschland angekommen war, hat sie einen Sprachkurs besucht.",
+          "ar": "بعد ما وصلت ألمانيا، حضرت كورس لغة."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "build": [
+      {
+        "tiles": [
+          "Nachdem ich gefrühstückt habe,",
+          "gehe ich",
+          "zur Arbeit."
+        ],
+        "answer": "Nachdem ich gefrühstückt habe, gehe ich zur Arbeit.",
+        "ar": "بعد ما بفطر، بروح الشغل."
+      },
+      {
+        "tiles": [
+          "Nachdem ich mein Zimmer aufgeräumt hatte,",
+          "bin ich",
+          "ins Bett gegangen."
+        ],
+        "answer": "Nachdem ich mein Zimmer aufgeräumt hatte, bin ich ins Bett gegangen.",
+        "ar": "بعد ما رتبت أوضتي، رحت نمت."
+      },
+      {
+        "tiles": [
+          "Nachdem er das Auto repariert hatte,",
+          "fuhr er",
+          "in den Urlaub."
+        ],
+        "answer": "Nachdem er das Auto repariert hatte, fuhr er in den Urlaub.",
+        "ar": "بعد ما صلح العربية، سافر."
+      },
+      {
+        "tiles": [
+          "Nachdem wir gegessen hatten,",
+          "haben wir",
+          "das Geschirr abgewaschen."
+        ],
+        "answer": "Nachdem wir gegessen hatten, haben wir das Geschirr abgewaschen.",
+        "ar": "بعد ما كلنا، غسلنا الأطباق."
+      }
+    ],
+    "errors": [
+      {
+        "options": [
+          "Nachdem ich die Prüfung bestanden hatte, habe ich gefeiert.",
+          "Nachdem ich die Prüfung bestanden habe, gefeiert ich."
+        ],
+        "answer": 0,
+        "why": "لو بنحكي ماضي: nachdem تجبر الحدث الأول يرجع خطوة (hatte)، والجملة التانية تبدأ بالفعل.",
+        "ar": "بعد ما نجحت في الامتحان، احتفلت."
+      },
+      {
+        "options": [
+          "Nachdem ich gefrühstückt habe, gehe ich zur Arbeit.",
+          "Nachdem ich gefrühstückt hatte, gehe ich zur Arbeit."
+        ],
+        "answer": 0,
+        "why": "في الروتين الحاضر: بعد nachdem ييجي Perfekt (habe) مش ماضي تام.",
+        "ar": "بعد ما بفطر، بروح الشغل."
+      },
+      {
+        "options": [
+          "Nachdem sie in Deutschland angekommen war, hat sie einen Sprachkurs besucht.",
+          "Nachdem sie in Deutschland angekommen hatte, hat sie einen Sprachkurs besucht."
+        ],
+        "answer": 0,
+        "why": "ankommen فعل انتقال: war مش hatte.",
+        "ar": "بعد ما وصلت ألمانيا، حضرت كورس."
+      },
+      {
+        "options": [
+          "Nachdem der Chef die E-Mail gelesen hatte, antwortete er sofort.",
+          "Nachdem der Chef die E-Mail gelesen hatte, er antwortete sofort."
+        ],
+        "answer": 0,
+        "why": "لو بدأنا بـ nachdem الجملة التانية تبدأ بالفعل على طول.",
+        "ar": "بعد ما قرا الإيميل، رد على طول."
+      }
+    ],
+    "translate": [
+      {
+        "ar": "بعد أن أُنهي الواجب، أقابل أصدقائي.",
+        "de": "Nachdem ich die Hausaufgaben gemacht habe, treffe ich meine Freunde.",
+        "audio": "audio/b1/s11/tr1.mp3"
+      },
+      {
+        "ar": "بعد أن أنهيت الواجب، قابلت أصدقائي.",
+        "de": "Nachdem ich die Hausaufgaben gemacht hatte, habe ich meine Freunde getroffen.",
+        "audio": "audio/b1/s11/tr2.mp3"
+      },
+      {
+        "ar": "بعد أن أُنهي دراستي، سأتقدم لوظيفة في شركة كبيرة.",
+        "de": "Nachdem ich mein Studium abgeschlossen habe, bewerbe ich mich bei einer großen Firma.",
+        "audio": "audio/b1/s11/tr3.mp3"
+      },
+      {
+        "ar": "بعد أن أفطر، أذهب للعمل.",
+        "de": "Nachdem ich gefrühstückt habe, gehe ich zur Arbeit.",
+        "audio": "audio/b1/s11/tr4.mp3"
+      }
+    ]
+  }
+}
