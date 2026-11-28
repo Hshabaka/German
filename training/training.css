@@ -33,3 +33,6 @@ html.sn-dark .tx-num{background:#e2e8f0;color:#0f172a}
 .tx-ref{margin:6px 0 0;font-size:11px;opacity:.6}
 .tx-plain{padding:12px 10px}
 [hidden]{display:none!important}
+.tx-lang{display:flex;justify-content:flex-end;margin:0 0 6px;direction:ltr}
+.tx-lang button{font:inherit;font-size:13px;padding:4px 12px;border:1px solid #cbd5e1;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
+html.sn-dark .tx-lang button{border-color:#334155}
