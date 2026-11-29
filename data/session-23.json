@@ -881,5 +881,15 @@
         "audio": "audio/s23/tr6.mp3"
       }
     ]
-  }
+  },
+  "videos": [
+    {
+      "open_url": "https://www.youtube.com/watch?v=YEyE6Vh1IEQ",
+      "note": "Video 1"
+    },
+    {
+      "open_url": "https://www.youtube.com/watch?v=orS9Nxn_qWM",
+      "note": "Video 2"
+    }
+  ]
 }

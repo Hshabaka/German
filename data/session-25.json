@@ -834,5 +834,19 @@
         "audio": "audio/s25/tr6.mp3"
       }
     ]
-  }
+  },
+  "videos": [
+    {
+      "open_url": "https://www.youtube.com/watch?v=LIIED4JJ9aE",
+      "note": "Video 1"
+    },
+    {
+      "open_url": "https://www.youtube.com/watch?v=uUBSB_OCECQ",
+      "note": "Video 2"
+    },
+    {
+      "open_url": "https://www.youtube.com/watch?v=u9V-rjdnfIk",
+      "note": "Video 3"
+    }
+  ]
 }
