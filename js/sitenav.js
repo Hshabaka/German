@@ -11,8 +11,8 @@
   function sdir(sid) { return 's' + pad2(sid); }
   function slabel(sid) { return sid === 'rev' ? 'Review' : 'S' + pad2(sid); }
   var T = {
-    en: { home: 'Home', learning: 'Learning', deutsch: 'Deutsch', level: 'Level', lessons: 'Lessons', playlist: 'Playlist', files: 'PDF files', prev: 'Previous', next: 'Next', exam: 'Exam practice', soon: 'not available yet', training: 'Training', menu: 'Menu', lock: 'Lock', upd: 'Refresh site', lang: 'العربية', langA: 'Switch to Arabic', n28: '28 lessons', theme: 'Dark theme', zoom: 'Zoom', langRow: 'Language', zin: 'Zoom in', zout: 'Zoom out', site: 'Site navigation' },
-    ar: { home: 'الرئيسية', learning: 'التعلّم', deutsch: 'Deutsch', level: 'المستوى', lessons: 'قايمة الدروس', playlist: 'بلاي ليست', files: 'ملفات PDF', prev: 'السابق', next: 'التالي', exam: 'تدريب الامتحان', soon: 'لسه ما اتضافش', training: 'التمرين', menu: 'القائمة', lock: 'قفل', upd: 'تحديث الموقع', lang: 'EN', langA: 'التبديل للإنجليزي', n28: '28 درس', theme: 'الوضع الداكن', zoom: 'تكبير', langRow: 'اللغة', zin: 'تكبير', zout: 'تصغير', site: 'التنقل في الموقع' }
+    en: { home: 'Home', learning: 'Learning', deutsch: 'Deutsch', level: 'Level', lessons: 'Lessons', playlist: 'Playlist', files: 'PDF files', prev: 'Previous', next: 'Next', exam: 'Exam practice', soon: 'not available yet', training: 'Training', plan: 'Workout plan', lib: 'Exercises by muscle', menu: 'Menu', lock: 'Lock', upd: 'Refresh site', lang: 'العربية', langA: 'Switch to Arabic', n28: '28 lessons', theme: 'Dark theme', zoom: 'Zoom', langRow: 'Language', zin: 'Zoom in', zout: 'Zoom out', site: 'Site navigation' },
+    ar: { home: 'الرئيسية', learning: 'التعلّم', deutsch: 'Deutsch', level: 'المستوى', lessons: 'قايمة الدروس', playlist: 'بلاي ليست', files: 'ملفات PDF', prev: 'السابق', next: 'التالي', exam: 'تدريب الامتحان', soon: 'لسه ما اتضافش', training: 'التمرين', plan: 'خطة التمرين', lib: 'تمارين حسب العضلة', menu: 'القائمة', lock: 'قفل', upd: 'تحديث الموقع', lang: 'EN', langA: 'التبديل للإنجليزي', n28: '28 درس', theme: 'الوضع الداكن', zoom: 'تكبير', langRow: 'اللغة', zin: 'تكبير', zout: 'تصغير', site: 'التنقل في الموقع' }
   };
   var I = {
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -39,7 +39,7 @@
     if ((m = p.match(/\/(a1|a2|b1)\/(index\.html)?$/))) return { kind: 'list', level: m[1] };
     if (/\/learning\/deutsch\/?(index\.html)?$/.test(p)) return { kind: 'deutsch' };
     if (/\/learning\/?(index\.html)?$/.test(p)) return { kind: 'learning' };
-    if (/\/training\/?(index\.html)?$/.test(p)) return { kind: 'training' };
+    if (p.indexOf('/training/') !== -1) return { kind: 'training' };
     return { kind: 'home' };
   }
   var PG = page(), HUB = /^(home|learning|deutsch|training)$/.test(PG.kind);
@@ -104,6 +104,7 @@
     var NK = 'german-site.nav', st0 = {};
     try { st0 = JSON.parse(sessionStorage.getItem(NK) || '{}') || {}; } catch (e) {}
     var forced = { learning: k === 'learning' || k === 'deutsch' || (PG.level && k !== 'home' && k !== 'training'), deutsch: k === 'deutsch' || (!!PG.level && k !== 'home' && k !== 'training') };
+    forced.training = k === 'training';
     ['a1', 'a2', 'b1'].forEach(function (lv) { forced[lv] = PG.level === lv && k !== 'deutsch' && k !== 'learning'; });
     function isOpen(key) { return key in st0 ? !!st0[key] : !!forced[key]; }
     function toggleRow(key, ic, label, badge, depth, kids, cur) {
@@ -131,7 +132,14 @@
         toggleRow('b1', null, t.level + ' B1', 'B1', 2, function () { row('b1/', 'list', t.lessons, k === 'list' && PG.level === 'b1', 3); });
       });
     });
-    row('training/', 'list', t.training, k === 'training');
+    toggleRow('training', 'list', t.training, null, 0, function () {
+      var isT = /\/training\/?(index\.html)?$/.test(location.pathname);
+      var isP = /\/training\/program\//.test(location.pathname);
+      var isL = /\/training\/library\/(index\.html)?$/.test(location.pathname);
+      row('training/', 'list', t.training, isT, 1);
+      row('training/program/', 'play', t.plan, isP, 1);
+      row('training/library/', 'book', t.lib, isL, 1);
+    }, k === 'training');
     var box = el('div', 'ms');
     function srow(label) { var r = el('div', 'sr'); r.appendChild(el('span', 'sl', label)); box.appendChild(r); return r; }
     function sb(txt, aria, fn, pressed) { var b = el('button', 'sbn', txt); b.type = 'button'; b.setAttribute('aria-label', aria); if (pressed != null) b.setAttribute('aria-pressed', pressed ? 'true' : 'false'); b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); return b; }
