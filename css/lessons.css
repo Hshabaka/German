@@ -10,7 +10,7 @@
 .lx details{border:1px solid var(--hairline,#e7ded4);border-radius:12px;padding:6px 12px;margin:.6em 0;background:var(--paper,#fffdfb)}
 .lx summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 .lx table{border-collapse:collapse;width:100%;margin:.7em 0;display:block;overflow-x:auto}
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 .lx td,.lx th{border:1px solid var(--hairline,#e7ded4);padding:6px 10px}
 .lx ul,.lx ol{padding-inline-start:1.4em}
 .lx .de{direction:ltr;unicode-bidi:plaintext;text-align:start}
