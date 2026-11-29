@@ -137,13 +137,18 @@
     var w = el('div', { class: 'lx' }, [el('h1', { style: 'font-size:22px;margin:0 0 6px' }, ['Choose your lesson (A1)']), el('p', { style: 'margin:0 0 12px' }, ['Lessons are in order from 1 to 28. Start with lesson 1.'])]);
     idx.lessons.forEach(function (x) {
       var done = window.A1Practice && window.A1Practice.done(x.n);
-      w.appendChild(el('a', { href: 'a1/' + pad2(x.n) + '/', style: 'display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;color:inherit;text-decoration:none' }, [el('span', { style: 'font-weight:700;min-width:78px;direction:ltr' }, [code(x.n)]), el('span', { style: 'flex:1' }, [(EN_T[x.n - 1] || '')]), el('span', {}, [done ? '✓' : '→'])]));
+      var lhref = 'a1/' + pad2(x.n) + '/';
+      if (ISCANON && window.__canonLive && window.__canonLive.a1 && window.__canonLive.a1.indexOf('s' + pad2(x.n)) !== -1) lhref = 'learning/deutsch/' + lhref;
+      w.appendChild(el('a', { href: lhref, style: 'display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;color:inherit;text-decoration:none' }, [el('span', { style: 'font-weight:700;min-width:78px;direction:ltr' }, [code(x.n)]), el('span', { style: 'flex:1' }, [(EN_T[x.n - 1] || '')]), el('span', {}, [done ? '✓' : '→'])]));
     });
     app.appendChild(w);
   }
   function legacyLoad() { return fetch('data/a1-pdfs.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (p) { return fetch('data/a1-index.json').then(function (r) { return r.json(); }).then(function (idx) { return { idx: idx, p: p }; }); }); }
   function regLoad() { return fetch('data/registry.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (reg) { var L = reg.levels.a1.lessons, p = {}; L.forEach(function (x) { p[String(x.n)] = x.pdfs || []; }); return { idx: { level: 'A1', lessons: L.map(function (x) { return { n: x.n, title: x.title, page_id: x.page_id }; }) }, p: p, reg: reg }; }); }
-  regLoad().catch(legacyLoad).then(function (o) {
+  var ISCANON = /\/learning\/deutsch\/(?:a1|a2|b1)(?:\/|$)/.test(location.pathname);
+  var mapP = ISCANON ? fetch('data/canonical-live.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
+  Promise.all([regLoad().catch(legacyLoad), mapP]).then(function (r) {
+    var o = r[0]; window.__canonLive = r[1];
     window.__a1pdfs = o.p; window.__a1registry = o.reg || null;
     var d = document.body.dataset; if (d.page === 'lesson') show(o.idx, parseInt(d.lesson, 10)); else home(o.idx);
   }).catch(function () { app.textContent = 'Could not load the lesson list.'; });
