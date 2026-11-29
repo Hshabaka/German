@@ -25,7 +25,7 @@
           var pl = ' (' + (tr.label || ('Part ' + (k + 1))) + ')';
           T.push({ n: lab, key: key, title: x.title + pl, rowTitle: rt + pl, e: tr, src: true });
         });
-      } else T.push({ n: lab, key: key, title: x.title, rowTitle: rt, e: e, src: e ? true : null });
+      } else T.push({ n: lab, key: key, title: x.title, rowTitle: rt, e: e, src: e ? true : null, nosrc: !e && x.youtube === null });
     });
     function resolve(t, prog) { var e = t.e; if (e.src) return Promise.resolve(e.src); if (!t.p) { var dn = 0, tot = e.parts.length; t.p = Promise.all(e.parts.map(function (q) { return fetch(q).then(function (r) { if (!r.ok) throw new Error('part'); return r.text(); }).then(function (x) { dn++; if (prog) prog(dn, tot); return x; }); })).then(function (x) { var bin = atob(x.join('').replace(/\\s+/g, '')), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); var u = URL.createObjectURL(new Blob([u8], { type: e.mime || 'audio/mp4' })); t.u = u; return u; }); t.p.catch(function () { t.p = null; t.u = null; }); } return t.p; }
     function prefetch(i) { var j = avail(i, 1); if (j >= 0) resolve(T[j]); }
@@ -64,7 +64,7 @@
     function prv(p) { var j = avail(cur, -1); if (j >= 0) go(j, p); }
     T.forEach(function (t, i) {
       var s = el('span', { class: 'st' }, []);
-      if (t.src) { s.appendChild(icon('play', 14)); s.appendChild(document.createTextNode('Ready')); } else { s.appendChild(icon('clock', 14)); s.appendChild(document.createTextNode('Soon')); }
+      if (t.src) { s.appendChild(icon('play', 14)); s.appendChild(document.createTextNode('Ready')); } else { s.appendChild(icon('clock', 14)); s.appendChild(document.createTextNode(t.nosrc ? 'No recording (no source video)' : 'Soon')); }
       var b = el('button', { type: 'button', class: 'pl-t', 'aria-disabled': t.src ? 'false' : 'true', onclick: function () { if (t.src) go(i, true); } }, [
         el('span', { class: 'n' }, [String(t.n)]), el('span', { class: 'tt' }, [t.rowTitle || '']), s]);
       rows.push(b); ul.appendChild(el('li', {}, [b]));
