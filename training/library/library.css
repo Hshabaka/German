@@ -59,3 +59,27 @@ a.pg-ex:active{transform:scale(.99)}
 .lib-linkwrap{margin:2px 0 10px;text-align:center}
 .lib-link{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:999px;background:#0f766e;color:#fff;text-decoration:none;font-size:13px;font-weight:600}
 .pg-note{font-size:12px;opacity:.75;margin:6px 2px 0}
+
+/* sets / reps / level weights (per-dumbbell kg) */
+.sr-panel{display:block;margin:10px 2px 2px}
+.sr-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.sr-wrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:0}
+.sr-chip{border:1px solid #cbd5e1;border-radius:999px;padding:6px 14px;font-size:13px;background:rgba(255,255,255,.04)}
+.sr-chip b{font-size:16px;margin-right:2px}
+.sr-wrow .sr-chip{text-align:center;border-radius:14px;padding:6px 4px;font-size:12px}
+.sr-wrow .sr-chip b{display:block;margin:2px 0 0;font-size:16px}
+.sr-na b{opacity:.5}
+html.sn-dark .sr-chip{border-color:#334155}
+.sr-info{display:none}
+.sr-pop{position:fixed;inset:0;background:rgba(2,6,23,.55);display:flex;align-items:center;justify-content:center;z-index:70;padding:20px}
+.sr-pop[hidden]{display:none}
+.sr-box{position:relative;background:#fff;color:#0f172a;border-radius:14px;padding:20px 18px 14px;width:100%;max-width:340px;border:1px solid #cbd5e1}
+html.sn-dark .sr-box{background:#0f172a;color:#e2e8f0;border-color:#334155}
+.sr-title{margin:0 0 10px;font-weight:700;font-size:16px}
+.sr-x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:inherit;opacity:.7}
+.sr-panel-pop{margin:0}
+@media (max-width:719px){
+  article.tx-card .sr-panel{display:none}
+  .sr-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;background:none;font-size:13px;font-weight:700;font-style:italic;cursor:pointer;vertical-align:4px;margin-left:4px;color:inherit;opacity:.75;padding:0}
+}
+.sr-cap{margin:0 0 4px;font-size:11px;opacity:.7}
