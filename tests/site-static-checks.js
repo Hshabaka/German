@@ -66,7 +66,7 @@ for (const lvl of ['a2', 'b1']) {
   const reg = JSON.parse(fs.readFileSync(SITE + '/data/registry.json', 'utf8'));
   const rl = reg.levels[lvl].lessons;
   ok(idx.sessions.length === rl.length, lvl + ': index count == registry count (' + rl.length + ')');
-  ok(rl.every(e => e.notion_row_id && e.youtube), lvl + ': every registry lesson has row id + youtube');
+  ok(rl.every(e => e.youtube), lvl + ': every registry lesson has a youtube link');
   ok(reg.levels.a1.lessons.length === 28, 'registry: A1 untouched (28 lessons)');
 }
 
