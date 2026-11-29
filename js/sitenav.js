@@ -104,7 +104,6 @@
     var NK = 'german-site.nav', st0 = {};
     try { st0 = JSON.parse(sessionStorage.getItem(NK) || '{}') || {}; } catch (e) {}
     var forced = { learning: k === 'learning' || k === 'deutsch' || (PG.level && k !== 'home' && k !== 'training'), deutsch: k === 'deutsch' || (!!PG.level && k !== 'home' && k !== 'training') };
-    forced.training = k === 'training';
     ['a1', 'a2', 'b1'].forEach(function (lv) { forced[lv] = PG.level === lv && k !== 'deutsch' && k !== 'learning'; });
     function isOpen(key) { return key in st0 ? !!st0[key] : !!forced[key]; }
     function toggleRow(key, ic, label, badge, depth, kids, cur) {
@@ -132,14 +131,7 @@
         toggleRow('b1', null, t.level + ' B1', 'B1', 2, function () { row('b1/', 'list', t.lessons, k === 'list' && PG.level === 'b1', 3); });
       });
     });
-    toggleRow('training', 'list', t.training, null, 0, function () {
-      var isT = /\/training\/?(index\.html)?$/.test(location.pathname);
-      var isP = /\/training\/program\//.test(location.pathname);
-      var isL = /\/training\/library\/(index\.html)?$/.test(location.pathname);
-      row('training/', 'list', t.training, isT, 1);
-      row('training/program/', 'play', t.plan, isP, 1);
-      row('training/library/', 'book', t.lib, isL, 1);
-    }, k === 'training');
+    row('training/library/', 'list', t.training, k === 'training', 0);
     var box = el('div', 'ms');
     function srow(label) { var r = el('div', 'sr'); r.appendChild(el('span', 'sl', label)); box.appendChild(r); return r; }
     function sb(txt, aria, fn, pressed) { var b = el('button', 'sbn', txt); b.type = 'button'; b.setAttribute('aria-label', aria); if (pressed != null) b.setAttribute('aria-pressed', pressed ? 'true' : 'false'); b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); return b; }
