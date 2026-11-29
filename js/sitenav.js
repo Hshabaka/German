@@ -79,7 +79,8 @@
     if (PG.kind === 'list') {
       var lg = el('div', 'hg');
       if (PG.level === 'a1') { lg.appendChild(a('a1/playlist/', t.playlist, 'hb hb-p hp-g')); lg.appendChild(a('a1/files/', t.files, 'hb hb-p')); }
-      if (PG.level === 'a2') { lg.appendChild(a('a2/files/', t.files, 'hb hb-p')); }
+      if (PG.level === 'a2') { lg.appendChild(a('a2/playlist/', t.playlist, 'hb hb-p hp-g')); lg.appendChild(a('a2/files/', t.files, 'hb hb-p')); }
+      if (PG.level === 'b1') { lg.appendChild(a('b1/playlist/', t.playlist, 'hb hb-p hp-g')); }
       if (lg.childNodes.length) hdr.appendChild(lg);
     }
     updB = ibtn('refresh', t.upd, proxy('upd-btn')); lockB = ibtn('lock', t.lock, proxy('lock-btn')); hdr.appendChild(updB); hdr.appendChild(lockB);
@@ -134,8 +135,8 @@
           row('a1/playlist/', 'play', t.playlist, k === 'playlist' && PG.level === 'a1', 3);
           row('a1/files/', 'file', t.files, k === 'files' && PG.level === 'a1', 3);
         });
-        toggleRow('a2', null, t.level + ' A2', 'A2', 2, function () { row('learning/deutsch/a2/', 'list', t.lessons, k === 'list' && PG.level === 'a2', 3); row('a2/files/', 'file', t.files, k === 'files' && PG.level === 'a2', 3); });
-        toggleRow('b1', null, t.level + ' B1', 'B1', 2, function () { row('learning/deutsch/b1/', 'list', t.lessons, k === 'list' && PG.level === 'b1', 3); });
+        toggleRow('a2', null, t.level + ' A2', 'A2', 2, function () { row('learning/deutsch/a2/', 'list', t.lessons, k === 'list' && PG.level === 'a2', 3); row('a2/playlist/', 'play', t.playlist, k === 'playlist' && PG.level === 'a2', 3); row('a2/files/', 'file', t.files, k === 'files' && PG.level === 'a2', 3); });
+        toggleRow('b1', null, t.level + ' B1', 'B1', 2, function () { row('learning/deutsch/b1/', 'list', t.lessons, k === 'list' && PG.level === 'b1', 3); row('b1/playlist/', 'play', t.playlist, k === 'playlist' && PG.level === 'b1', 3); });
       });
     });
     row('training/', 'list', t.training, k === 'training', 0);
