@@ -1,896 +1,789 @@
 {
- "version": 1,
- "note": "Single editable source for lesson list, titles, routes, YouTube links, Notion row links and PDF paths. Stable links only. Notion file/download links are temporary (about 1 hour) and are never stored here.",
- "notion_library": "https://app.notion.com/p/425e697c9519818abd4ccb27dbe3cf7f",
- "levels": {
-  "a1": {
-   "code": "A1",
-   "path": "a1/",
-   "lessons": [
-    {
-     "n": 1,
-     "code": "A1-S01",
-     "route": "a1/s01/",
-     "title": "Session 1: Breaking the ice (\"I can\")",
-     "page_id": "424e697c-9519-8183-af75-f3467faed791",
-     "youtube": "https://www.youtube.com/watch?v=RW1j4m1giP0",
-     "notion_row": "https://app.notion.com/p/1-425e697c9519812191c8ec0d2f3044cf",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-01-1.pdf",
-       "label": "Ep-1"
-      },
-      {
-       "file": "pdf/a1/lesson-01-2.pdf",
-       "label": "الدرس الاول الدرس الفرعي"
-      }
-     ]
+  "version": 1,
+  "note": "Single editable source for lesson list, titles, routes, YouTube links and PDF paths",
+  "levels": {
+    "a1": {
+      "code": "A1",
+      "path": "a1/",
+      "lessons": [
+        {
+          "n": 1,
+          "code": "A1-S01",
+          "route": "a1/s01/",
+          "title": "Session 1: Breaking the ice (\"I can\")",
+          "page_id": "424e697c-9519-8183-af75-f3467faed791",
+          "youtube": "https://www.youtube.com/watch?v=RW1j4m1giP0",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-01-1.pdf",
+              "label": "Ep-1"
+            },
+            {
+              "file": "pdf/a1/lesson-01-2.pdf",
+              "label": "الدرس الاول الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "code": "A1-S02",
+          "route": "a1/s02/",
+          "title": "Session 2: Giving the sentence life",
+          "page_id": "424e697c-9519-81a7-b47d-f36b76cb407e",
+          "youtube": "https://www.youtube.com/watch?v=W8ZPOBI3wR4",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-02-1.pdf",
+              "label": "Ep-2"
+            },
+            {
+              "file": "pdf/a1/lesson-02-2.pdf",
+              "label": "Ep-2.1"
+            },
+            {
+              "file": "pdf/a1/lesson-02-3.pdf",
+              "label": "الدرس الثاني الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "code": "A1-S03",
+          "route": "a1/s03/",
+          "title": "Session 3: Review and locking in the building blocks",
+          "page_id": "424e697c-9519-813d-8c2a-e1b9c490870f",
+          "youtube": "https://www.youtube.com/watch?v=VMh_46Ynxr8",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-03-1.pdf",
+              "label": "Ep-3"
+            },
+            {
+              "file": "pdf/a1/lesson-03-2.pdf",
+              "label": "الدرس الثالث الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "code": "A1-S04",
+          "route": "a1/s04/",
+          "title": "Session 4: Starting with the other pronouns",
+          "page_id": "424e697c-9519-8193-981b-c53e89855538",
+          "youtube": "https://www.youtube.com/watch?v=LNWPU9BkvPM",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-04-1.pdf",
+              "label": "الدرس الرابع متريل (1)"
+            },
+            {
+              "file": "pdf/a1/lesson-04-2.pdf",
+              "label": "ملف تدريبات وحل"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "code": "A1-S05",
+          "route": "a1/s05/",
+          "title": "Session 5: Obligation and need",
+          "page_id": "424e697c-9519-814a-8713-e2c6abc03726",
+          "youtube": "https://www.youtube.com/watch?v=8BFgyj-Pfec",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-05-1.pdf",
+              "label": "Ep-5"
+            },
+            {
+              "file": "pdf/a1/lesson-05-2.pdf",
+              "label": "الدرس الخامس الدرس الفرعي (1)"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "code": "A1-S06",
+          "route": "a1/s06/",
+          "title": "Session 6: Travel and being able to buy things",
+          "page_id": "424e697c-9519-8162-b01f-f434d397b7e7",
+          "youtube": "https://www.youtube.com/watch?v=TUWARNtdnWU",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-06-1.pdf",
+              "label": "الدرس السادس الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "code": "A1-S07",
+          "route": "a1/s07/",
+          "title": "Session 7: How to give your opinion about food",
+          "page_id": "424e697c-9519-8121-a801-c60823fc75e9",
+          "youtube": "https://www.youtube.com/watch?v=7DJ1JayGVm0",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-07-1.pdf",
+              "label": "الدرس السابع الدرس الفرعي"
+            },
+            {
+              "file": "pdf/a1/lesson-07-2.pdf",
+              "label": "الدرس السابع تدريبات واختبار"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "code": "A1-S08",
+          "route": "a1/s08/",
+          "title": "Session 8: The imperative and giving reasons",
+          "page_id": "424e697c-9519-8186-8fd1-e61c2979b9a8",
+          "youtube": "https://www.youtube.com/watch?v=gb9DcXLF8mQ",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-08-1.pdf",
+              "label": "Ep-8"
+            },
+            {
+              "file": "pdf/a1/lesson-08-2.pdf",
+              "label": "الدرس الثامن الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "code": "A1-S09",
+          "route": "a1/s09/",
+          "title": "Session 9: The full family of modal verbs",
+          "page_id": "424e697c-9519-8125-862d-cc2a1c0532a6",
+          "youtube": "https://www.youtube.com/watch?v=lj_KLme_pMk",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-09-1.pdf",
+              "label": "عائلة الأفعال المساعدة - الدرس التاسع"
+            },
+            {
+              "file": "pdf/a1/lesson-09-2.pdf",
+              "label": "الدرس التاسع الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "code": "A1-S10",
+          "route": "a1/s10/",
+          "title": "Session 10: The capstone: introducing yourself",
+          "page_id": "424e697c-9519-8144-9c55-e19cf122f1eb",
+          "youtube": "https://www.youtube.com/watch?v=NCcN5KY9HVE",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-10-1.pdf",
+              "label": "Ep-10"
+            },
+            {
+              "file": "pdf/a1/lesson-10-2.pdf",
+              "label": "الدرس العاشر الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "code": "A1-S11",
+          "route": "a1/s11/",
+          "title": "Session 11: The world of nouns and articles",
+          "page_id": "424e697c-9519-8151-b61b-d4e32637faba",
+          "youtube": "https://www.youtube.com/watch?v=vMHOoXtAtN0",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-11-1.pdf",
+              "label": "الدرس 11 الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "code": "A1-S12",
+          "route": "a1/s12/",
+          "title": "Session 12: Numbers and age",
+          "page_id": "424e697c-9519-81a9-b2e0-eaaefaed6652",
+          "youtube": "https://www.youtube.com/watch?v=KIS8k1rgO4E",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-12-1.pdf",
+              "label": "الدرس 12 الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "code": "A1-S13",
+          "route": "a1/s13/",
+          "title": "Session 13: My family and my things",
+          "page_id": "424e697c-9519-81c0-a42e-e3b4f645e580",
+          "youtube": "https://www.youtube.com/watch?v=GMlUvMxIShY",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-13-1.pdf",
+              "label": "الدرس 13 الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "code": "A1-S14",
+          "route": "a1/s14/",
+          "title": "Session 14: Comparing adjectives (bigger than / better than)",
+          "page_id": "424e697c-9519-8165-a692-db0b1f01011d",
+          "youtube": "https://www.youtube.com/watch?v=4LOEp4zZR50",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-14-1.pdf",
+              "label": "Ep-14"
+            },
+            {
+              "file": "pdf/a1/lesson-14-2.pdf",
+              "label": "شرح_قاعدة_Der_Superlativ (2)"
+            },
+            {
+              "file": "pdf/a1/lesson-14-3.pdf",
+              "label": "الدرس 14 الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "code": "A1-S15",
+          "route": "a1/s15/",
+          "title": "Session 15: Cancelling a formal appointment",
+          "page_id": "424e697c-9519-81e2-8442-e90a419e63a0",
+          "youtube": "https://www.youtube.com/watch?v=iSLGFTPsFWc",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-15-1.pdf",
+              "label": "الدرس 15 الدرس الفرعي (1)"
+            },
+            {
+              "file": "pdf/a1/lesson-15-2.pdf",
+              "label": "تدريبات واختبار شامل"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "code": "A1-S16",
+          "route": "a1/s16/",
+          "title": "Session 16: At the doctor and describing pain",
+          "page_id": "424e697c-9519-81c8-b4d9-dc65535fc4d6",
+          "youtube": "https://www.youtube.com/watch?v=CkMhpS9I5II",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-16-1.pdf",
+              "label": "الدرس 16 الدرس الفرعي"
+            },
+            {
+              "file": "pdf/a1/lesson-16-2.pdf",
+              "label": "ملزمة التدريبات والاختبار الشامل (الدروس 1 - 16)"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "code": "A1-S17",
+          "route": "a1/s17/",
+          "title": "Session 17: Master class (part 1)",
+          "page_id": "424e697c-9519-8190-9c47-ef6d5662fcfb",
+          "youtube": "https://www.youtube.com/watch?v=m_4BqV0xBiA",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-17-1.pdf",
+              "label": "الدرس 17 الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 18,
+          "code": "A1-S18",
+          "route": "a1/s18/",
+          "title": "Session 18: Master class (part 2)",
+          "page_id": "424e697c-9519-81d5-a1db-c204a2fc6a4e",
+          "youtube": "https://www.youtube.com/watch?v=qAB1dWpJiqk",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-18-1.pdf",
+              "label": "الدرس 18 الدرس الفرعي"
+            },
+            {
+              "file": "pdf/a1/lesson-18-2.pdf",
+              "label": "تدريبات وكلمات وامتحان"
+            }
+          ]
+        },
+        {
+          "n": 19,
+          "code": "A1-S19",
+          "route": "a1/s19/",
+          "title": "Session 19: Master class (part 3: the finale)",
+          "page_id": "424e697c-9519-8144-a7e9-e77c189f4e8b",
+          "youtube": "https://www.youtube.com/watch?v=ZaJbDMpSyNc",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-19-1.pdf",
+              "label": "الدرس 19 الشامل (لعبة المحايد والجمع)"
+            }
+          ]
+        },
+        {
+          "n": 20,
+          "code": "A1-S20",
+          "route": "a1/s20/",
+          "title": "Session 20: All about questions (how to ask in German)",
+          "page_id": "424e697c-9519-81e3-a87d-d147e5211929",
+          "youtube": "https://www.youtube.com/watch?v=BFkgx3gxS60",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-20-1.pdf",
+              "label": "الدرس 20 الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 21,
+          "code": "A1-S21",
+          "route": "a1/s21/",
+          "title": "Session 21: The weather",
+          "page_id": "424e697c-9519-8186-b503-f1222c0369c3",
+          "youtube": "https://www.youtube.com/watch?v=iEWaYQ5D8Tk",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-21-1.pdf",
+              "label": "الدرس 21 الدرس الفرعي"
+            },
+            {
+              "file": "pdf/a1/lesson-21-2.pdf",
+              "label": "تدريبات الدرس 21 والاختبار الشامل الأكبر (1 - 21)"
+            }
+          ]
+        },
+        {
+          "n": 22,
+          "code": "A1-S22",
+          "route": "a1/s22/",
+          "title": "Session 22: When? (time prepositions)",
+          "page_id": "424e697c-9519-81f9-b132-fff76ede3e79",
+          "youtube": "https://www.youtube.com/watch?v=vCJjuJCrjXs",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-22-1.pdf",
+              "label": "الدرس 22 الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 23,
+          "code": "A1-S23",
+          "route": "a1/s23/",
+          "title": "Session 23: Where and where to? (place prepositions)",
+          "page_id": "424e697c-9519-81d5-ab17-e21d23a7a719",
+          "youtube": "https://www.youtube.com/watch?v=YEyE6Vh1IEQ",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-23-1.pdf",
+              "label": "23 جزء اول"
+            },
+            {
+              "file": "pdf/a1/lesson-23-2.pdf",
+              "label": "23 جزء ثاني"
+            },
+            {
+              "file": "pdf/a1/lesson-23-3.pdf",
+              "label": "الدرس 23 الشامل"
+            }
+          ]
+        },
+        {
+          "n": 24,
+          "code": "A1-S24",
+          "route": "a1/s24/",
+          "title": "Session 24: How to talk about the future",
+          "page_id": "424e697c-9519-8103-8d4c-d2b0b58d6752",
+          "youtube": "https://www.youtube.com/watch?v=1kqgVosjOTo",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-24-1.pdf",
+              "label": "الدرس 24 الشامل (المستقبل، لغة الشارع، وقاعدة sobald)"
+            }
+          ]
+        },
+        {
+          "n": 25,
+          "code": "A1-S25",
+          "route": "a1/s25/",
+          "title": "Session 25: What happened? (the perfect tense, Perfekt)",
+          "page_id": "424e697c-9519-8186-aede-e96730ed50f4",
+          "youtube": "https://www.youtube.com/watch?v=LIIED4JJ9aE",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-25-1.pdf",
+              "label": "الدرس 25 الدرس الفرعي"
+            },
+            {
+              "file": "pdf/a1/lesson-25-2.pdf",
+              "label": "Lektion25_Perfekt"
+            }
+          ]
+        },
+        {
+          "n": 26,
+          "code": "A1-S26",
+          "route": "a1/s26/",
+          "title": "Session 26: The quick storytelling past",
+          "page_id": "424e697c-9519-8137-a3ad-da4a3120c3b1",
+          "youtube": "https://www.youtube.com/watch?v=jw0wNnRmsDw",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-26-1.pdf",
+              "label": "الدرس 26 الدرس الفرعي"
+            }
+          ]
+        },
+        {
+          "n": 27,
+          "code": "A1-S27",
+          "route": "a1/s27/",
+          "title": "Session 27: Writing an email",
+          "page_id": "424e697c-9519-8183-8b46-f784c411b323",
+          "youtube": "https://www.youtube.com/watch?v=ZFbzzSqEElQ",
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-27-1.pdf",
+              "label": "الدرس 27 الدرس الفرعي (حجز فندق - كتابة الإيميل)"
+            }
+          ]
+        },
+        {
+          "n": 28,
+          "code": "A1-S28",
+          "route": "a1/s28/",
+          "title": "Session 28: The form and the conversation",
+          "page_id": "424e697c-9519-8106-a8e9-fde1c4f69191",
+          "youtube": null,
+          "pdfs": [
+            {
+              "file": "pdf/a1/lesson-28-1.pdf",
+              "label": "الدرس 28 الدرس الفرعي"
+            },
+            {
+              "file": "materials/a1/lesson-28-exam-training.html",
+              "label": "A1 Prüfungstraining — Formular & Sprechen (صفحة تدريب تفاعلية، مش PDF)"
+            }
+          ]
+        }
+      ]
     },
-    {
-     "n": 2,
-     "code": "A1-S02",
-     "route": "a1/s02/",
-     "title": "Session 2: Giving the sentence life",
-     "page_id": "424e697c-9519-81a7-b47d-f36b76cb407e",
-     "youtube": "https://www.youtube.com/watch?v=W8ZPOBI3wR4",
-     "notion_row": "https://app.notion.com/p/2-425e697c951981d49602e93f1aa7ba9a",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-02-1.pdf",
-       "label": "Ep-2"
-      },
-      {
-       "file": "pdf/a1/lesson-02-2.pdf",
-       "label": "Ep-2.1"
-      },
-      {
-       "file": "pdf/a1/lesson-02-3.pdf",
-       "label": "الدرس الثاني الفرعي"
-      }
-     ]
+    "a2": {
+      "code": "A2",
+      "path": "a2/",
+      "lessons": [
+        {
+          "sid": "1",
+          "code": "A2-S01",
+          "route": "a2/s01/",
+          "title": "Session 1: Morning routine and reflexive verbs",
+          "n": 1,
+          "youtube": "https://www.youtube.com/watch?v=BAaqfxrvtn4"
+        },
+        {
+          "sid": "2",
+          "code": "A2-S02",
+          "route": "a2/s02/",
+          "title": "Session 2: My packed schedule (appointments and modal verbs)",
+          "n": 2,
+          "youtube": "https://www.youtube.com/watch?v=yzEfK7ZPBzE"
+        },
+        {
+          "sid": "3",
+          "code": "A2-S03",
+          "route": "a2/s03/",
+          "title": "Session 3: Plans cancelled (simple connectors)",
+          "n": 3,
+          "youtube": "https://www.youtube.com/watch?v=fEscykc1s18"
+        },
+        {
+          "sid": "4",
+          "code": "A2-S04",
+          "route": "a2/s04/",
+          "title": "Session 4: This one or which one? (demonstratives and pronouns)",
+          "n": 4,
+          "youtube": "https://www.youtube.com/watch?v=BvRUU_T8Xfk"
+        },
+        {
+          "sid": "5",
+          "code": "A2-S05",
+          "route": "a2/s05/",
+          "title": "Session 5: My family and my things (possessives)",
+          "n": 5,
+          "youtube": "https://www.youtube.com/watch?v=-w4yDJ5muGc"
+        },
+        {
+          "sid": "6",
+          "code": "A2-S06",
+          "route": "a2/s06/",
+          "title": "Sessions 6+7: What did you do yesterday? (Perfekt without ge-)",
+          "n": 6,
+          "youtube": "https://www.youtube.com/watch?v=sLagWE-CZyQ"
+        },
+        {
+          "sid": "8",
+          "code": "A2-S08",
+          "route": "a2/s08/",
+          "title": "Sessions 8+9: My childhood (simple past and als)",
+          "n": 8,
+          "youtube": "https://www.youtube.com/watch?v=OV-YNgG31Ic"
+        },
+        {
+          "sid": "10",
+          "code": "A2-S10",
+          "route": "a2/s10/",
+          "title": "Session 10: deshalb and trotzdem (strong connectors)",
+          "n": 10,
+          "youtube": "https://www.youtube.com/watch?v=tgGlfOusotY"
+        },
+        {
+          "sid": "11",
+          "code": "A2-S11",
+          "route": "a2/s11/",
+          "title": "Session 11: weil and dass (subordinate clauses)",
+          "n": 11,
+          "youtube": "https://www.youtube.com/watch?v=QHNftQD-2HE"
+        },
+        {
+          "sid": "12",
+          "n": 12,
+          "code": "A2-S12",
+          "route": "a2/s12/",
+          "title": "Episode 12: Medical basics (At the doctor)",
+          "youtube": "https://www.youtube.com/watch?v=NQHN4liV6RQ",
+          "provenance": "video-sourced, German written form not verbatim-verified"
+        },
+        {
+          "sid": "13",
+          "n": 13,
+          "code": "A2-S13",
+          "route": "a2/s13/",
+          "title": "Episode 13: Reason connectors weil and denn",
+          "youtube": "https://www.youtube.com/watch?v=6q9NdP5Aegc",
+          "provenance": "video-sourced, German written form not verbatim-verified"
+        },
+        {
+          "sid": "14",
+          "n": 14,
+          "code": "A2-S14",
+          "route": "a2/s14/",
+          "title": "Episode 14: Condition and indirect question ob and wenn",
+          "youtube": "https://www.youtube.com/watch?v=VpuF2D7uheg",
+          "provenance": "video-sourced, German written form not verbatim-verified"
+        },
+        {
+          "sid": "15",
+          "code": "A2-S15",
+          "route": "a2/s15/",
+          "title": "Session 15: Where is the key? (Wechselpräpositionen 1+2)",
+          "n": 15,
+          "youtube": "https://www.youtube.com/watch?v=D6RZP-Y79xY"
+        },
+        {
+          "sid": "rev",
+          "code": "A2-Srev",
+          "route": "a2/srev/",
+          "title": "Review: Goethe Station 1 (Lessons 1-5)",
+          "youtube": "https://www.youtube.com/watch?v=TVAKhcR3Shw"
+        }
+      ]
     },
-    {
-     "n": 3,
-     "code": "A1-S03",
-     "route": "a1/s03/",
-     "title": "Session 3: Review and locking in the building blocks",
-     "page_id": "424e697c-9519-813d-8c2a-e1b9c490870f",
-     "youtube": "https://www.youtube.com/watch?v=VMh_46Ynxr8",
-     "notion_row": "https://app.notion.com/p/3-425e697c9519818c9f14e7f7ba0e8cf8",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-03-1.pdf",
-       "label": "Ep-3"
-      },
-      {
-       "file": "pdf/a1/lesson-03-2.pdf",
-       "label": "الدرس الثالث الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 4,
-     "code": "A1-S04",
-     "route": "a1/s04/",
-     "title": "Session 4: Starting with the other pronouns",
-     "page_id": "424e697c-9519-8193-981b-c53e89855538",
-     "youtube": "https://www.youtube.com/watch?v=LNWPU9BkvPM",
-     "notion_row": "https://app.notion.com/p/4-425e697c9519818a9268d88336f1bb26",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-04-1.pdf",
-       "label": "الدرس الرابع متريل (1)"
-      },
-      {
-       "file": "pdf/a1/lesson-04-2.pdf",
-       "label": "ملف تدريبات وحل"
-      }
-     ]
-    },
-    {
-     "n": 5,
-     "code": "A1-S05",
-     "route": "a1/s05/",
-     "title": "Session 5: Obligation and need",
-     "page_id": "424e697c-9519-814a-8713-e2c6abc03726",
-     "youtube": "https://www.youtube.com/watch?v=8BFgyj-Pfec",
-     "notion_row": "https://app.notion.com/p/5-425e697c951981a4ac8acd5afffc2e1d",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-05-1.pdf",
-       "label": "Ep-5"
-      },
-      {
-       "file": "pdf/a1/lesson-05-2.pdf",
-       "label": "الدرس الخامس الدرس الفرعي (1)"
-      }
-     ]
-    },
-    {
-     "n": 6,
-     "code": "A1-S06",
-     "route": "a1/s06/",
-     "title": "Session 6: Travel and being able to buy things",
-     "page_id": "424e697c-9519-8162-b01f-f434d397b7e7",
-     "youtube": "https://www.youtube.com/watch?v=TUWARNtdnWU",
-     "notion_row": "https://app.notion.com/p/6-425e697c95198147944ae6d14307c5e5",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-06-1.pdf",
-       "label": "الدرس السادس الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 7,
-     "code": "A1-S07",
-     "route": "a1/s07/",
-     "title": "Session 7: How to give your opinion about food",
-     "page_id": "424e697c-9519-8121-a801-c60823fc75e9",
-     "youtube": "https://www.youtube.com/watch?v=7DJ1JayGVm0",
-     "notion_row": "https://app.notion.com/p/7-425e697c9519816ea73bddc8fcadbaf3",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-07-1.pdf",
-       "label": "الدرس السابع الدرس الفرعي"
-      },
-      {
-       "file": "pdf/a1/lesson-07-2.pdf",
-       "label": "الدرس السابع تدريبات واختبار"
-      }
-     ]
-    },
-    {
-     "n": 8,
-     "code": "A1-S08",
-     "route": "a1/s08/",
-     "title": "Session 8: The imperative and giving reasons",
-     "page_id": "424e697c-9519-8186-8fd1-e61c2979b9a8",
-     "youtube": "https://www.youtube.com/watch?v=gb9DcXLF8mQ",
-     "notion_row": "https://app.notion.com/p/8-425e697c951981769c4df276450d30b5",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-08-1.pdf",
-       "label": "Ep-8"
-      },
-      {
-       "file": "pdf/a1/lesson-08-2.pdf",
-       "label": "الدرس الثامن الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 9,
-     "code": "A1-S09",
-     "route": "a1/s09/",
-     "title": "Session 9: The full family of modal verbs",
-     "page_id": "424e697c-9519-8125-862d-cc2a1c0532a6",
-     "youtube": "https://www.youtube.com/watch?v=lj_KLme_pMk",
-     "notion_row": "https://app.notion.com/p/9-425e697c9519812981a9f714b625d461",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-09-1.pdf",
-       "label": "عائلة الأفعال المساعدة - الدرس التاسع"
-      },
-      {
-       "file": "pdf/a1/lesson-09-2.pdf",
-       "label": "الدرس التاسع الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 10,
-     "code": "A1-S10",
-     "route": "a1/s10/",
-     "title": "Session 10: The capstone: introducing yourself",
-     "page_id": "424e697c-9519-8144-9c55-e19cf122f1eb",
-     "youtube": "https://www.youtube.com/watch?v=NCcN5KY9HVE",
-     "notion_row": "https://app.notion.com/p/10-425e697c95198105bd57c4a0f6337a1a",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-10-1.pdf",
-       "label": "Ep-10"
-      },
-      {
-       "file": "pdf/a1/lesson-10-2.pdf",
-       "label": "الدرس العاشر الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 11,
-     "code": "A1-S11",
-     "route": "a1/s11/",
-     "title": "Session 11: The world of nouns and articles",
-     "page_id": "424e697c-9519-8151-b61b-d4e32637faba",
-     "youtube": "https://www.youtube.com/watch?v=vMHOoXtAtN0",
-     "notion_row": "https://app.notion.com/p/11-425e697c951981b0bd02d51fc53ce843",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-11-1.pdf",
-       "label": "الدرس 11 الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 12,
-     "code": "A1-S12",
-     "route": "a1/s12/",
-     "title": "Session 12: Numbers and age",
-     "page_id": "424e697c-9519-81a9-b2e0-eaaefaed6652",
-     "youtube": "https://www.youtube.com/watch?v=KIS8k1rgO4E",
-     "notion_row": "https://app.notion.com/p/12-425e697c9519810a9c3feeb5aa9059f2",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-12-1.pdf",
-       "label": "الدرس 12 الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 13,
-     "code": "A1-S13",
-     "route": "a1/s13/",
-     "title": "Session 13: My family and my things",
-     "page_id": "424e697c-9519-81c0-a42e-e3b4f645e580",
-     "youtube": "https://www.youtube.com/watch?v=GMlUvMxIShY",
-     "notion_row": "https://app.notion.com/p/13-425e697c95198124b149ef22d86c0d9d",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-13-1.pdf",
-       "label": "الدرس 13 الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 14,
-     "code": "A1-S14",
-     "route": "a1/s14/",
-     "title": "Session 14: Comparing adjectives (bigger than / better than)",
-     "page_id": "424e697c-9519-8165-a692-db0b1f01011d",
-     "youtube": "https://www.youtube.com/watch?v=4LOEp4zZR50",
-     "notion_row": "https://app.notion.com/p/14-425e697c951981e9870cd90a13dff0d0",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-14-1.pdf",
-       "label": "Ep-14"
-      },
-      {
-       "file": "pdf/a1/lesson-14-2.pdf",
-       "label": "شرح_قاعدة_Der_Superlativ (2)"
-      },
-      {
-       "file": "pdf/a1/lesson-14-3.pdf",
-       "label": "الدرس 14 الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 15,
-     "code": "A1-S15",
-     "route": "a1/s15/",
-     "title": "Session 15: Cancelling a formal appointment",
-     "page_id": "424e697c-9519-81e2-8442-e90a419e63a0",
-     "youtube": "https://www.youtube.com/watch?v=iSLGFTPsFWc",
-     "notion_row": "https://app.notion.com/p/15-425e697c951981699186e62074e2bfb5",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-15-1.pdf",
-       "label": "الدرس 15 الدرس الفرعي (1)"
-      },
-      {
-       "file": "pdf/a1/lesson-15-2.pdf",
-       "label": "تدريبات واختبار شامل"
-      }
-     ]
-    },
-    {
-     "n": 16,
-     "code": "A1-S16",
-     "route": "a1/s16/",
-     "title": "Session 16: At the doctor and describing pain",
-     "page_id": "424e697c-9519-81c8-b4d9-dc65535fc4d6",
-     "youtube": "https://www.youtube.com/watch?v=CkMhpS9I5II",
-     "notion_row": "https://app.notion.com/p/16-425e697c9519815dbcc3c09f4205e537",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-16-1.pdf",
-       "label": "الدرس 16 الدرس الفرعي"
-      },
-      {
-       "file": "pdf/a1/lesson-16-2.pdf",
-       "label": "ملزمة التدريبات والاختبار الشامل (الدروس 1 - 16)"
-      }
-     ]
-    },
-    {
-     "n": 17,
-     "code": "A1-S17",
-     "route": "a1/s17/",
-     "title": "Session 17: Master class (part 1)",
-     "page_id": "424e697c-9519-8190-9c47-ef6d5662fcfb",
-     "youtube": "https://www.youtube.com/watch?v=m_4BqV0xBiA",
-     "notion_row": "https://app.notion.com/p/17-425e697c9519810699e6fccea27bb93e",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-17-1.pdf",
-       "label": "الدرس 17 الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 18,
-     "code": "A1-S18",
-     "route": "a1/s18/",
-     "title": "Session 18: Master class (part 2)",
-     "page_id": "424e697c-9519-81d5-a1db-c204a2fc6a4e",
-     "youtube": "https://www.youtube.com/watch?v=qAB1dWpJiqk",
-     "notion_row": "https://app.notion.com/p/18-425e697c951981b097bbd9dc4d99ec20",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-18-1.pdf",
-       "label": "الدرس 18 الدرس الفرعي"
-      },
-      {
-       "file": "pdf/a1/lesson-18-2.pdf",
-       "label": "تدريبات وكلمات وامتحان"
-      }
-     ]
-    },
-    {
-     "n": 19,
-     "code": "A1-S19",
-     "route": "a1/s19/",
-     "title": "Session 19: Master class (part 3: the finale)",
-     "page_id": "424e697c-9519-8144-a7e9-e77c189f4e8b",
-     "youtube": "https://www.youtube.com/watch?v=ZaJbDMpSyNc",
-     "notion_row": "https://app.notion.com/p/19-425e697c9519819e8b35fbf124f2e10d",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-19-1.pdf",
-       "label": "الدرس 19 الشامل (لعبة المحايد والجمع)"
-      }
-     ]
-    },
-    {
-     "n": 20,
-     "code": "A1-S20",
-     "route": "a1/s20/",
-     "title": "Session 20: All about questions (how to ask in German)",
-     "page_id": "424e697c-9519-81e3-a87d-d147e5211929",
-     "youtube": "https://www.youtube.com/watch?v=BFkgx3gxS60",
-     "notion_row": "https://app.notion.com/p/20-425e697c951981ae8a0eec1ef95e3e6e",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-20-1.pdf",
-       "label": "الدرس 20 الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 21,
-     "code": "A1-S21",
-     "route": "a1/s21/",
-     "title": "Session 21: The weather",
-     "page_id": "424e697c-9519-8186-b503-f1222c0369c3",
-     "youtube": "https://www.youtube.com/watch?v=iEWaYQ5D8Tk",
-     "notion_row": "https://app.notion.com/p/21-425e697c95198147804fc43c961237ef",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-21-1.pdf",
-       "label": "الدرس 21 الدرس الفرعي"
-      },
-      {
-       "file": "pdf/a1/lesson-21-2.pdf",
-       "label": "تدريبات الدرس 21 والاختبار الشامل الأكبر (1 - 21)"
-      }
-     ]
-    },
-    {
-     "n": 22,
-     "code": "A1-S22",
-     "route": "a1/s22/",
-     "title": "Session 22: When? (time prepositions)",
-     "page_id": "424e697c-9519-81f9-b132-fff76ede3e79",
-     "youtube": "https://www.youtube.com/watch?v=vCJjuJCrjXs",
-     "notion_row": "https://app.notion.com/p/22-425e697c951981a8aa60f882acd7ef24",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-22-1.pdf",
-       "label": "الدرس 22 الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 23,
-     "code": "A1-S23",
-     "route": "a1/s23/",
-     "title": "Session 23: Where and where to? (place prepositions)",
-     "page_id": "424e697c-9519-81d5-ab17-e21d23a7a719",
-     "youtube": "https://www.youtube.com/watch?v=YEyE6Vh1IEQ",
-     "notion_row": "https://app.notion.com/p/23-425e697c951981f98779e79c08ec552c",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-23-1.pdf",
-       "label": "23 جزء اول"
-      },
-      {
-       "file": "pdf/a1/lesson-23-2.pdf",
-       "label": "23 جزء ثاني"
-      },
-      {
-       "file": "pdf/a1/lesson-23-3.pdf",
-       "label": "الدرس 23 الشامل"
-      }
-     ]
-    },
-    {
-     "n": 24,
-     "code": "A1-S24",
-     "route": "a1/s24/",
-     "title": "Session 24: How to talk about the future",
-     "page_id": "424e697c-9519-8103-8d4c-d2b0b58d6752",
-     "youtube": "https://www.youtube.com/watch?v=1kqgVosjOTo",
-     "notion_row": "https://app.notion.com/p/24-425e697c951981c0a0b2f77eb3e1105b",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-24-1.pdf",
-       "label": "الدرس 24 الشامل (المستقبل، لغة الشارع، وقاعدة sobald)"
-      }
-     ]
-    },
-    {
-     "n": 25,
-     "code": "A1-S25",
-     "route": "a1/s25/",
-     "title": "Session 25: What happened? (the perfect tense, Perfekt)",
-     "page_id": "424e697c-9519-8186-aede-e96730ed50f4",
-     "youtube": "https://www.youtube.com/watch?v=LIIED4JJ9aE",
-     "notion_row": "https://app.notion.com/p/25-Perfekt-425e697c95198102b415eebbdcfd4a9d",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-25-1.pdf",
-       "label": "الدرس 25 الدرس الفرعي"
-      },
-      {
-       "file": "pdf/a1/lesson-25-2.pdf",
-       "label": "Lektion25_Perfekt"
-      }
-     ]
-    },
-    {
-     "n": 26,
-     "code": "A1-S26",
-     "route": "a1/s26/",
-     "title": "Session 26: The quick storytelling past",
-     "page_id": "424e697c-9519-8137-a3ad-da4a3120c3b1",
-     "youtube": "https://www.youtube.com/watch?v=jw0wNnRmsDw",
-     "notion_row": "https://app.notion.com/p/26-425e697c9519816a8ee4f0f211ddab02",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-26-1.pdf",
-       "label": "الدرس 26 الدرس الفرعي"
-      }
-     ]
-    },
-    {
-     "n": 27,
-     "code": "A1-S27",
-     "route": "a1/s27/",
-     "title": "Session 27: Writing an email",
-     "page_id": "424e697c-9519-8183-8b46-f784c411b323",
-     "youtube": "https://www.youtube.com/watch?v=ZFbzzSqEElQ",
-     "notion_row": "https://app.notion.com/p/27-425e697c951981c2bdeeea6be4d27c99",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-27-1.pdf",
-       "label": "الدرس 27 الدرس الفرعي (حجز فندق - كتابة الإيميل)"
-      }
-     ]
-    },
-    {
-     "n": 28,
-     "code": "A1-S28",
-     "route": "a1/s28/",
-     "title": "Session 28: The form and the conversation",
-     "page_id": "424e697c-9519-8106-a8e9-fde1c4f69191",
-     "youtube": null,
-     "notion_row": "https://app.notion.com/p/28-425e697c951981989adbeb31274c2579",
-     "pdfs": [
-      {
-       "file": "pdf/a1/lesson-28-1.pdf",
-       "label": "الدرس 28 الدرس الفرعي"
-      },
-      {
-       "file": "materials/a1/lesson-28-exam-training.html",
-       "label": "A1 Prüfungstraining — Formular & Sprechen (صفحة تدريب تفاعلية، مش PDF)"
-      }
-     ]
+    "b1": {
+      "code": "B1",
+      "path": "b1/",
+      "lessons": [
+        {
+          "sid": "1",
+          "code": "B1-S01",
+          "route": "b1/s01/",
+          "title": "Episode 1: Sentence connectors (Nebensätze und Hauptsätze)",
+          "n": 1,
+          "youtube": "https://www.youtube.com/watch?v=cOGCH6tJ1Xc"
+        },
+        {
+          "sid": "2",
+          "n": 2,
+          "code": "B1-S02",
+          "route": "b1/s02/",
+          "title": "Episode 2: Two verbs in one sentence (infinitive with zu)",
+          "youtube": "https://www.youtube.com/watch?v=hJ2hRRY4tzQ",
+          "provenance": "video-sourced, German written form not verbatim-verified; teacher references a PDF on Barbary (not uploaded here)"
+        },
+        {
+          "sid": "3",
+          "code": "B1-S03",
+          "route": "b1/s03/",
+          "title": "Episode 3: A second verb in the sentence (Infinitiv mit zu)",
+          "n": 3,
+          "youtube": "https://www.youtube.com/watch?v=7ogofcP0OGw"
+        },
+        {
+          "sid": "4",
+          "code": "B1-S04",
+          "route": "b1/s04/",
+          "title": "Episode 4: Saying \"in order to\" (um ... zu / damit)",
+          "n": 4,
+          "youtube": "https://www.youtube.com/watch?v=XTuHDywWZc0"
+        },
+        {
+          "sid": "5",
+          "code": "B1-S05",
+          "route": "b1/s05/",
+          "title": "Episode 5 part 1: lassen (leave, let, quit)",
+          "n": 5,
+          "youtube": "https://www.youtube.com/watch?v=VTkR7CJonvc"
+        },
+        {
+          "sid": "5p2",
+          "code": "B1-S05p2",
+          "route": "b1/s5p2/",
+          "title": "Episode 5 part 2: lassen in the past (Perfekt and Präteritum)",
+          "youtube": "https://www.youtube.com/watch?v=8fWZpW-kqns",
+          "provenance": "video-sourced, German written form not verbatim-verified; teacher references a PDF on Barbary (not uploaded here)"
+        },
+        {
+          "sid": "6",
+          "code": "B1-S06",
+          "route": "b1/s06/",
+          "title": "Episode 6: Wishes, advice and regret (Konjunktiv II)",
+          "n": 6,
+          "youtube": "https://www.youtube.com/watch?v=X75P57-PzlE"
+        },
+        {
+          "sid": "7",
+          "n": 7,
+          "code": "B1-S07",
+          "route": "b1/s07/",
+          "title": "Episode 7: Verbs with fixed prepositions",
+          "youtube": "https://www.youtube.com/watch?v=trFCjssqE-A",
+          "youtube_all": [
+            "https://www.youtube.com/watch?v=trFCjssqE-A",
+            "https://www.youtube.com/watch?v=kcu-l-uhaQQ",
+            "https://www.youtube.com/watch?v=akVLp0R-hiU"
+          ],
+          "provenance": "video-sourced (3 videos, one row), German written form not verbatim-verified; teacher references an exercise PDF on Barbary (not uploaded here)"
+        },
+        {
+          "sid": "8",
+          "code": "B1-S08",
+          "route": "b1/s08/",
+          "title": "Episode 8: One word instead of a preposition (Pronominaladverbien)",
+          "n": 8,
+          "youtube": "https://www.youtube.com/watch?v=-sPST_wpZDc"
+        },
+        {
+          "sid": "9",
+          "code": "B1-S09",
+          "route": "b1/s09/",
+          "title": "Episode 9: A verb with a person and a thing (Dativ + Akkusativ)",
+          "n": 9,
+          "youtube": "https://www.youtube.com/watch?v=r8zKGMoivLA"
+        },
+        {
+          "sid": "10",
+          "code": "B1-S10",
+          "route": "b1/s10/",
+          "title": "Episode 10: Two events in the past (Plusquamperfekt, bevor)",
+          "n": 10,
+          "youtube": "https://www.youtube.com/watch?v=Hl2K71es6d4"
+        },
+        {
+          "sid": "11",
+          "code": "B1-S11",
+          "route": "b1/s11/",
+          "title": "Episode 11: After that (nachdem and time order)",
+          "n": 11,
+          "youtube": "https://www.youtube.com/watch?v=gIvUFzTZ-pc"
+        },
+        {
+          "sid": "12",
+          "code": "B1-S12",
+          "route": "b1/s12/",
+          "title": "Episode 12: Indirect questions (Indirekte Fragen)",
+          "n": 12,
+          "youtube": "https://www.youtube.com/watch?v=WoH7T9Cnamg"
+        },
+        {
+          "sid": "13",
+          "code": "B1-S13",
+          "route": "b1/s13/",
+          "title": "Episode 13: Childhood and school memories (Präteritum)",
+          "n": 13,
+          "youtube": "https://www.youtube.com/watch?v=JkoJWqTG9LI"
+        },
+        {
+          "sid": "14",
+          "code": "B1-S14",
+          "route": "b1/s14/",
+          "title": "Episode 14: Time connectors (als, während, sobald ...)",
+          "n": 14,
+          "youtube": "https://www.youtube.com/watch?v=3AX5dh7LRXg"
+        },
+        {
+          "sid": "15a",
+          "code": "B1-S15a",
+          "route": "b1/s15a/",
+          "title": "Episode 15a: Adjective endings, masculine (Adjektivdeklination)",
+          "youtube": "https://www.youtube.com/watch?v=biyOIGfbuJU"
+        },
+        {
+          "sid": "15b",
+          "code": "B1-S15b",
+          "route": "b1/s15b/",
+          "title": "Episode 15b: Adjective endings, feminine and neutral",
+          "youtube": "https://www.youtube.com/watch?v=M4zmEAF0DLs"
+        },
+        {
+          "sid": "15c",
+          "code": "B1-S15c",
+          "route": "b1/s15c/",
+          "title": "Episode 15c: Adjective endings, plural and spelling traps",
+          "youtube": "https://www.youtube.com/watch?v=mY7J86fxUEI"
+        },
+        {
+          "sid": "16",
+          "code": "B1-S16",
+          "route": "b1/s16/",
+          "title": "Episode 16: Adjectives without an article (Nullartikel)",
+          "n": 16,
+          "youtube": "https://www.youtube.com/watch?v=TIle93r6ol0"
+        },
+        {
+          "sid": "17",
+          "code": "B1-S17",
+          "route": "b1/s17/",
+          "title": "Episode 17: Relative clauses (Relativsaetze)",
+          "n": 17,
+          "youtube": "https://www.youtube.com/watch?v=L9oUu_fSXvk"
+        },
+        {
+          "sid": "18",
+          "code": "B1-S18",
+          "route": "b1/s18/",
+          "title": "Episode 18: Relative clauses with prepositions, wo and was",
+          "n": 18,
+          "youtube": "https://www.youtube.com/watch?v=5xs1IDx0QxA"
+        },
+        {
+          "sid": "rev",
+          "code": "B1-Srev",
+          "route": "b1/srev/",
+          "title": "B1 Review: Nominativ vs Akkusativ vs Dativ",
+          "youtube": "https://www.youtube.com/watch?v=m_4BqV0xBiA"
+        }
+      ]
     }
-   ]
-  },
-  "a2": {
-   "code": "A2",
-   "path": "a2/",
-   "lessons": [
-    {
-     "sid": "1",
-     "code": "A2-S01",
-     "route": "a2/s01/",
-     "title": "Session 1: Morning routine and reflexive verbs",
-     "n": 1,
-     "youtube": "https://www.youtube.com/watch?v=BAaqfxrvtn4",
-     "notion_row_id": "425e697c-9519-818a-8451-ef2aafeb267c",
-     "notion_lesson_label": "الحلقة 1 — Der Morgen"
-    },
-    {
-     "sid": "2",
-     "code": "A2-S02",
-     "route": "a2/s02/",
-     "title": "Session 2: My packed schedule (appointments and modal verbs)",
-     "n": 2,
-     "youtube": "https://www.youtube.com/watch?v=yzEfK7ZPBzE",
-     "notion_row_id": "425e697c-9519-811a-a50d-d409b2c507a8",
-     "notion_lesson_label": "الحلقة 2 — Mein Terminplan"
-    },
-    {
-     "sid": "3",
-     "code": "A2-S03",
-     "route": "a2/s03/",
-     "title": "Session 3: Plans cancelled (simple connectors)",
-     "n": 3,
-     "youtube": "https://www.youtube.com/watch?v=fEscykc1s18",
-     "notion_row_id": "425e697c-9519-813c-b9fd-df25220d88a1",
-     "notion_lesson_label": "الحلقة 3 — Konnektoren"
-    },
-    {
-     "sid": "4",
-     "code": "A2-S04",
-     "route": "a2/s04/",
-     "title": "Session 4: This one or which one? (demonstratives and pronouns)",
-     "n": 4,
-     "youtube": "https://www.youtube.com/watch?v=BvRUU_T8Xfk",
-     "notion_row_id": "425e697c-9519-81f9-9d19-f73100d62d80",
-     "notion_lesson_label": "الحلقة 4 — Dieser oder Welcher"
-    },
-    {
-     "sid": "5",
-     "code": "A2-S05",
-     "route": "a2/s05/",
-     "title": "Session 5: My family and my things (possessives)",
-     "n": 5,
-     "youtube": "https://www.youtube.com/watch?v=-w4yDJ5muGc",
-     "notion_row_id": "425e697c-9519-8132-b419-f98bbbfb5b4e",
-     "notion_lesson_label": "الحلقة 5 — Meine Familie"
-    },
-    {
-     "sid": "6",
-     "code": "A2-S06",
-     "route": "a2/s06/",
-     "title": "Sessions 6+7: What did you do yesterday? (Perfekt without ge-)",
-     "n": 6,
-     "youtube": "https://www.youtube.com/watch?v=sLagWE-CZyQ",
-     "notion_row_id": "425e697c-9519-8115-ab0d-e1420a60cdc5",
-     "notion_lesson_label": "الحلقة 6 و 7 — Was hast du gestern gemacht"
-    },
-    {
-     "sid": "8",
-     "code": "A2-S08",
-     "route": "a2/s08/",
-     "title": "Sessions 8+9: My childhood (simple past and als)",
-     "n": 8,
-     "youtube": "https://www.youtube.com/watch?v=OV-YNgG31Ic",
-     "notion_row_id": "425e697c-9519-81fd-8d3c-f53cdd178af4",
-     "notion_lesson_label": "الحلقة 8 و 9 — Meine Kindheit"
-    },
-    {
-     "sid": "10",
-     "code": "A2-S10",
-     "route": "a2/s10/",
-     "title": "Session 10: deshalb and trotzdem (strong connectors)",
-     "n": 10,
-     "youtube": "https://www.youtube.com/watch?v=tgGlfOusotY",
-     "notion_row_id": "425e697c-9519-813d-a9a4-cd77ed652bd1",
-     "notion_lesson_label": "الحلقة 10 — Deshalb / Trotzdem"
-    },
-    {
-     "sid": "11",
-     "code": "A2-S11",
-     "route": "a2/s11/",
-     "title": "Session 11: weil and dass (subordinate clauses)",
-     "n": 11,
-     "youtube": "https://www.youtube.com/watch?v=QHNftQD-2HE",
-     "notion_row_id": "425e697c-9519-8117-b8f1-fb9f105847b7",
-     "notion_lesson_label": "الحلقة 11 — Weil / Dass"
-    },
-    {
-     "sid": "12",
-     "n": 12,
-     "code": "A2-S12",
-     "route": "a2/s12/",
-     "title": "Episode 12: Medical basics (At the doctor)",
-     "youtube": "https://www.youtube.com/watch?v=NQHN4liV6RQ",
-     "notion_row_id": "425e697c-9519-8108-8e94-eb99f30d1afd",
-     "notion_lesson_label": "الدرس 12 مصطلحات ألمانية طبية مهمة",
-     "provenance": "video-sourced, German written form not verbatim-verified"
-    },
-    {
-     "sid": "13",
-     "n": 13,
-     "code": "A2-S13",
-     "route": "a2/s13/",
-     "title": "Episode 13: Reason connectors weil and denn",
-     "youtube": "https://www.youtube.com/watch?v=6q9NdP5Aegc",
-     "notion_row_id": "425e697c-9519-811f-9ad4-f1a74515e6db",
-     "notion_lesson_label": "الدرس 13 (روابط السبب والتعليل — weil/denn)",
-     "provenance": "video-sourced, German written form not verbatim-verified"
-    },
-    {
-     "sid": "14",
-     "n": 14,
-     "code": "A2-S14",
-     "route": "a2/s14/",
-     "title": "Episode 14: Condition and indirect question ob and wenn",
-     "youtube": "https://www.youtube.com/watch?v=VpuF2D7uheg",
-     "notion_row_id": "425e697c-9519-813a-b99f-fd30707bc806",
-     "notion_lesson_label": "الدرس 14 (الشرط والسؤال غير المباشر — ob/wenn)",
-     "provenance": "video-sourced, German written form not verbatim-verified"
-    },
-    {
-     "sid": "15",
-     "code": "A2-S15",
-     "route": "a2/s15/",
-     "title": "Session 15: Where is the key? (Wechselpräpositionen 1+2)",
-     "n": 15,
-     "youtube": "https://www.youtube.com/watch?v=D6RZP-Y79xY",
-     "notion_row_id": "425e697c-9519-810c-b233-d4f3002d3440",
-     "notion_lesson_label": "الدرس 15 (حروف الجر المزدوجة — Wechselpräpositionen)"
-    },
-    {
-     "sid": "rev",
-     "code": "A2-Srev",
-     "route": "a2/srev/",
-     "title": "Review: Goethe Station 1 (Lessons 1-5)",
-     "youtube": "https://www.youtube.com/watch?v=TVAKhcR3Shw",
-     "notion_row_id": "425e697c-9519-8178-9949-d043c75327db",
-     "notion_lesson_label": "مراجعة المرحلة الأولى — Goethe Station 1"
-    }
-   ]
-  },
-  "b1": {
-   "code": "B1",
-   "path": "b1/",
-   "lessons": [
-    {
-     "sid": "1",
-     "code": "B1-S01",
-     "route": "b1/s01/",
-     "title": "Episode 1: Sentence connectors (Nebensätze und Hauptsätze)",
-     "n": 1,
-     "youtube": "https://www.youtube.com/watch?v=cOGCH6tJ1Xc",
-     "notion_row_id": "425e697c-9519-81a6-84f2-e3fb0eb3404e",
-     "notion_lesson_label": "الحلقة 1"
-    },
-    {
-     "sid": "2",
-     "n": 2,
-     "code": "B1-S02",
-     "route": "b1/s02/",
-     "title": "Episode 2: Two verbs in one sentence (infinitive with zu)",
-     "youtube": "https://www.youtube.com/watch?v=hJ2hRRY4tzQ",
-     "notion_row_id": "425e697c-9519-81f4-b90c-f21a2b7b44bf",
-     "notion_lesson_label": "الحلقة 2 (فعلين في جملة واحدة)",
-     "provenance": "video-sourced, German written form not verbatim-verified; teacher references a PDF on Barbary (not uploaded here)"
-    },
-    {
-     "sid": "3",
-     "code": "B1-S03",
-     "route": "b1/s03/",
-     "title": "Episode 3: A second verb in the sentence (Infinitiv mit zu)",
-     "n": 3,
-     "youtube": "https://www.youtube.com/watch?v=7ogofcP0OGw",
-     "notion_row_id": "425e697c-9519-811b-ae4d-eac58e510d28",
-     "notion_lesson_label": "الحلقة 3"
-    },
-    {
-     "sid": "4",
-     "code": "B1-S04",
-     "route": "b1/s04/",
-     "title": "Episode 4: Saying \"in order to\" (um ... zu / damit)",
-     "n": 4,
-     "youtube": "https://www.youtube.com/watch?v=XTuHDywWZc0",
-     "notion_row_id": "425e697c-9519-810f-93b9-e98ec667bb35",
-     "notion_lesson_label": "الحلقة 4"
-    },
-    {
-     "sid": "5",
-     "code": "B1-S05",
-     "route": "b1/s05/",
-     "title": "Episode 5 part 1: lassen (leave, let, quit)",
-     "n": 5,
-     "youtube": "https://www.youtube.com/watch?v=VTkR7CJonvc",
-     "notion_row_id": "425e697c-9519-81ff-a38e-fe7fd6d76462",
-     "notion_lesson_label": "الحلقة 5 جزء ١ (فعل الترك والسماح)"
-    },
-    {
-     "sid": "5p2",
-     "code": "B1-S05p2",
-     "route": "b1/s5p2/",
-     "title": "Episode 5 part 2: lassen in the past (Perfekt and Präteritum)",
-     "youtube": "https://www.youtube.com/watch?v=8fWZpW-kqns",
-     "notion_row_id": "425e697c-9519-81be-b5a8-df783171e90f",
-     "notion_lesson_label": "الحلقة 5 جزء ٢ (لاسن في الماضي)",
-     "provenance": "video-sourced, German written form not verbatim-verified; teacher references a PDF on Barbary (not uploaded here)"
-    },
-    {
-     "sid": "6",
-     "code": "B1-S06",
-     "route": "b1/s06/",
-     "title": "Episode 6: Wishes, advice and regret (Konjunktiv II)",
-     "n": 6,
-     "youtube": "https://www.youtube.com/watch?v=X75P57-PzlE",
-     "notion_row_id": "425e697c-9519-811a-b060-fac6833a7062",
-     "notion_lesson_label": "الحلقة 6"
-    },
-    {
-     "sid": "7",
-     "n": 7,
-     "code": "B1-S07",
-     "route": "b1/s07/",
-     "title": "Episode 7: Verbs with fixed prepositions",
-     "youtube": "https://www.youtube.com/watch?v=trFCjssqE-A",
-     "youtube_all": [
-      "https://www.youtube.com/watch?v=trFCjssqE-A",
-      "https://www.youtube.com/watch?v=kcu-l-uhaQQ",
-      "https://www.youtube.com/watch?v=akVLp0R-hiU"
-     ],
-     "notion_row_id": "425e697c-9519-81c4-8631-fc4c6ed49af1",
-     "notion_lesson_label": "الحلقة 7 — أفعال مع حروف الجر",
-     "provenance": "video-sourced (3 videos, one row), German written form not verbatim-verified; teacher references an exercise PDF on Barbary (not uploaded here)"
-    },
-    {
-     "sid": "8",
-     "code": "B1-S08",
-     "route": "b1/s08/",
-     "title": "Episode 8: One word instead of a preposition (Pronominaladverbien)",
-     "n": 8,
-     "youtube": "https://www.youtube.com/watch?v=-sPST_wpZDc",
-     "notion_row_id": "425e697c-9519-81a8-85d5-f76fabcb73f2",
-     "notion_lesson_label": "الحلقة 8 — ظروف حروف الجر"
-    },
-    {
-     "sid": "9",
-     "code": "B1-S09",
-     "route": "b1/s09/",
-     "title": "Episode 9: A verb with a person and a thing (Dativ + Akkusativ)",
-     "n": 9,
-     "youtube": "https://www.youtube.com/watch?v=r8zKGMoivLA",
-     "notion_row_id": "425e697c-9519-816d-a481-dcc4fc1230b5",
-     "notion_lesson_label": "الحلقة 9 — Verben mit Dativ und Akkusativ"
-    },
-    {
-     "sid": "10",
-     "code": "B1-S10",
-     "route": "b1/s10/",
-     "title": "Episode 10: Two events in the past (Plusquamperfekt, bevor)",
-     "n": 10,
-     "youtube": "https://www.youtube.com/watch?v=Hl2K71es6d4",
-     "notion_row_id": "425e697c-9519-8164-8605-f16fd489952b",
-     "notion_lesson_label": "الحلقة 10 — Das Plusquamperfekt وقاعدة bevor"
-    },
-    {
-     "sid": "11",
-     "code": "B1-S11",
-     "route": "b1/s11/",
-     "title": "Episode 11: After that (nachdem and time order)",
-     "n": 11,
-     "youtube": "https://www.youtube.com/watch?v=gIvUFzTZ-pc",
-     "notion_row_id": "425e697c-9519-8114-82b2-c1fb3c26314b",
-     "notion_lesson_label": "الحلقة 11 — مراجعة (Die Zusammenfassung)"
-    },
-    {
-     "sid": "12",
-     "code": "B1-S12",
-     "route": "b1/s12/",
-     "title": "Episode 12: Indirect questions (Indirekte Fragen)",
-     "n": 12,
-     "youtube": "https://www.youtube.com/watch?v=WoH7T9Cnamg",
-     "notion_row_id": "425e697c-9519-8102-b0d7-c2d5af3af60d",
-     "notion_lesson_label": "الحلقة 12 — Indirekte Fragen"
-    },
-    {
-     "sid": "13",
-     "code": "B1-S13",
-     "route": "b1/s13/",
-     "title": "Episode 13: Childhood and school memories (Präteritum)",
-     "n": 13,
-     "youtube": "https://www.youtube.com/watch?v=JkoJWqTG9LI",
-     "notion_row_id": "425e697c-9519-81d4-9eb0-d927c191fa59",
-     "notion_lesson_label": "الحلقة 13 (الطفولة والمدرسة)"
-    },
-    {
-     "sid": "14",
-     "code": "B1-S14",
-     "route": "b1/s14/",
-     "title": "Episode 14: Time connectors (als, während, sobald ...)",
-     "n": 14,
-     "youtube": "https://www.youtube.com/watch?v=3AX5dh7LRXg",
-     "notion_row_id": "425e697c-9519-8171-be5e-efd3bec12fc7",
-     "notion_lesson_label": "الحلقة 14 (الروابط الزمنية)"
-    },
-    {
-     "sid": "15a",
-     "code": "B1-S15a",
-     "route": "b1/s15a/",
-     "title": "Episode 15a: Adjective endings, masculine (Adjektivdeklination)",
-     "youtube": "https://www.youtube.com/watch?v=biyOIGfbuJU",
-     "notion_row_id": "425e697c-9519-8197-a7f2-ec629f42ea92",
-     "notion_lesson_label": "الحلقة 15 أ (نهايات الصفة، المذكر)"
-    },
-    {
-     "sid": "15b",
-     "code": "B1-S15b",
-     "route": "b1/s15b/",
-     "title": "Episode 15b: Adjective endings, feminine and neutral",
-     "youtube": "https://www.youtube.com/watch?v=M4zmEAF0DLs",
-     "notion_row_id": "425e697c-9519-81e5-8175-c10e75defa43",
-     "notion_lesson_label": "الحلقة 15 ب (المؤنث والمحايد)"
-    },
-    {
-     "sid": "15c",
-     "code": "B1-S15c",
-     "route": "b1/s15c/",
-     "title": "Episode 15c: Adjective endings, plural and spelling traps",
-     "youtube": "https://www.youtube.com/watch?v=mY7J86fxUEI",
-     "notion_row_id": "425e697c-9519-81a3-8733-e5c7fc6d237a",
-     "notion_lesson_label": "الحلقة 15 ج (الجمع وأكثر من صفة)"
-    },
-    {
-     "sid": "16",
-     "code": "B1-S16",
-     "route": "b1/s16/",
-     "title": "Episode 16: Adjectives without an article (Nullartikel)",
-     "n": 16,
-     "youtube": "https://www.youtube.com/watch?v=TIle93r6ol0",
-     "notion_row_id": "425e697c-9519-81c1-9af3-e642aea51d2e",
-     "notion_lesson_label": "الحلقة 16 — Nullartikel"
-    },
-    {
-     "sid": "17",
-     "code": "B1-S17",
-     "route": "b1/s17/",
-     "title": "Episode 17: Relative clauses (Relativsaetze)",
-     "n": 17,
-     "youtube": "https://www.youtube.com/watch?v=L9oUu_fSXvk",
-     "notion_row_id": "425e697c-9519-8154-96e8-fc1192363781",
-     "notion_lesson_label": "الحلقة 17 — Relativsätze"
-    },
-    {
-     "sid": "18",
-     "code": "B1-S18",
-     "route": "b1/s18/",
-     "title": "Episode 18: Relative clauses with prepositions, wo and was",
-     "n": 18,
-     "youtube": "https://www.youtube.com/watch?v=5xs1IDx0QxA",
-     "notion_row_id": "425e697c-9519-818c-b538-d0a9b22808ec",
-     "notion_lesson_label": "الحلقة 18 — Relativsätze mit Präpositionen"
-    },
-    {
-     "sid": "rev",
-     "code": "B1-Srev",
-     "route": "b1/srev/",
-     "title": "B1 Review: Nominativ vs Akkusativ vs Dativ",
-     "youtube": "https://www.youtube.com/watch?v=m_4BqV0xBiA",
-     "notion_row_id": "425e697c-9519-8150-8f04-c1259704f96a",
-     "notion_lesson_label": "مراجعة: الفرق بين Nominativ و Akkusativ و Dativ"
-    }
-   ]
   }
- },
- "video": {
-  "a1-s01": {
-   "player": "data/video-urls.json",
-   "note": "temporary signed Notion link, expires about 1 hour, not durable"
-  }
- }
 }
