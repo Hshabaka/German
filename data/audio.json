@@ -576,5 +576,21 @@
         "data/la/s11-62.txt",
         "data/la/s11-63.txt"
     ]
-}]
+},
+{"n": 12, "title": "الدرس 12: الأرقام والعمر", "src": "audio/recordings/a1/lesson-A1-12-ar.m4a", "dur": 1453.852},
+{"n": 13, "title": "الدرس 13: عائلتي وأشيائي", "src": "audio/recordings/a1/lesson-A1-13-ar.m4a", "dur": 594.46},
+{"n": 14, "title": "الدرس 14: مقارنة الصفات (أكبر من / أحسن من)", "tracks": [{"src": "audio/recordings/a1/lesson-A1-14a-ar.m4a", "dur": 502.14, "label": "Part 1"}, {"src": "audio/recordings/a1/lesson-A1-14b-ar.m4a", "dur": 463.573, "label": "Part 2"}]},
+{"n": 15, "title": "الدرس 15: إلغاء موعد رسمي", "src": "audio/recordings/a1/lesson-A1-15-ar.m4a", "dur": 421.307},
+{"n": 16, "title": "الدرس 16: عند الطبيب والتعبير عن الألم", "src": "audio/recordings/a1/lesson-A1-16-ar.m4a", "dur": 453.887},
+{"n": 17, "title": "الدرس 17: الماستر كلاس (الجزء الأول)", "tracks": [{"src": "audio/recordings/a1/lesson-A1-17-ar-part00.m4a", "dur": 1000.0, "label": "Segment 1 of 3"}, {"src": "audio/recordings/a1/lesson-A1-17-ar-part01.m4a", "dur": 1000.0, "label": "Segment 2 of 3"}, {"src": "audio/recordings/a1/lesson-A1-17-ar-part02.m4a", "dur": 3.961, "label": "Segment 3 of 3"}]},
+{"n": 18, "title": "الدرس 18: الماستر كلاس (الجزء الثاني)", "src": "audio/recordings/a1/lesson-A1-18-ar.m4a", "dur": 1003.356},
+{"n": 19, "title": "الدرس 19: الماستر كلاس (الجزء الثالث - القفلة)", "src": "audio/recordings/a1/lesson-A1-19-ar.m4a", "dur": 524.273},
+{"n": 20, "title": "الدرس 20: السؤال كُله (كيف تسأل بالألماني؟)", "src": "audio/recordings/a1/lesson-A1-20-ar.m4a", "dur": 760.689},
+{"n": 21, "title": "الدرس 21: حالة الطقس", "src": "audio/recordings/a1/lesson-A1-21-ar.m4a", "dur": 763.24},
+{"n": 22, "title": "الدرس 22: متى؟ (حروف الجر الزمنية)", "src": "audio/recordings/a1/lesson-A1-22-ar.m4a", "dur": 643.441},
+{"n": 23, "title": "الدرس 23: أين وإلى أين؟ (حروف الجر المكانية)", "tracks": [{"src": "audio/recordings/a1/lesson-A1-23a-ar.m4a", "dur": 1113.244, "label": "Recording 1"}, {"src": "audio/recordings/a1/lesson-A1-23b-ar-part00.m4a", "dur": 1000.0, "label": "Recording 2 (segment 1 of 2)"}, {"src": "audio/recordings/a1/lesson-A1-23b-ar-part01.m4a", "dur": 940.8, "label": "Recording 2 (segment 2 of 2)"}]},
+{"n": 24, "title": "الدرس 24: إزاي تتكلم عن المستقبل؟", "src": "audio/recordings/a1/lesson-A1-24-ar.m4a", "dur": 1524.359},
+{"n": 25, "title": "الدرس 25: ماذا حدث؟ (الماضي المركب Perfekt)", "tracks": [{"src": "audio/recordings/a1/lesson-A1-25a-ar.m4a", "dur": 422.983, "label": "Recording 1"}, {"src": "audio/recordings/a1/lesson-A1-25b-ar.m4a", "dur": 866.353, "label": "Recording 2"}, {"src": "audio/recordings/a1/lesson-A1-25c-ar.m4a", "dur": 667.441, "label": "Recording 3"}]},
+{"n": 26, "title": "الدرس 26: ماضي الحكايات السريع", "src": "audio/recordings/a1/lesson-A1-26-ar.m4a", "dur": 439.025},
+{"n": 27, "title": "الدرس 27: كتابة الإيميل", "src": "audio/recordings/a1/lesson-A1-27-ar.m4a", "dur": 895.089}]
 }
