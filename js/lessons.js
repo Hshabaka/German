@@ -138,7 +138,7 @@
     idx.lessons.forEach(function (x) {
       var done = window.A1Practice && window.A1Practice.done(x.n);
       var lhref = 'a1/' + pad2(x.n) + '/';
-      if (ISCANON && window.__canonLive && window.__canonLive.a1 && window.__canonLive.a1.indexOf('s' + pad2(x.n)) !== -1) lhref = 'learning/deutsch/' + lhref;
+      if (ISCANON && window.__canonLive && window.__canonLive.a1 && window.__canonLive.a1.indexOf(pad2(x.n)) !== -1) lhref = 'learning/deutsch/' + lhref;
       w.appendChild(el('a', { href: lhref, style: 'display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;color:inherit;text-decoration:none' }, [el('span', { style: 'font-weight:700;min-width:78px;direction:ltr' }, [code(x.n)]), el('span', { style: 'flex:1' }, [(EN_T[x.n - 1] || '')]), el('span', {}, [done ? '✓' : '→'])]));
     });
     app.appendChild(w);
