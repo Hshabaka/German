@@ -72,3 +72,8 @@
     sec.hidden=open;
   });
 })();
+
+// Canonical library landing moved to /training/ - correct stale detail back links at load.
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('a[href="training/library/"]').forEach(function (a) { a.setAttribute('href', 'training/'); });
+});
