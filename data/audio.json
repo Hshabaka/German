@@ -623,17 +623,12 @@
     {
      "src": "audio/recordings/a1/lesson-A1-17-ar-part00.m4a",
      "dur": 1000.0,
-     "label": "Segment 1 of 3"
+     "label": "Segment 1 of 2"
     },
     {
      "src": "audio/recordings/a1/lesson-A1-17-ar-part01.m4a",
      "dur": 1000.0,
-     "label": "Segment 2 of 3"
-    },
-    {
-     "src": "audio/recordings/a1/lesson-A1-17-ar-part02.m4a",
-     "dur": 3.961,
-     "label": "Segment 3 of 3"
+     "label": "Segment 2 of 2"
     }
    ]
   },
