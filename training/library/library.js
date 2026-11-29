@@ -77,3 +77,61 @@
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('a[href="training/library/"]').forEach(function (a) { a.setAttribute('href', 'training/'); });
 });
+
+/* ---- sets / reps / level weights panel (data: [sets, reps, [beginner, intermediate, advanced] kg per dumbbell]) ---- */
+(function () {
+  var SR = {"alternating-dumbbell-bench-press":[3,8,[10,16,18]],"arnold-dumbbell-press":[3,8,[9,12,16]],"around-the-worlds":[3,8,[8,10,12]],"biceps-curl-to-shoulder-press":[3,8,[8,10,12]],"bird-dog-rows":[3,8,[7,8,10]],"concentration-curl":[2,12,[9,12,14]],"cross-body-hammer-curls":[3,8,[7,9,10]],"double-dumbbell-hang-snatch":[3,8,[9,12,14]],"double-dumbbell-power-snatch":[3,8,[9,12,14]],"dumbbell-back-fly":[3,8,[7,9,10]],"dumbbell-bench-press":[3,8,[10,16,20]],"dumbbell-bent-over-reverse-fly":[3,8,[7,8,10]],"dumbbell-bent-over-row":[3,10,[9,14,16]],"dumbbell-bicep-curl":[3,8,[9,12,14]],"dumbbell-bulgarian-split-jumps":[3,8,[10,14,16]],"dumbbell-bulgarian-split-squat":[3,8,[9,12,14]],"dumbbell-calf-raise-to-high-pull":[3,8,[9,12,14]],"dumbbell-calf-raise-to-shrug":[3,8,[12,16,18]],"dumbbell-clean":[3,8,[8,10,12]],"dumbbell-cuban-shoulder-rotations":[3,8,[6,7,8]],"dumbbell-curtsy-lunge":[3,8,[9,12,14]],"dumbbell-decline-bench-press":[3,8,[10,16,20]],"dumbbell-decline-fly":[3,8,[8,12,14]],"dumbbell-deficit-reverse-lunge":[3,null,null],"dumbbell-drag-curl":[3,8,[7,8,10]],"dumbbell-drag-pause-curl":[3,8,[7,8,10]],"dumbbell-fire-hydrant-circle":[3,8,[7,9,10]],"dumbbell-floor-press":[2,12,[10,14,18]],"dumbbell-fly":[3,10,[8,10,12]],"dumbbell-front-raise":[5,5,[6,7,8]],"dumbbell-glute-bridge":[3,null,null],"dumbbell-goblet-squat":[3,8,[9,14,16]],"dumbbell-good-morning":[3,8,[9,14,16]],"dumbbell-halo-to-oblique-crunch":[3,8,[7,8,10]],"dumbbell-hammer-pause-curl":[3,8,[7,8,10]],"dumbbell-hang-power-clean":[3,8,[8,12,14]],"dumbbell-hang-snatch":[3,8,[8,9,10]],"dumbbell-hanging-lateral-raise":[3,8,[6,7,8]],"dumbbell-hip-thrust":[3,8,[9,10,12]],"dumbbell-incline-bench-press":[3,8,[12,16,20]],"dumbbell-incline-fly":[3,8,[9,12,16]],"dumbbell-kickbacks":[3,12,[7,8,10]],"dumbbell-kneel-to-stand":[3,null,null],"dumbbell-larson-press":[3,8,[10,12,16]],"dumbbell-lateral-raise-to-front-raise":[3,8,[6,7,8]],"dumbbell-lateral-raise":[3,8,[6,7,8]],"dumbbell-lunge":[2,6,[9,12,14]],"dumbbell-no-money-curls":[3,8,[7,8,10]],"dumbbell-overhead-kneel-to-stand":[3,8,[7,10,12]],"dumbbell-pause-curl":[3,8,[7,8,10]],"dumbbell-preacher-curls":[3,8,[7,9,10]],"dumbbell-pull-over":[3,8,[9,12,14]],"dumbbell-punches":[3,8,[6,8,9]],"dumbbell-rear-delt-raise":[3,8,[6,7,9]],"dumbbell-romanian-deadlift-to-bent-over-row":[3,8,[8,12,14]],"dumbbell-romanian-deadlift-to-calf-raise":[3,8,[10,16,18]],"dumbbell-romanian-deadlift-to-high-pull":[3,8,[9,12,14]],"dumbbell-romanian-deadlift-to-shrug":[3,8,[10,14,16]],"dumbbell-romanian-deadlift":[3,10,[10,14,16]],"dumbbell-row":[5,5,[12,16,20]],"dumbbell-seated-hammer-curl-to-front-press":[3,8,[10,14,16]],"dumbbell-seated-single-arm-shoulder-press":[3,8,[10,12,14]],"dumbbell-shoulder-press":[3,8,[9,14,16]],"dumbbell-shoulder-raise":[5,5,[6,7,8]],"dumbbell-shrug":[3,8,[12,18,25]],"dumbbell-side-bend":[3,10,[10,14,16]],"dumbbell-skullcrusher":[3,12,[8,10,12]],"dumbbell-snatch":[3,8,[9,14,16]],"dumbbell-squat-to-shoulder-press":[3,8,[7,10,12]],"dumbbell-squat":[3,8,[8,12,14]],"dumbbell-squeeze-press":[3,8,[10,14,18]],"dumbbell-standing-front-press":[3,8,[7,9,12]],"dumbbell-standing-hammer-curl-to-front-press":[3,8,[8,12,14]],"dumbbell-standing-single-arm-front-press":[3,8,[10,12,14]],"dumbbell-step-up":[3,8,[10,12,16]],"dumbbell-stiff-legged-deadlift":[3,8,[10,14,16]],"dumbbell-sumo-squat":[3,8,[10,14,16]],"dumbbell-superman":[3,10,[3,3,4]],"dumbbell-thruster":[3,8,[9,12,14]],"dumbbell-toe-walks":[3,null,null],"dumbbell-tricep-extension":[3,8,[8,10,12]],"dumbbell-underhand-front-raise":[3,8,[6,7,8]],"dumbbell-upright-row":[3,8,[9,12,16]],"dumbbell-v-sit-cross-jab":[3,8,[7,8,10]],"dumbbell-walking-lunge":[3,8,[9,12,14]],"dumbbell-wide-curls":[3,8,[7,8,10]],"elbows-out-bent-over-dumbbell-row":[3,8,[6,7,9]],"hammer-curls":[3,8,[9,12,14]],"incline-dumbbell-curl":[3,8,[8,10,12]],"incline-dumbbell-row":[3,8,[10,14,18]],"incline-dumbbell-squeeze-press":[3,8,[10,14,18]],"incline-hammer-curl":[3,8,[8,10,12]],"incline-svend-press":[3,8,[10,14,18]],"iron-cross":[3,8,[5,6,7]],"leg-raise-with-dumbbell-pull-over":[3,8,[9,12,14]],"overhead-dumbbell-lunge":[3,8,[8,10,12]],"palms-down-dumbbell-wrist-curl":[3,8,[6,8,9]],"palms-up-dumbbell-wrist-curl":[3,8,[6,8,9]],"plank-with-dumbbell-pull-through":[3,10,[8,10,12]],"renegade-row":[3,8,[9,12,14]],"reverse-dumbbell-curl":[3,8,[6,7,9]],"seated-dumbbell-calf-raise":[3,8,[10,12,14]],"seated-dumbbell-curl":[3,8,[7,9,10]],"seated-dumbbell-front-press":[3,8,[9,12,16]],"seated-dumbbell-one-leg-calf-raise":[3,8,[10,14,16]],"seated-dumbbell-rear-delt-raise":[3,8,[7,8,10]],"seated-single-arm-dumbbell-front-press":[3,8,[10,12,14]],"seated-tricep-press":[3,12,[9,14,16]],"side-laterals-to-front-raise":[3,8,[6,7,8]],"single-arm-dumbbell-tricep-extension":[3,8,[8,10,12]],"single-arm-farmer-walk":[3,null,null],"single-arm-floor-press":[3,8,[9,12,16]],"single-arm-overhead-dumbbell-lunge":[3,8,[9,10,12]],"single-arm-overhead-press":[3,8,[9,12,14]],"single-arm-preacher-curl":[3,8,[7,10,12]],"single-arm-reverse-dumbbell-curl":[3,8,[7,9,10]],"single-dumbbell-power-clean-and-jerk":[3,8,[8,10,12]],"single-dumbbell-power-clean":[3,8,[9,14,16]],"single-dumbbell-sumo-squat":[3,8,[9,12,14]],"single-leg-romanian-deadlift":[3,8,[9,12,14]],"spider-curls":[3,8,[8,10,12]],"standing-arnold-press":[3,8,[9,12,16]],"standing-dumbbell-calf-raise":[3,8,[9,12,16]],"standing-dumbbell-shoulder-press":[3,8,[7,9,12]],"standing-dumbbell-tricep-extension":[3,8,[8,10,14]],"standing-single-arm-dumbbell-shoulder-press":[3,8,[10,12,14]],"step-up-to-deficit-reverse-lunge":[3,null,null],"tate-press":[3,8,[9,12,16]],"underhand-rear-delt-raise":[3,8,[6,7,9]],"waiter-curls":[3,8,[7,8,10]],"zottman-curl":[3,8,[6,7,9]],"zottman-preacher-curl":[3,8,[6,8,10]]};
+  var parts = location.pathname.replace(/\/+$/, '').split('/');
+  var last = parts.pop() || '';
+  if (/^index(\.html)?$/.test(last)) last = parts.pop() || '';
+  var slug = last.replace(/\.html$/, '');
+  var d = SR[slug];
+  if (!d) return;
+  function panel(pop) {
+    var h = '';
+    if (d[0] || d[1]) {
+      h += '<div class="sr-row">';
+      if (d[0]) h += '<span class="sr-chip"><b>' + d[0] + '</b> sets</span>';
+      if (d[1]) h += '<span class="sr-chip"><b>' + d[1] + '</b> reps</span>';
+      h += '</div>';
+    }
+    if (d[1] && d[1] !== 8 && d[2]) h += '<p class="sr-cap">Weights for 8 reps</p>';
+    h += '<div class="sr-row sr-wrow">';
+    ['Beginner', 'Intermediate', 'Advanced'].forEach(function (n, i) {
+      var w = d[2] && d[2][i];
+      h += w ? '<span class="sr-chip">' + n + ' <b>' + w + ' kg</b></span>'
+             : '<span class="sr-chip sr-na" aria-label="' + n + ', not available">' + n + ' <b>N/A</b></span>';
+    });
+    var el = document.createElement('div');
+    el.className = 'sr-panel' + (pop ? ' sr-panel-pop' : '');
+    el.innerHTML = h + '</div>';
+    return el;
+  }
+  function ensure() {
+    var card = document.querySelector('.xd-top .tx-card');
+    var h1 = document.querySelector('main.tx h1');
+    if (!card || !h1 || card.querySelector('.sr-panel')) return;
+    card.appendChild(panel(false));
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'sr-info'; b.setAttribute('aria-label', 'Sets and reps for this exercise'); b.textContent = 'i';
+    h1.appendChild(document.createTextNode(' ')); h1.appendChild(b);
+    var old = document.querySelector('.sr-pop'); if (old) old.remove();
+    var pop = document.createElement('div');
+    pop.className = 'sr-pop'; pop.hidden = true;
+    var box = document.createElement('div');
+    box.className = 'sr-box'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Sets and reps');
+    var x = document.createElement('button');
+    x.type = 'button'; x.className = 'sr-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
+    var t = document.createElement('p');
+    t.className = 'sr-title'; t.textContent = (h1.firstChild && h1.firstChild.textContent || '').trim();
+    box.appendChild(x); box.appendChild(t); box.appendChild(panel(true)); pop.appendChild(box);
+    document.body.appendChild(pop);
+    b.addEventListener('click', function () { pop.hidden = false; });
+    x.addEventListener('click', function () { pop.hidden = true; });
+    pop.addEventListener('click', function (e) { if (e.target === pop) pop.hidden = true; });
+  }
+  var raf = 0;
+  function sched() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; ensure(); }); }
+  ensure();
+  new MutationObserver(sched).observe(document.body, { childList: true, subtree: true });
+})();
