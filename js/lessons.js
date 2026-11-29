@@ -72,7 +72,7 @@
         return t;
       case 'bulleted_list_item': case 'numbered_list_item': return list([b])[0];
       case 'pdf': case 'file': case 'video': case 'image': case 'embed': case 'bookmark':
-        var p = el('p', { class: 'miss' }, ['File or media in Notion, not copied here: ' + (plain(b.caption) || b.type)]);
+        var p = el('p', { class: 'miss' }, ['File or media not copied here: ' + (plain(b.caption) || b.type)]);
         return p;
       default: return plain(b.text) ? wrap('p', b) : null;
     }
@@ -97,9 +97,9 @@
       var cov = el('div', { class: 'callout' }, [el('span', {}, ['ℹ️']), el('div', {}, [])]);
       var ct = cov.lastChild;
       ct.appendChild(el('p', {}, [el('strong', {}, ['Reading view of the lesson with audio.']), ' Below are lesson exercises and a test: automatic checking where the file has an answer, self-assessment for the rest, and added teaching explanations that are not from the teacher\'s file. Your results are saved on this browser only and do not sync to other devices. This lesson is not yet as fully interactive as Session 1.']));
-      ct.appendChild(el('p', {}, ['The content is written from the lesson files and the automatic video transcript, and has not yet been reviewed with the teacher. The original video is a YouTube link (not an embedded Notion video). The lesson PDF files are below.']));
+      ct.appendChild(el('p', {}, ['The content is written from the lesson files and the automatic video transcript, and has not yet been reviewed with the teacher. The original video is a YouTube link. The lesson PDF files are below.']));
       if (orig) {
-        var det = el('details', {}, [el('summary', {}, ['Original source note from Notion'])]);
+        var det = el('details', {}, [el('summary', {}, ['Original source note'])]);
         det.appendChild(runs(orig.text));
         ct.appendChild(det);
       }
