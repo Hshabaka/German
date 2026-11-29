@@ -598,6 +598,8 @@
   }
 
   function renderCards(s) {
+    if (!s.cards || !s.cards.length) return null;
+    if (state.cardIndex >= s.cards.length) state.cardIndex = 0;
     var card = s.cards[state.cardIndex];
     var pct = Math.round(((state.cardIndex + 1) / s.cards.length) * 100);
     var flash = el('button', {
