@@ -127,6 +127,19 @@
     return out;
   }
 
+  function richP(text) {
+    var L = '[A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF][A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF0-9]*(?:[ \\-][A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF][A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF0-9]*)*';
+    var re = new RegExp('\\([A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF\\/+,\\- ]+\\)|' + L + '(?:[\\/+][A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF]+)*', 'g');
+    var out = [], last = 0, m, t = String(text == null ? '' : text);
+    while ((m = re.exec(t))) {
+      if (m.index > last) out.push(t.slice(last, m.index));
+      out.push(el('bdi', { class: 'lt', dir: 'ltr' }, [m[0]]));
+      last = m.index + m[0].length;
+    }
+    if (last < t.length) out.push(t.slice(last));
+    return out;
+  }
+
   function articleSpan(article) {
     if (!article) return null;
     return el('span', { class: 'art art-' + article, dir: 'ltr' }, [article]);
@@ -451,14 +464,14 @@
     } else {
       children.push(videoBlock());
     }
-    if (s.lesson && s.lesson.summary) children.push(el('p', {}, [s.lesson.summary]));
+    if (s.lesson && s.lesson.summary) children.push(el('p', { class: 'ar-text' }, richP(s.lesson.summary)));
     if (s.lesson && s.lesson.challenge) {
       var ch = s.lesson.challenge;
       children.push(el('div', { class: 'challenge' }, [
         el('h3', {}, bidiParts(ch.title)),
-        el('p', {}, [ch.intro]),
-        el('ol', {}, ch.items.map(function (t) { return el('li', {}, [t]); })),
-        el('p', { class: 'caption' }, [ch.note])
+        el('p', { class: 'ar-text' }, richP(ch.intro)),
+        el('ol', {}, ch.items.map(function (t) { return el('li', { class: 'ar-text' }, richP(t)); })),
+        el('p', { class: 'caption ar-text' }, richP(ch.note))
       ]));
     }
     var lp = panel('play', 'Lesson', 'Video and the session challenge', children, 'tone-night', 'span-7', 'sec-lesson');
