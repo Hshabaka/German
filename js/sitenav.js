@@ -130,12 +130,12 @@
     toggleRow('learning', 'book', t.learning, null, 0, function () {
       toggleRow('deutsch', null, t.deutsch, 'De', 1, function () {
         toggleRow('a1', null, t.level + ' A1 · ' + t.n28, 'A1', 2, function () {
-          row('a1/', 'list', t.lessons, k === 'list' && PG.level === 'a1', 3);
+          row('learning/deutsch/a1/', 'list', t.lessons, k === 'list' && PG.level === 'a1', 3);
           row('a1/playlist/', 'play', t.playlist, k === 'playlist' && PG.level === 'a1', 3);
           row('a1/files/', 'file', t.files, k === 'files' && PG.level === 'a1', 3);
         });
-        toggleRow('a2', null, t.level + ' A2', 'A2', 2, function () { row('a2/', 'list', t.lessons, k === 'list' && PG.level === 'a2', 3); row('a2/files/', 'file', t.files, k === 'files' && PG.level === 'a2', 3); });
-        toggleRow('b1', null, t.level + ' B1', 'B1', 2, function () { row('b1/', 'list', t.lessons, k === 'list' && PG.level === 'b1', 3); });
+        toggleRow('a2', null, t.level + ' A2', 'A2', 2, function () { row('learning/deutsch/a2/', 'list', t.lessons, k === 'list' && PG.level === 'a2', 3); row('a2/files/', 'file', t.files, k === 'files' && PG.level === 'a2', 3); });
+        toggleRow('b1', null, t.level + ' B1', 'B1', 2, function () { row('learning/deutsch/b1/', 'list', t.lessons, k === 'list' && PG.level === 'b1', 3); });
       });
     });
     row('training/', 'list', t.training, k === 'training', 0);
