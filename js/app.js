@@ -489,7 +489,7 @@
     var phr = el('div', { class: 'ph-r' }, []);
     var yta = lp.querySelector('.lv > .caption a[aria-label="Open the video on YouTube"]');
     if (yta) {
-      var yrow = yta.parentNode; yta.removeAttribute('style'); yta.className = 'ph-yt'; yta.textContent = '\u25B6 YouTube';
+      var yrow = yta.parentNode; yta.removeAttribute('style'); yta.className = 'ph-yt'; yta.textContent = '\u25B6'; yta.title = 'YouTube'; yta.setAttribute('aria-label', 'Open the video on YouTube');
       phr.appendChild(yta);
       if (!yrow.firstChild) yrow.parentNode.removeChild(yrow);
     }
