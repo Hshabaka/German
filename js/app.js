@@ -486,11 +486,19 @@
       ]));
     }
     var lp = panel('play', 'Lesson', 'Video and the session challenge', children, 'tone-night', 'span-7', 'sec-lesson');
+    var phr = el('div', { class: 'ph-r' }, []);
+    var yta = lp.querySelector('.lv > .caption a[aria-label="Open the video on YouTube"]');
+    if (yta) {
+      var yrow = yta.parentNode; yta.removeAttribute('style'); yta.className = 'ph-yt'; yta.textContent = '\u25B6 YouTube';
+      phr.appendChild(yta);
+      if (!yrow.firstChild) yrow.parentNode.removeChild(yrow);
+    }
     if (s.grammar && s.grammar.length) {
       var gb = el('button', { type: 'button', class: 'gram-btn', 'aria-label': 'Open grammar summary', title: 'Grammar' }, [icon('grammar', 22)]);
       gb.addEventListener('click', function () { openGrammar(s, gb); });
-      lp.querySelector('.panel-head').appendChild(gb);
+      phr.appendChild(gb);
     }
+    if (phr.firstChild) lp.querySelector('.panel-head').appendChild(phr);
     return lp;
   }
 
