@@ -883,7 +883,8 @@
         open ? (function () {
           var trSrc = it.audio || ('audio/tr' + (i + 1) + '.mp3');
           var box = el('div', { class: 'feedback reveal', 'data-kind': 'correct', dir: 'ltr' }, [el('span', {}, [it.de])]);
-          return clipPlayable(trSrc) ? tapRow(box, trSrc, 'Play: ' + it.de) : (box.appendChild(noAudioChip()), box);
+          if (clipPlayable(trSrc)) { box.appendChild(audioButton(trSrc, 'Play: ' + it.de)); return box; }
+          box.appendChild(noAudioChip()); return box;
         })() : null,
         speechBlock(it, i),
         el('div', { class: 'bq-act' }, [micBtn(it, i), el('button', { class: 'btn btn-secondary reveal-btn', type: 'button', 'aria-label': open ? 'Hide answer' : 'Show answer', 'aria-expanded': String(open), title: open ? 'Hide answer' : 'Show answer', onclick: function () { state.shown[i] = !state.shown[i]; render(); } }, [icon(open ? 'up' : 'down', 20)])])
