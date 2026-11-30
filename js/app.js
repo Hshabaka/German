@@ -117,12 +117,15 @@
     return s;
   }
 
+  function glue(x) { return String(x == null ? '' : x).replace(/ [\u2013-] (?=[\u0600-\u06FF])/g, '\u00a0\u2013 '); }
+
   function rich(text) {
-    var out = [], re = /[A-Za-zÄÖÜäöüß]+(?:[ \-][A-Za-zÄÖÜäöüß]+)*/g, last = 0, m, t = String(text == null ? '' : text);
+    var out = [], re = /[A-Za-zÄÖÜäöüß]+(?:[ \-][A-Za-zÄÖÜäöüß]+)*/g, last = 0, m, t = glue(text);
     while ((m = re.exec(t))) {
       if (m.index > last) out.push(t.slice(last, m.index));
-      out.push(el('bdi', { class: 'lt', dir: 'ltr' }, [m[0]]));
-      last = m.index + m[0].length;
+      var chip = el('bdi', { class: 'lt', dir: 'ltr' }, [m[0]]), end = m.index + m[0].length, pm = /^[.,:;!?\u060C\u061B\u061F)\]]+/.exec(t.slice(end));
+      if (pm) { out.push(el('span', { class: 'nb' }, [chip, pm[0]])); end += pm[0].length; re.lastIndex = end; } else out.push(chip);
+      last = end;
     }
     if (last < t.length) out.push(t.slice(last));
     return out;
@@ -131,11 +134,12 @@
   function richP(text) {
     var L = '[A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF][A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF0-9]*(?:[ \\-][A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF][A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF0-9]*)*';
     var re = new RegExp('\\([A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF\\/+,\\- ]+\\)|' + L + '(?:[\\/+][A-Za-z\u00C4\u00D6\u00DC\u00E4\u00F6\u00FC\u00DF]+)*', 'g');
-    var out = [], last = 0, m, t = String(text == null ? '' : text);
+    var out = [], last = 0, m, t = glue(text);
     while ((m = re.exec(t))) {
       if (m.index > last) out.push(t.slice(last, m.index));
-      out.push(el('bdi', { class: 'lt', dir: 'ltr' }, [m[0]]));
-      last = m.index + m[0].length;
+      var chip = el('bdi', { class: 'lt', dir: 'ltr' }, [m[0]]), end = m.index + m[0].length, pm = /^[.,:;!?\u060C\u061B\u061F)\]]+/.exec(t.slice(end));
+      if (pm) { out.push(el('span', { class: 'nb' }, [chip, pm[0]])); end += pm[0].length; re.lastIndex = end; } else out.push(chip);
+      last = end;
     }
     if (last < t.length) out.push(t.slice(last));
     return out;
@@ -572,6 +576,10 @@
           onclick: function () { state.tab = i; render(); }
         }, [v.label, el('span', { class: 'tab-count' }, [arNum(v.words.length)])]);
       }));
+    var total = s.vocab.reduce(function (n, v) { return n + v.words.length; }, 0);
+    var vsel = el('select', { class: 'vsel', 'aria-label': 'Word categories', onchange: function () { state.tab = parseInt(this.value, 10) || 0; render(); } },
+      s.vocab.map(function (v, i) { var o = el('option', { value: String(i) }, [v.label + ' (' + v.words.length + ')']); if (i === state.tab) o.selected = true; return o; }));
+    var vbar = el('div', { class: 'vbar' }, [vsel, el('span', { class: 'vtot' }, [total + ' words'])]);
     var hasArt = active.words.some(function (w) { return !!(w.article || w.tint); });
     var legend = el('div', { class: 'art-legend', dir: 'ltr' }, [
       el('span', { class: 'art-ico art-ico-der' }, ['der']),
@@ -600,7 +608,7 @@
       list = el('ul', { class: 'words', role: 'tabpanel', 'aria-label': active.label }, active.words.map(wordLi));
     }
     setTimeout(function () { var a = tabs.querySelector('[aria-selected="true"]'); if (a && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, a.offsetLeft - 12); }, 0);
-    return panel('book', 'Vocabulary', '', [tabs, legend, list], '', 'span-12', 'sec-vocab');
+    return panel('book', 'Vocabulary', '', [vbar, tabs, legend, list], '', 'span-12', 'sec-vocab');
   }
 
   function renderSentences(s) {
