@@ -577,9 +577,22 @@
         }, [v.label, el('span', { class: 'tab-count' }, [arNum(v.words.length)])]);
       }));
     var total = s.vocab.reduce(function (n, v) { return n + v.words.length; }, 0);
-    var vsel = el('select', { class: 'vsel', 'aria-label': 'Word categories', onchange: function () { state.tab = parseInt(this.value, 10) || 0; render(); } },
-      s.vocab.map(function (v, i) { var o = el('option', { value: String(i) }, [v.label + ' (' + v.words.length + ')']); if (i === state.tab) o.selected = true; return o; }));
-    var vbar = el('div', { class: 'vbar' }, [vsel, el('span', { class: 'vtot' }, [total + ' words'])]);
+    var vopen = false;
+    var vbtn = el('button', { class: 'vsel', type: 'button', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' }, [el('span', { class: 'vsel-t' }, [active.label + ' (' + active.words.length + ')']), el('span', { class: 'vsel-c', 'aria-hidden': 'true' }, ['\u25BE'])]);
+    var vclose = el('button', { class: 'vpk-x', type: 'button' }, ['Close']);
+    var vlist = el('ul', { class: 'vpk-l', role: 'listbox', 'aria-label': 'Word categories' }, s.vocab.map(function (v, i) {
+      return el('li', { role: 'option', 'aria-selected': String(i === state.tab), class: 'vpk-i' + (i === state.tab ? ' on' : ''), tabindex: '0',
+        onclick: function () { state.tab = i; render(); },
+        onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); state.tab = i; render(); } }
+      }, [el('span', {}, [v.label]), el('b', {}, [String(v.words.length)])]);
+    }));
+    var vpk = el('div', { class: 'vpk', hidden: 'hidden' }, [vlist, vclose]);
+    function vtoggle(on) { vopen = on; if (on) vpk.removeAttribute('hidden'); else vpk.setAttribute('hidden', 'hidden'); vbtn.setAttribute('aria-expanded', String(on)); }
+    vbtn.addEventListener('click', function () { vtoggle(!vopen); });
+    vclose.addEventListener('click', function () { vtoggle(false); vbtn.focus(); });
+    vpk.addEventListener('keydown', function (e) { if (e.key === 'Escape') { vtoggle(false); vbtn.focus(); } });
+    var vsel = vbtn;
+    var vbar = el('div', { class: 'vbar' }, [vsel, el('span', { class: 'vtot' }, [total + ' words']), vpk]);
     var hasArt = active.words.some(function (w) { return !!(w.article || w.tint); });
     var legend = el('div', { class: 'art-legend', dir: 'ltr' }, [
       el('span', { class: 'art-ico art-ico-der' }, ['der']),
