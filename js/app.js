@@ -717,6 +717,25 @@
   function normBuildTokens(t) {
     return String(t).replace(/[.,!?;:\u201e\u201c\u201d"\u00ab\u00bb]/g, '').split(/\s+/).filter(Boolean);
   }
+  /* Display order of the word bank. Items whose stored tiles are already in
+     answer order are shown in a fixed shuffled order (never the answer order);
+     items authored shuffled keep their order. Picked state stays index-based. */
+  function bankOrder(it) {
+    var n = it.tiles.length, idx = [], i;
+    for (i = 0; i < n; i++) idx.push(i);
+    if (n < 2) return idx;
+    var ans = normBuildTokens(it.answer).join(' ');
+    if (normBuildTokens(it.tiles.join(' ')).join(' ') !== ans) return idx;
+    var h = 2166136261, str = String(it.answer);
+    for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    for (var attempt = 0; attempt < 40; attempt++) {
+      var a = idx.slice(), seed = (h + attempt * 2654435761) >>> 0;
+      for (i = n - 1; i > 0; i--) { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; var j = seed % (i + 1); var tmp = a[i]; a[i] = a[j]; a[j] = tmp; }
+      var seq = a.map(function (k) { return it.tiles[k]; }).join(' ');
+      if (normBuildTokens(seq).join(' ') !== ans) return a;
+    }
+    return idx.slice(1).concat(idx[0]);
+  }
   function buildHint(guess, it) {
     var g = normBuildTokens(guess), t = normBuildTokens(it.answer);
     var n = 0; while (n < g.length && g[n] === t[n]) n++;
@@ -758,7 +777,8 @@
           cur.picked.splice(pos, 1); cur.result = null; ans[key] = cur; persist(); render();
         } }, [it.tiles[ti]]);
       }));
-      var bank = el('div', { class: 'tile-bank', dir: 'ltr' }, it.tiles.map(function (t, ti) {
+      var bank = el('div', { class: 'tile-bank', dir: 'ltr' }, bankOrder(it).map(function (ti) {
+        var t = it.tiles[ti];
         var used = st.picked.indexOf(ti) !== -1;
         return el('button', { class: 'tile', type: 'button', 'data-tile': t, disabled: used || done ? '' : null, onclick: function () {
           var cur = ans[key] || { picked: [], result: null };
