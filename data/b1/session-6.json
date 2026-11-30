@@ -140,7 +140,53 @@
       "audio": "audio/b1/s06/s14-ich-waere-puenktlich-gekommen.mp3"
     }
   ],
-  "cards": [],
+  "cards": [
+    {
+      "de": "würde",
+      "ar": "ياريت (مع الأفعال العادية)",
+      "audio": "audio/b1/s06/vocab/01-wuerde.mp3"
+    },
+    {
+      "de": "hätte",
+      "ar": "ياريت كان عندي (ملكية)",
+      "audio": "audio/b1/s06/vocab/02-haette.mp3"
+    },
+    {
+      "de": "wäre",
+      "ar": "ياريتني كنت (كينونة)",
+      "audio": "audio/b1/s06/vocab/03-waere.mp3"
+    },
+    {
+      "de": "könnte",
+      "ar": "كان ممكن أقدر",
+      "audio": "audio/b1/s06/vocab/04-koennte.mp3"
+    },
+    {
+      "de": "müsste",
+      "ar": "كان المفروض (ضرورة)",
+      "audio": "audio/b1/s06/vocab/05-muesste.mp3"
+    },
+    {
+      "de": "sollte",
+      "ar": "المفروض (نصيحة)",
+      "audio": "audio/b1/s06/vocab/06-sollte.mp3"
+    },
+    {
+      "de": "dürfte",
+      "ar": "ممكن بأدب / محتمل",
+      "audio": "audio/b1/s06/vocab/07-duerfte.mp3"
+    },
+    {
+      "de": "wollte",
+      "ar": "كنت عايز",
+      "audio": "audio/b1/s06/vocab/08-wollte.mp3"
+    },
+    {
+      "de": "möchte",
+      "ar": "حابب بأدب",
+      "audio": "audio/b1/s06/vocab/09-moechte.mp3"
+    }
+  ],
   "quiz": [
     {
       "prompt": "Ich habe kein Geld. Ich _______ gerne ein Auto kaufen.",

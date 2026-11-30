@@ -15,8 +15,9 @@ function getManifest(){
   if(manifest)return Promise.resolve(manifest);
   return fetch(BASE+'data/pdf-manifest.json').then(function(r){if(!r.ok)throw new Error('manifest '+r.status);return r.json();}).then(function(m){manifest=m;return m;});
 }
-function keyOf(href){var m=String(href).match(/pdf\/((?:a2|b1)\/[A-Za-z0-9._-]+)\.pdf(?:[?#].*)?$/);return m?m[1]:null;}
+function keyOf(href){var m=String(href).match(/pdf\/((?:a1|a2|b1)\/[A-Za-z0-9._-]+)\.pdf(?:[?#].*)?$/);return m?m[1]:null;}
 function build(key){
+  if(key.indexOf('a1/')===0){return fetch(BASE+'pdf/'+key+'.pdf').then(function(r){if(!r.ok)throw new Error('file '+r.status);return r.arrayBuffer();}).then(function(ab){var u=new Uint8Array(ab);if(String.fromCharCode(u[0],u[1],u[2],u[3],u[4])!=='%PDF-')throw new Error('not a PDF');return new Blob([u],{type:'application/pdf'});});}
   return getManifest().then(function(m){
     var meta=m[key];if(!meta)throw new Error('not in manifest');
     var np=meta.parts||1;var reqs=[];for(var pi=1;pi<=np;pi++){reqs.push(fetch(BASE+'pdf-b64/'+key+'.pdf.b64'+(np>1?'.'+pi:'')).then(function(r){if(!r.ok)throw new Error('file '+r.status);return r.text();}));}

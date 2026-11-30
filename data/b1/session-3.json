@@ -205,7 +205,118 @@
       "audio": "audio/b1/s03/s14-ich-lasse-das-auto-reparieren.mp3"
     }
   ],
-  "cards": [],
+  "cards": [
+    {
+      "de": "beginnen",
+      "ar": "يبدأ",
+      "audio": "audio/b1/s03/vocab/01-beginnen.mp3"
+    },
+    {
+      "de": "versuchen",
+      "ar": "يحاول",
+      "audio": "audio/b1/s03/vocab/02-versuchen.mp3"
+    },
+    {
+      "de": "vergessen",
+      "ar": "ينسى",
+      "audio": "audio/b1/s03/vocab/03-vergessen.mp3"
+    },
+    {
+      "de": "beschließen",
+      "ar": "يقرر",
+      "audio": "audio/b1/s03/vocab/04-beschliessen.mp3"
+    },
+    {
+      "de": "bereit sein",
+      "ar": "يكون مستعد",
+      "audio": "audio/b1/s03/vocab/05-bereit-sein.mp3"
+    },
+    {
+      "de": "erlaubt sein",
+      "ar": "يكون مسموح",
+      "audio": "audio/b1/s03/vocab/06-erlaubt-sein.mp3"
+    },
+    {
+      "de": "gesund sein",
+      "ar": "يكون صحي",
+      "audio": "audio/b1/s03/vocab/07-gesund-sein.mp3"
+    },
+    {
+      "de": "Zeit haben",
+      "ar": "يكون عنده وقت",
+      "audio": "audio/b1/s03/vocab/08-zeit-haben.mp3"
+    },
+    {
+      "de": "Lust haben",
+      "ar": "يكون عنده نفس",
+      "audio": "audio/b1/s03/vocab/09-lust-haben.mp3"
+    },
+    {
+      "de": "anbieten",
+      "ar": "يعرض",
+      "audio": "audio/b1/s03/vocab/10-anbieten.mp3"
+    },
+    {
+      "de": "vorschlagen",
+      "ar": "يقترح",
+      "audio": "audio/b1/s03/vocab/11-vorschlagen.mp3"
+    },
+    {
+      "de": "planen",
+      "ar": "يخطط",
+      "audio": "audio/b1/s03/vocab/12-planen.mp3"
+    },
+    {
+      "de": "helfen",
+      "ar": "يساعد",
+      "audio": "audio/b1/s03/vocab/13-helfen.mp3"
+    },
+    {
+      "de": "hoffen",
+      "ar": "يأمل",
+      "audio": "audio/b1/s03/vocab/14-hoffen.mp3"
+    },
+    {
+      "de": "denken an",
+      "ar": "يفكر في",
+      "audio": "audio/b1/s03/vocab/15-denken-an.mp3"
+    },
+    {
+      "de": "versprechen",
+      "ar": "يوعد",
+      "audio": "audio/b1/s03/vocab/16-versprechen.mp3"
+    },
+    {
+      "de": "raten",
+      "ar": "ينصح",
+      "audio": "audio/b1/s03/vocab/17-raten.mp3"
+    },
+    {
+      "de": "verbieten",
+      "ar": "يمنع",
+      "audio": "audio/b1/s03/vocab/18-verbieten.mp3"
+    },
+    {
+      "de": "wollen",
+      "ar": "عايز",
+      "audio": "audio/b1/s03/vocab/19-wollen.mp3"
+    },
+    {
+      "de": "gehen",
+      "ar": "يروح",
+      "audio": "audio/b1/s03/vocab/20-gehen.mp3"
+    },
+    {
+      "de": "hören",
+      "ar": "يسمع",
+      "audio": "audio/b1/s03/vocab/21-hoeren.mp3"
+    },
+    {
+      "de": "lassen",
+      "ar": "يسيب / يخلي",
+      "audio": "audio/b1/s03/vocab/22-lassen.mp3"
+    }
+  ],
   "quiz": [
     {
       "prompt": "Herr Abdelrahman bietet an, uns _______",

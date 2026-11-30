@@ -363,8 +363,8 @@
       "prompt": "Ich ___ heute einkaufen. (لغة الشارع)",
       "options": [
         "gehe",
-        "werde",
-        "wirst"
+        "wirst",
+        "werden"
       ],
       "answer": 0,
       "why": "الشارع: مضارع + كلمة وقت.",

@@ -1126,10 +1126,10 @@
       {
         "options": [
           "Haben Sie einen Ausweis?",
-          "Sie haben einen Ausweis?"
+          "Haben Sie ein Ausweis?"
         ],
         "answer": 0,
-        "why": "السؤال: الفعل في الأول.",
+        "why": "Ausweis مذكر: einen. والسؤال: الفعل في الأول.",
         "ar": "هوية؟"
       },
       {
