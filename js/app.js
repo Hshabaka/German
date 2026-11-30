@@ -294,19 +294,19 @@
     });
     var tools = el('div', { class: 'progress-tools' }, [
       el('button', {
-        class: 'btn btn-secondary', type: 'button',
+        class: 'btn btn-secondary', type: 'button', title: 'Download progress file', 'aria-label': 'Download progress file',
         onclick: function () {
           var blob = new Blob([JSON.stringify(store.data, null, 2)], { type: 'application/json' });
           var a = el('a', { href: URL.createObjectURL(blob), download: 'german-progress.json' });
           document.body.appendChild(a); a.click(); a.remove();
         }
-      }, ['Download progress file']),
-      el('button', { class: 'btn btn-ghost', type: 'button', onclick: function () { fileInput.click(); } }, ['Upload progress file']),
+      }, ['\u2193']),
+      el('button', { class: 'btn btn-ghost', type: 'button', title: 'Upload progress file', 'aria-label': 'Upload progress file', onclick: function () { fileInput.click(); } }, ['\u2191']),
       fileInput
     ]);
     var tdone = s.tracker.filter(function (st) { return store.data.tracker[st.id]; }).length;
     var tpct = s.tracker.length ? Math.round((tdone / s.tracker.length) * 100) : 0;
-    var top = el('div', { class: 'trk-top' }, [buildRing(tpct), el('button', { class: 'trk-x', type: 'button', onclick: function () { document.documentElement.classList.remove('prog-open'); } }, ['Close'])]);
+    var top = el('div', { class: 'trk-top' }, [buildRing(tpct), el('button', { class: 'trk-x', type: 'button', 'aria-label': 'Close', title: 'Close', onclick: function () { document.documentElement.classList.remove('prog-open'); } }, ['\u2715'])]);
     return panel('chart', 'Your progress', 'Tick each step when you finish it', [top, list, tools], '', 'span-12', 'sec-tracker');
   }
 
