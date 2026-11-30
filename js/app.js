@@ -1029,11 +1029,26 @@
     store.flush(setSync);
   }
 
+  /* Re-render without detaching a playing YouTube iframe (detaching reloads it, which looked like a flash). */
+  function ifSrc(n) { var f = n.nodeType === 1 && (n.tagName === 'IFRAME' ? n : n.querySelector('iframe')); return f ? f.getAttribute('src') : null; }
+  function patchKids(oldP, newP) {
+    var o = [].slice.call(oldP.childNodes), n = [].slice.call(newP.childNodes), i;
+    for (i = 0; i < n.length; i++) {
+      if (i >= o.length) { oldP.appendChild(n[i]); continue; }
+      var os = ifSrc(o[i]);
+      if (os && n[i].nodeType === 1 && ifSrc(n[i]) === os) {
+        if (o[i].tagName === 'IFRAME' || (o[i].classList && o[i].classList.contains('lv-wrap'))) continue;
+        o[i].className = n[i].className; patchKids(o[i], n[i]);
+      } else oldP.replaceChild(n[i], o[i]);
+    }
+    for (; i < o.length; i++) oldP.removeChild(o[i]);
+  }
   function render() {
     var app = document.getElementById('app');
-    app.textContent = '';
     var s = state.session;
-    if (!s) { app.appendChild(el('p', { class: 'loading' }, ['Loading…'])); return; }
+    if (!s) { app.textContent = ''; app.appendChild(el('p', { class: 'loading' }, ['Loading…'])); return; }
+    var host = document.createElement('div'), keep = app;
+    app = host;
     app.appendChild(renderNav());
     app.appendChild(renderHero(s));
     app.appendChild(el('div', { class: 'wrap' }, [
@@ -1049,6 +1064,7 @@
         withReset(renderQuiz(s), 'test', resetQuizAll)
       ].filter(Boolean))
     ]));
+    if (keep.querySelector('iframe')) patchKids(keep, host); else { keep.textContent = ''; while (host.firstChild) keep.appendChild(host.firstChild); }
   }
 
   window.addEventListener('online', function () {
