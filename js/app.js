@@ -90,6 +90,7 @@
   }
 
   var ICONS = {
+    jump: '<path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     down: '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     up: '<path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -214,10 +215,7 @@
   }
 
   /* ---------- hero with live progress ring ---------- */
-  function renderHero(s) {
-    var steps = s.tracker || [];
-    var done = steps.filter(function (st) { return store.data.tracker[st.id]; }).length;
-    var pct = steps.length ? Math.round((done / steps.length) * 100) : 0;
+  function buildRing(pct) {
     var R = 46, CIRC = 2 * Math.PI * R;
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('width', '108'); svg.setAttribute('height', '108'); svg.setAttribute('viewBox', '0 0 108 108');
@@ -231,6 +229,18 @@
     fill.setAttribute('stroke-dashoffset', (CIRC * (1 - pct / 100)).toFixed(1));
     svg.appendChild(track); svg.appendChild(fill);
 
+    return el('div', { class: 'ring', role: 'img', 'aria-label': 'Progress ' + pct + ' percent' }, [
+      svg,
+      el('div', { class: 'ring-label' }, [
+        el('span', { class: 'ring-pct' }, [pct + '%']),
+        el('span', { class: 'ring-cap' }, ['Done'])
+      ])
+    ]);
+  }
+  function renderHero(s) {
+    var steps = s.tracker || [];
+    var done = steps.filter(function (st) { return store.data.tracker[st.id]; }).length;
+    var pct = steps.length ? Math.round((done / steps.length) * 100) : 0;
     return el('header', { class: 'hero' }, [
       el('div', { class: 'wrap hero-row' }, [
         el('div', { class: 'hero-main' }, [
@@ -241,13 +251,7 @@
           el('h1', {}, [String(s.title)]),
           el('p', { class: 'hero-sub' }, ['Lesson video, grammar and practice on one page.'])
         ]),
-        el('div', { class: 'ring', role: 'img', 'aria-label': 'Progress ' + pct + ' percent' }, [
-          svg,
-          el('div', { class: 'ring-label' }, [
-            el('span', { class: 'ring-pct' }, [pct + '%']),
-            el('span', { class: 'ring-cap' }, ['Done'])
-          ])
-        ])
+        buildRing(pct)
       ])
     ]);
   }
@@ -296,7 +300,10 @@
       el('button', { class: 'btn btn-ghost', type: 'button', onclick: function () { fileInput.click(); } }, ['Upload progress file']),
       fileInput
     ]);
-    return panel('chart', 'Your progress', 'Tick each step when you finish it', [list, tools], '', 'span-12', 'sec-tracker');
+    var tdone = s.tracker.filter(function (st) { return store.data.tracker[st.id]; }).length;
+    var tpct = s.tracker.length ? Math.round((tdone / s.tracker.length) * 100) : 0;
+    var top = el('div', { class: 'trk-top' }, [buildRing(tpct), el('button', { class: 'trk-x', type: 'button', onclick: function () { document.documentElement.classList.remove('prog-open'); } }, ['Close'])]);
+    return panel('chart', 'Your progress', 'Tick each step when you finish it', [top, list, tools], '', 'span-12', 'sec-tracker');
   }
 
   var NV = { state: 'loading', url: null, expires: 0, video: null, wrap: null, busy: false };
@@ -592,7 +599,8 @@
     } else {
       list = el('ul', { class: 'words', role: 'tabpanel', 'aria-label': active.label }, active.words.map(wordLi));
     }
-    return panel('book', 'Vocabulary', '', [legend, tabs, list], '', 'span-12', 'sec-vocab');
+    setTimeout(function () { var a = tabs.querySelector('[aria-selected="true"]'); if (a && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, a.offsetLeft - 12); }, 0);
+    return panel('book', 'Vocabulary', '', [tabs, legend, list], '', 'span-12', 'sec-vocab');
   }
 
   function renderSentences(s) {
@@ -607,9 +615,17 @@
       li.appendChild(noAudioChip());
       return li;
     }));
-    return panel('speaker', 'Listening to sentences', 'Listen, then repeat out loud', [list], 'tone-night', 'span-12', null);
+    return panel('play', 'Listening to sentences', 'Listen, then repeat out loud', [list], 'tone-night', 'span-12', null);
   }
 
+  function cardSpeaker(card) {
+    if (!clipPlayable(card.audio)) return null;
+    var sp = el('span', { class: 'card-spk', role: 'button', tabindex: '0', 'aria-label': 'Listen: ' + card.de, title: 'Listen', style: 'position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);color:#f1f5f9;cursor:pointer' }, [icon('speaker', 22)]);
+    function go(e) { e.stopPropagation(); e.preventDefault(); playClip(card.audio, sp, sp); }
+    sp.addEventListener('click', go);
+    sp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
+    return sp;
+  }
   function renderCards(s) {
     if (!s.cards || !s.cards.length) return null;
     if (state.cardIndex >= s.cards.length) state.cardIndex = 0;
@@ -622,6 +638,7 @@
       onclick: function () { state.revealed = !state.revealed; render(); }
     }, [
       el('span', { class: 'flash-face flash-front' }, [
+        cardSpeaker(card),
         el('span', { class: 'flashcard-de', dir: 'ltr' }, [articleSpan(card.article), card.de]),
         el('span', { class: 'flashcard-hint' }, ['Say the meaning out loud, then tap to check'])
       ]),
@@ -637,7 +654,7 @@
       ]),
       el('div', { class: 'flash-scene' }, [flash]),
       el('div', { class: 'card-actions' }, [
-        clipPlayable(card.audio) ? audioButton(card.audio, 'Listen: ' + card.de) : noAudioChip(),
+        clipPlayable(card.audio) ? null : noAudioChip(),
         el('button', { class: 'btn btn-secondary', type: 'button', onclick: function () { state.revealed = !state.revealed; render(); } }, [state.revealed ? 'Hide' : 'Show meaning']),
         el('button', {
           class: 'btn btn-primary', type: 'button', onclick: function () {
@@ -903,7 +920,7 @@
         open ? (function () {
           var trSrc = it.audio || ('audio/tr' + (i + 1) + '.mp3');
           var box = el('div', { class: 'feedback reveal', 'data-kind': 'correct', dir: 'ltr' }, [el('span', {}, [it.de])]);
-          if (clipPlayable(trSrc)) { box.appendChild(audioButton(trSrc, 'Play: ' + it.de)); return box; }
+          if (clipPlayable(trSrc)) { return tapRow(box, trSrc, 'Play: ' + it.de); }
           box.appendChild(noAudioChip()); return box;
         })() : null,
         speechBlock(it, i),
@@ -952,17 +969,28 @@
       ['tracker', 'Progress', 'chart'], ['lesson', 'Lesson', 'play'], ['vocab', 'Words', 'book'],
       ['practice', 'Cards', 'cards'], ['drills', 'Sentences', 'doc'], ['quiz', 'Test', 'quiz']
     ];
-    return el('nav', { class: 'navbar', 'aria-label': 'Page sections' }, [
+    var navEl = el('nav', { class: 'navbar', 'aria-label': 'Page sections' }, [
+      el('button', {
+        class: 'nav-fab', type: 'button', 'aria-label': 'Jump to section', 'aria-expanded': 'false',
+        onclick: function (e) { e.stopPropagation(); var o = !navEl.classList.contains('nav-open'); navEl.classList.toggle('nav-open', o); this.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      }, [icon('jump', 22)]),
       el('div', { class: 'navbar-inner' }, items.map(function (it) {
         return el('button', {
-          class: 'navbtn', type: 'button',
+          class: 'navbtn' + (it[0] === 'tracker' ? ' navbtn-pg' : ''), type: 'button',
           onclick: function () {
+            if (it[0] === 'tracker' && window.matchMedia && matchMedia('(max-width:700px)').matches) { document.documentElement.classList.toggle('prog-open'); return; }
             var t = document.getElementById('sec-' + it[0]);
+            navEl.classList.remove('nav-open');
             if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         }, [icon(it[2], 20), el('span', {}, [it[1]])]);
       }))
     ]);
+    if (!window.__navFabClose) {
+      window.__navFabClose = true;
+      document.addEventListener('click', function (e) { var n = document.querySelector('.navbar.nav-open'); if (n && !e.target.closest('.navbar-inner')) n.classList.remove('nav-open'); });
+    }
+    return navEl;
   }
 
   function persist() {
