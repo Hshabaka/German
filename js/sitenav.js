@@ -122,6 +122,7 @@
         if (mt) { var mp = el('span', 'hb hb-p hb-mu', mt); tg.appendChild(mp); }
         var bk = a('training/', '', 'hb hb-s'); bk.setAttribute('aria-label', 'Back to exercise list'); bk.title = 'Back to exercise list'; bk.appendChild(icon(rtl0() ? 'next' : 'prev')); tg.appendChild(bk);
       } else if (!/\/training\/program/.test(tpth)) tg.appendChild(a('training/program/', 'Workout plan', 'hb hb-p'));
+      else tg.appendChild(a('training/', 'Library', 'hb hb-p'));
       if (tg.childNodes.length) hdr.appendChild(tg);
     }
     syncGate(); syncLesson();
@@ -153,8 +154,10 @@
     var h1 = m.querySelector('h1'); if (!h1) return;
     var h1b = h1.parentNode !== m ? h1.parentNode : h1;
     if (/\/training\/library\/[^\/]+/.test(pth)) { h.push(m.querySelector('.xd-nav'), h1, m.querySelector('.tx-note')); }
-    else if (/\/training\/program/.test(pth)) return;
-    else h.push(h1b, m.querySelector('.tx-note'));
+    else {
+      h.push(h1b);
+      if (!/\/training\/program/.test(pth)) h.push(m.querySelector('.tx-note'));
+    }
     h.forEach(function (x) { if (x) x.classList.add('sn-gone'); });
   }
   var RS = { en: { t: 'Reset answers', q: 'Reset all answers in this session? Your checklist progress stays.', y: 'Reset', n: 'Cancel' }, ar: { t: 'مسح الإجابات', q: 'تمسح كل إجابات الجلسة دي؟ تقدّم القايمة هيفضل زي ما هو.', y: 'امسح', n: 'إلغاء' } };
