@@ -142,6 +142,30 @@
       var hasNav = scripts.some(function (s) { return /js\/sitenav\.js/.test(s.getAttribute('src') || ''); });
       if (!hasNav || doc.querySelector('meta[http-equiv="refresh" i]') || !doc.body) throw new Error('unswappable');
       if (cspNeeds(cspOf(doc))) throw new Error('csp');
+      /* Hub pages get their raw h1 + intro paragraph hidden (sn-gone) by the page script only after it re-runs,
+         so on slow devices they paint for a moment during the swap. Mark them in the fetched document instead,
+         before anything is inserted. Mirrors trimHubHead() in the page script. */
+      try {
+        var pth = fu.pathname, pm2, pk = 'home';
+        if (/\/a1\/s28\/exam\/?(index\.html)?$/.test(pth)) pk = 'exam';
+        else if ((pm2 = pth.match(/\/(a1|a2|b1)\/(files|playlist)\/?(index\.html)?$/))) pk = pm2[2];
+        else if (/\/(a1|a2|b1)\/s[0-9a-z]+\/?(index\.html)?$/.test(pth)) pk = 'lesson';
+        else if (/\/(a1|a2|b1)\/(index\.html)?$/.test(pth)) pk = 'list';
+        else if (/\/learning\/deutsch\/?(index\.html)?$/.test(pth)) pk = 'deutsch';
+        else if (/\/learning\/?(index\.html)?$/.test(pth)) pk = 'learning';
+        else if (pth.indexOf('/training/') !== -1) pk = 'training';
+        if (/^(home|learning|deutsch|list)$/.test(pk)) {
+          var tA = doc.getElementById('app'), tH = tA && tA.querySelector('h1');
+          if (tH) { tH.classList.add('sn-gone'); var tN = tH.nextElementSibling; if (tN && tN.tagName === 'P') tN.classList.add('sn-gone'); }
+        } else if (pk === 'training') {
+          /* mirror trimTrainingHead() */
+          var tM = doc.querySelector('main.tx'), tX = tM && tM.querySelector('h1');
+          if (tX) {
+            if (/\/training\/library\/[^\/]+/.test(pth)) { [tM.querySelector('.xd-nav'), tX, tM.querySelector('.tx-note')].forEach(function (x) { if (x) x.classList.add('sn-gone'); }); }
+            else { [(tX.parentNode !== tM ? tX.parentNode : tX), tM.querySelector('.tx-note')].forEach(function (x) { if (x) x.classList.add('sn-gone'); }); }
+          }
+        }
+      } catch (e) {}
       var key = fu.pathname, st = R.stash[key], np = window.__np;
       var useStash = !!(st && np && np.cur && st.els.some(function (e) { return e.el === np.cur; }) && scripts.some(function (s) { return /js\/playlist\.js/.test(s.getAttribute('src') || ''); }));
       return swapHead(doc, fu).then(function () {
