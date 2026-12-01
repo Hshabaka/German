@@ -134,7 +134,7 @@
   }
   function home(idx) {
     app.textContent = '';
-    var w = el('div', { class: 'lx' }, [el('h1', { style: 'font-size:22px;margin:0 0 6px' }, ['Choose your lesson (A1)']), el('p', { style: 'margin:0 0 12px' }, ['Lessons are in order from 1 to 28. Start with lesson 1.'])]);
+    var w = el('div', { class: 'lx' }, []);
     idx.lessons.forEach(function (x) {
       var done = window.A1Practice && window.A1Practice.done(x.n);
       var lhref = 'a1/' + pad2(x.n) + '/';
