@@ -693,7 +693,7 @@
     if (!HUB) return;
     var d = document.documentElement; d.lang = L; d.dir = dir();
     Array.prototype.forEach.call(document.querySelectorAll('[data-en]'), function (n) { n.textContent = n.getAttribute('data-' + L); });
-    var h1 = document.querySelector('h1'); document.title = (L === 'ar' ? 'تدريب الألماني: ' : 'German practice: ') + (h1 ? h1.textContent : '');
+    var h1 = document.querySelector('h1'), hn = h1 ? h1.textContent : ({ home: 'Home', learning: 'Learning', deutsch: 'Deutsch' }[PG.kind] || ''); if (hn) document.title = (L === 'ar' ? 'تدريب الألماني: ' : 'German practice: ') + hn;
   }
   var TK = 'german-site.theme', ZK = 'german-site.zoom';
   function getTheme() { try { if (localStorage.getItem(TK + '.v') !== '2') { localStorage.removeItem(TK); localStorage.setItem(TK + '.v', '2'); } return localStorage.getItem(TK) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
