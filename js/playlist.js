@@ -23,7 +23,7 @@
       if (e && e.tracks && e.tracks.length) {
         e.tracks.forEach(function (tr, k) {
           var pl = ' (' + (tr.label || ('Part ' + (k + 1))) + ')';
-          T.push({ n: lab, key: key, title: x.title + pl, rowTitle: rt + pl, e: tr, src: true });
+          T.push({ n: lab, key: key, title: x.title + pl, rowTitle: rt + pl, e: tr, src: true, k: k });
         });
       } else T.push({ n: lab, key: key, title: x.title, rowTitle: rt, e: e, src: e ? true : null, nosrc: !e && x.youtube === null });
     });
@@ -48,7 +48,7 @@
       sub.textContent = Object.keys(kr).length + ' of ' + Object.keys(ks).length + ' lessons ready with audio';
     }
     function go(i, play) {
-      if (i < 0 || !T[i].src) return; var moved = cur >= 0 && cur !== i; cur = i; now.textContent = T[i].title; var tk = T[i]; tk.wantPlay = !!play; rg.value = 0; tc.textContent = '0:00'; td.textContent = '0:00';
+      if (i < 0 || !T[i].src) return; var moved = cur >= 0 && cur !== i; cur = i; au.setAttribute('data-sn', LV + '|' + T[i].key + '|' + (T[i].k === undefined ? -1 : T[i].k)); now.textContent = T[i].title; var tk = T[i]; tk.wantPlay = !!play; rg.value = 0; tc.textContent = '0:00'; td.textContent = '0:00';
       if (moved) { au.src = ''; auReady = false; }
       var keep = avail(i, 1); T.forEach(function (t, j) { if (j !== i && j !== keep && t.u) { try { URL.revokeObjectURL(t.u); } catch (e) {} t.u = null; t.p = null; } });
       if (tk.e && !tk.e.src && !tk.u) sub.textContent = tk.p ? 'Preparing audio...' : 'Preparing audio - part 0/' + tk.e.parts.length;
