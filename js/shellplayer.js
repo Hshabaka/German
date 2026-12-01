@@ -3,12 +3,12 @@
 (function () {
   var au = document.createElement('audio'); au.preload = 'none'; au.setAttribute('aria-label', 'Site player'); au.style.display = 'none'; document.body.appendChild(au);
   var MODES = ['seq', 'one', 'shuf'];
-  var S = { lv: null, T: [], cur: -1, mode: 'seq', hist: [], played: {}, msg: '', ready: false };
+  var S = { owner: '', lv: null, T: [], cur: -1, mode: 'seq', hist: [], played: {}, msg: '', ready: false };
   try { var sm = localStorage.getItem('german-site.plmode'); if (MODES.indexOf(sm) >= 0) S.mode = sm; } catch (e) {}
   var subs = [];
   function snap() {
     var t = S.cur >= 0 ? S.T[S.cur] : null;
-    return { lv: S.lv, cur: S.cur, has: !!t, title: t ? t.title : '', playing: !!t && !au.paused && !au.ended, mode: S.mode, msg: S.msg, time: au.currentTime || 0, dur: isFinite(au.duration) ? au.duration : 0, canPrev: S.mode === 'shuf' ? S.hist.length > 0 : (S.cur >= 0 && avail(S.cur, -1) >= 0), canNext: S.T.some(function (x) { return x.src; }) && (S.mode === 'shuf' || avail(S.cur < 0 ? -1 : S.cur, 1) >= 0) };
+    return { owner: S.owner, lv: S.lv, cur: S.cur, has: !!t, title: t ? t.title : '', playing: !!t && !au.paused && !au.ended, mode: S.mode, msg: S.msg, time: au.currentTime || 0, dur: isFinite(au.duration) ? au.duration : 0, canPrev: S.mode === 'shuf' ? S.hist.length > 0 : (S.cur >= 0 && avail(S.cur, -1) >= 0), canNext: S.T.some(function (x) { return x.src; }) && (S.mode === 'shuf' || avail(S.cur < 0 ? -1 : S.cur, 1) >= 0) };
   }
   function emit() { var s = snap(); subs.slice().forEach(function (f) { try { f(s); } catch (e) { var i = subs.indexOf(f); if (i >= 0) subs.splice(i, 1); } }); }
   function avail(i, d) { for (var j = i + d; j >= 0 && j < S.T.length; j += d) if (S.T[j].src) return j; return -1; }
@@ -52,10 +52,17 @@
     audio: au,
     subscribe: function (f) { subs.push(f); return function () { var i = subs.indexOf(f); if (i >= 0) subs.splice(i, 1); }; },
     /* list: plain array [{n,key,title,rowTitle,e,src,nosrc}] for one level. Replaces the queue. */
-    setList: function (lv, list) { if (S.lv === lv && S.T.length === list.length) return; S.lv = lv; S.T = JSON.parse(JSON.stringify(list)); S.cur = -1; S.hist = []; S.played = {}; S.ready = false; try { au.pause(); au.removeAttribute('src'); au.load(); } catch (e) {} emit(); },
+    setList: function (lv, list) { if (S.lv === lv && S.cur >= 0) return; try { var fw = document.getElementById('f').contentWindow.location; S.owner = fw.pathname + (fw.search || ''); } catch (e) { S.owner = ''; } S.lv = lv; S.T = JSON.parse(JSON.stringify(list)); S.cur = -1; S.hist = []; S.played = {}; S.ready = false; try { au.pause(); au.removeAttribute('src'); au.load(); } catch (e) {} emit(); },
     list: function () { return S.T; },
     level: function () { return S.lv; },
     go: go,
+    close: function () {
+      try { au.pause(); au.removeAttribute('src'); au.load(); } catch (e) {}
+      S.T.forEach(function (t) { if (t.u) { try { URL.revokeObjectURL(t.u); } catch (e) {} t.u = null; t.p = null; } t.wantPlay = false; });
+      S.cur = -1; S.ready = false; S.hist = []; S.played = {}; S.msg = '';
+      if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = null; } catch (e) {} }
+      emit();
+    },
     toggle: function () {
       if (S.cur < 0) { var j = avail(-1, 1); if (j >= 0) go(j, true); return; }
       if (!au.paused) { au.pause(); return; }
