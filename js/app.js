@@ -410,8 +410,14 @@
     var msg = el('p', { class: 'caption', role: 'status', style: 'margin:4px 0 0' }, []);
     if (t.src) { a.src = t.src; a.preload = 'metadata'; }
     else {
-      msg.textContent = 'Loading the lesson audio...';
-      audResolve(t).then(function (u) { a.src = u; a.load(); msg.textContent = ''; }).catch(function () { msg.textContent = 'The lesson audio could not load. Reload the page to try again.'; });
+      msg.textContent = 'Tap play to load the lesson audio.';
+      var started = false;
+      var kick = function () {
+        if (started) return; started = true;
+        msg.textContent = 'Loading the lesson audio...';
+        audResolve(t).then(function (u) { a.src = u; a.load(); msg.textContent = ''; var pp = a.play(); if (pp && pp.catch) pp.catch(function () {}); }).catch(function () { started = false; msg.textContent = 'The lesson audio could not load. Tap play to try again.'; });
+      };
+      ['click', 'play', 'touchstart', 'keydown'].forEach(function (ev) { a.addEventListener(ev, kick, { once: false }); });
     }
     if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: 'Deutsch by Barbary', album: LV.toUpperCase() }); } catch (e) {} }
     return el('div', { style: 'margin:10px 0 0' }, [a, msg]);
