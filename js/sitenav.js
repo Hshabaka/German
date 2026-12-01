@@ -646,6 +646,18 @@
     }
     return np.eq;
   }
+  /* Preload the player list data once the page settles, so the first tap on the headphones opens a filled panel instead of waiting on data/audio.json (+ the level index). Fetches are small; failures retry on tap as before. */
+  (function () {
+    var warmed = false;
+    function warm1(lv) { try { var p = npItems(lv); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    function warm() {
+      if (warmed) return; warmed = true;
+      var lv = npLevel(); warm1(lv);
+      ['a1', 'a2', 'b1'].forEach(function (x, i) { if (x !== lv) setTimeout(function () { warm1(x); }, 2000 + i * 1500); });
+    }
+    if (document.readyState === 'complete') setTimeout(warm, 800);
+    else window.addEventListener('load', function () { setTimeout(warm, 800); });
+  })();
   function setOpen(o) { if (!panel) return; panel.classList.toggle('open', o); panel.hidden = !o; if (menuBtn) menuBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
   function toggle() { setOpen(!panel.classList.contains('open')); }
   function drawActions() {
