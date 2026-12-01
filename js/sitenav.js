@@ -67,6 +67,7 @@
   }
   function runScripts(list, skip) {
     var ow = document.write, i = 0, pre = [];
+    list = list.filter(function (s) { return (s.getAttribute('type') || '').toLowerCase() !== 'text/plain'; });
     list.forEach(function (s) { var src = s.getAttribute('src'); if (src && !(skip && skip(src))) { try { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = new URL(src, document.baseURI).href; document.head.appendChild(l); pre.push(l); } catch (e) {} } });
     document.write = function (h) { var m = /<base\s+href="([^"]*)"/i.exec(String(h)); if (m) { var b = document.head.querySelector('base') || document.head.insertBefore(document.createElement('base'), document.head.firstChild); b.setAttribute('href', m[1]); } };
     return new Promise(function (resolve, reject) {
@@ -166,7 +167,7 @@
           (st.styles || []).forEach(function (x) { x.removeAttribute('data-stale'); if (!x.isConnected) document.head.appendChild(x); });
         }
         return runScripts(scripts, function (src) { return useStash && /js\/playlist\.js/.test(src); }).then(function () {
-          afterNav(); try { R.pfNext(); } catch (e) {}
+          afterNav();
           document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true })); window.dispatchEvent(new Event('load'));
           if (u.hash) { var t = null; try { t = document.getElementById(decodeURIComponent(u.hash.slice(1))); } catch (e) {} if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }
           else window.scrollTo(0, opt.y || 0);
@@ -176,24 +177,6 @@
       });
     }).catch(function (er) { R.err = String(er && er.stack || er); try { sessionStorage.setItem('snerr', R.err.slice(0, 400)); } catch (x) {} if (my === R.id) fall(u.href); });
   }
-  /* Lesson pages carry about 0.8 to 0.9 MB of audio data scripts that must be present before the page can draw.
-     Start fetching them early: for the next session while a lesson is open (hover prefetch was tried and removed: it duplicated downloads still in flight). */
-  var pfd = {};
-  function pfOk() { var c = navigator.connection; return !(c && (c.saveData || (c.effectiveType && c.effectiveType !== '4g'))); }
-  function pfLesson(href) {
-    if (pfd[href] || !pfOk()) return; pfd[href] = 1;
-    fetch(href, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-      var re = /js\/audio-[A-Za-z0-9_-]+\.js/g, m, seen = {}; while ((m = re.exec(t || ''))) {
-        if (seen[m[0]]) continue; seen[m[0]] = 1; var l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = location.origin + RP + m[0]; document.head.appendChild(l);
-      }
-    }).catch(function () {});
-  }
-  function pfNext() {
-    var m = location.pathname.match(/^(.*\/(?:a1|a2|b1)\/s)(\d+)\/?$/); if (!m) return;
-    var n = String(parseInt(m[2], 10) + 1); while (n.length < m[2].length) n = '0' + n;
-    setTimeout(function () { if (location.pathname === R.cur.replace(/\?.*$/, '') || true) pfLesson(location.origin + m[1] + n + '/'); }, 4000);
-  }
-  R.pfNext = pfNext; pfNext();
   R.go = go;
   window.__snGo = function (url) { go(url); return true; };
   /* link clicks, run after the page's own click handlers so ones that call preventDefault keep working */
