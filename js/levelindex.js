@@ -14,10 +14,7 @@
   Promise.all([fetch('data/' + LV + '-index.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }), mapP]).then(function (rr) {
     var idx = rr[0], CMAP = rr[1];
     app.textContent = '';
-    var w = el('div', { class: 'lx' }, [
-      el('h1', { style: 'font-size:22px;margin:0 0 6px' }, ['Choose your session (' + CODE + ')']),
-      el('p', { style: 'margin:0 0 12px' }, [idx.sessions.length + ' sessions in course order.'])
-    ]);
+    var w = el('div', { class: 'lx' }, []);
     idx.sessions.forEach(function (s) {
       var shref = s.route;
       if (CMAP && CMAP[LV]) { var skey = s.route.replace(/^[^/]+\//, '').replace(/\/$/, ''); if (CMAP[LV].indexOf(skey) !== -1) shref = 'learning/deutsch/' + s.route; }
