@@ -153,6 +153,11 @@
   var currentAudio = null;
   var currentEl = null;
   function playClip(src, host, stateEl) {
+    if (AIDX && AIDX.keys[src] && !(window.AUDIO_DATA && window.AUDIO_DATA[src])) {
+      stateEl.dataset.state = 'playing';
+      audLoadBundles().then(function () { playClip(src, host, stateEl); });
+      return;
+    }
     if (currentAudio) { currentAudio.pause(); currentAudio = null; }
     if (currentEl) { currentEl.dataset.state = ''; currentEl = null; }
     var a = new Audio((window.AUDIO_DATA && window.AUDIO_DATA[src]) || src);
@@ -194,7 +199,7 @@
      clip whose key is not loaded is shown as unavailable before any click.
      A1 keeps its historic behavior (chunk or raw-path fallback) untouched. */
   function chunkOnlyAudioNow() { return LV !== 'a1' || sessionNo() >= 9; } /* A1 s1-8 keep chunk-or-raw-path fallback; A1 s9+ and A2/B1 are chunk-only */
-  function clipReady(src) { return !!(window.AUDIO_DATA && Object.prototype.hasOwnProperty.call(window.AUDIO_DATA, src)); }
+  function clipReady(src) { return !!(window.AUDIO_DATA && Object.prototype.hasOwnProperty.call(window.AUDIO_DATA, src)) || !!(AIDX && AIDX.keys[src]); }
   function clipPlayable(src) { return !!src && (!chunkOnlyAudioNow() || clipReady(src)); }
   function noAudioChip() { return el('span', { class: 'noaudio', role: 'status', 'aria-label': 'Audio not available yet', title: 'No audio yet' }, ['No audio']); }
 
@@ -366,6 +371,25 @@
     return el('div', { class: 'video-wrap lv-wrap' }, [el('iframe', { src: u + '?rel=0&playsinline=1', title: 'Session video on YouTube', style: 'width:100%;aspect-ratio:16/9;border:0;display:block', allow: 'accelerometer; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin' })]);
   }
   var AUD = { list: [], el: null, cache: {} };
+  /* Word-clip audio ships as base64 scripts (about 0.8 to 0.9 MB per lesson). They are no longer loaded before the page draws:
+     data/audio-keys/<page>.json lists the bundle files and the clip keys, so the page can show which clips exist, and the bundles
+     are loaded after the first draw (or on the first tap of a clip). Pages without that file keep the old behaviour. */
+  var AIDX = null, ABUN = null;
+  function aidxId() { var m = /\/((?:a[12]|b1)\/[^\/]+)\/?$/.exec(location.pathname); return m ? m[1].replace('/', '__') : ''; }
+  function aidxLoad() {
+    var id = aidxId(); if (!id) return Promise.resolve(null);
+    return fetch('data/audio-keys/' + id + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.keys && j.files) { AIDX = { files: j.files, keys: {} }; j.keys.forEach(function (k) { AIDX.keys[k] = 1; }); }
+      return AIDX;
+    }).catch(function () { return null; });
+  }
+  function audLoadBundles() {
+    if (!AIDX) return Promise.resolve();
+    if (!ABUN) ABUN = Promise.all(AIDX.files.map(function (f) {
+      return new Promise(function (res) { var n = document.createElement('script'); n.src = f; n.async = false; n.onload = n.onerror = function () { res(); }; document.body.appendChild(n); });
+    }));
+    return ABUN;
+  }
   fetch('data/audio.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
     var l = g && (g[LV] || (LV === 'a1' ? g.a1 : null)); if (l && l.length) { AUD.list = l; if (state.session) render(); }
   }).catch(function () {});
@@ -1085,9 +1109,11 @@
   startVideo();
   store.detectEndpoint(function () {
     store.pullRemote(function () {
-      fetch(CONFIG.sessionUrl).then(function (r) { return r.json(); }).then(function (s) {
+      var ap = aidxLoad();
+      fetch(CONFIG.sessionUrl).then(function (r) { return r.json(); }).then(function (s) { return ap.then(function () { return s; }); }).then(function (s) {
         state.session = s;
         render();
+        setTimeout(audLoadBundles, 2500);
       }).catch(function () {
         document.getElementById('app').textContent = '';
         document.getElementById('app').appendChild(el('p', { class: 'loading' }, ['Could not load the session data. Try refreshing the page when the connection returns.']));
