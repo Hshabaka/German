@@ -6,7 +6,7 @@
     if(!manP)manP=fetch('data/training-media.json').then(function(r){if(!r.ok)throw new Error('manifest');return r.json();}).then(function(j){man=j;return j;});
     return manP;
   }
-  (function(){fetch('data/training-posters.json').then(function(r){return r.ok?r.json():{};}).then(function(p){vids.forEach(function(v){var u=p[v.getAttribute('data-slug')];if(u)v.setAttribute('poster',u);});}).catch(function(){});})();
+  (function(){if(!vids.length)return;fetch('data/training-posters.json').then(function(r){return r.ok?r.json():{};}).then(function(p){vids.forEach(function(v){var u=p[v.getAttribute('data-slug')];if(u)v.setAttribute('poster',u);});}).catch(function(){});})();
   function hex(buf){return [].map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
   function build(slug){
     if(urls[slug])return Promise.resolve(urls[slug]);
