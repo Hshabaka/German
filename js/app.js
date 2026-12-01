@@ -392,19 +392,6 @@
   function audioRow() {
     var t = audMine();
     if (!t) return null;
-    var SPA = null; try { if (window.parent !== window && window.parent.__sp) SPA = window.parent.__sp; } catch (e) { SPA = null; }
-    if (SPA) {
-      /* Framed in the shell: the shell plays the recording so it keeps going on other pages. */
-      var lk = 'lesson-' + LV + '-' + String(t.n || t.id);
-      var items = (Array.isArray(t.tracks) && t.tracks.length) ? t.tracks.map(function (k, i) { return { n: i + 1, key: lk, title: t.title + ' (' + (k.label || ('Part ' + (i + 1))) + ')', rowTitle: t.title, e: { src: k.src }, src: true }; }) : [{ n: t.n || t.id, key: lk, title: t.title, rowTitle: t.title, e: { src: t.src || '', parts: t.parts || [], mime: t.mime || 'audio/mp4' }, src: true }];
-      var pb = el('button', { type: 'button', class: 'btn btn-secondary', style: 'min-height:44px;padding:8px 18px;border-radius:999px;display:inline-flex;align-items:center;gap:8px', 'aria-label': 'Play lesson recording' }, []);
-      var pm = el('p', { class: 'caption', role: 'status', style: 'margin:4px 0 0' }, []);
-      var mine = function () { return SPA.level() === lk; };
-      var paintA = function (st) { var on = mine() && st.playing; pb.textContent = on ? '\u275A\u275A  Pause recording' : '\u25B6  Play lesson recording'; pm.textContent = (mine() && st.msg) ? st.msg : (mine() && st.has ? 'Keeps playing while you move between pages. Use the Menu to control it.' : ''); };
-      pb.addEventListener('click', function () { if (!mine()) { SPA.setList(lk, items); SPA.go(0, true); } else SPA.toggle(); });
-      if (window.__spAUn) { try { window.__spAUn(); } catch (e) {} } var unA = SPA.subscribe(paintA); window.__spAUn = unA; paintA(SPA.state()); window.addEventListener('pagehide', function () { try { unA(); } catch (e) {} });
-      return el('div', { style: 'margin:10px 0 0' }, [pb, pm]);
-    }
     if (Array.isArray(t.tracks) && t.tracks.length) {
       var els = [], box = el('div', { style: 'margin:10px 0 0' }, []);
       t.tracks.forEach(function (k, i) {
