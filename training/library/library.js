@@ -7,7 +7,7 @@
     if(!manP)manP=fetch('data/training-media.json').then(function(r){return r.json();}).then(function(j){man=j;return j;});
     return manP;
   }
-  fetch('data/training-posters.json').then(function(r){return r.ok?r.json():{};}).then(function(p){
+  if(vids.length)fetch('data/training-posters.json').then(function(r){return r.ok?r.json():{};}).then(function(p){
     vids.forEach(function(v){var sg=v.getAttribute('data-slug');var u=p[sg]||p[sg.replace(/-v\d+$/,'')];if(u)v.setAttribute('poster',u);});
   }).catch(function(){});
   function hex(buf){return [].map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
