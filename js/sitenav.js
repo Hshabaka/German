@@ -101,7 +101,7 @@
       var app = document.getElementById('app');
       var isPl = !!(app && app.querySelector('.pl') && app.contains(cur));
       els.forEach(function (a) { keepEls.push({ el: a, parent: a.parentNode, next: a.nextSibling }); hold.appendChild(a); });
-      if (isPl) { R.stash[leaving.replace(/\?.*$/, '')] = { app: app, els: keepEls, data: window.AUDIO_DATA, styles: [].slice.call(document.head.querySelectorAll('style')).filter(function (x) { return x.textContent.indexOf('.pl{max-width') >= 0; }) }; }
+      if (isPl) { R.stash[leaving.replace(/\?.*$/, '')] = { app: app, els: keepEls, data: window.AUDIO_DATA, lang: document.documentElement.lang, dir: document.documentElement.dir, styles: [].slice.call(document.head.querySelectorAll('style')).filter(function (x) { return x.textContent.indexOf('.pl{max-width') >= 0; }) }; }
     }
     olds.forEach(function (o) { var keepIt = !!(np && np.cur === o) || keepEls.some(function (k) { return k.el === o; }); Object.keys(R.stash).forEach(function (k) { if (R.stash[k].els.some(function (e) { return e.el === o; })) keepIt = true; }); if (!keepIt) { try { o.pause(); o.removeAttribute('src'); o.load(); } catch (e) {} o.remove(); } });
     return cur;
@@ -144,6 +144,7 @@
           var ph = document.getElementById('app'); if (ph && ph.parentNode) ph.parentNode.replaceChild(st.app, ph);
           st.els.forEach(function (e) { if (e.parent && e.parent.isConnected) e.parent.insertBefore(e.el, e.next && e.next.parentNode === e.parent ? e.next : null); });
           window.AUDIO_DATA = st.data || {};
+          if (st.lang) document.documentElement.lang = st.lang; if (st.dir) document.documentElement.dir = st.dir;
           (st.styles || []).forEach(function (x) { x.removeAttribute('data-stale'); if (!x.isConnected) document.head.appendChild(x); });
         }
         return runScripts(scripts, function (src) { return useStash && /js\/playlist\.js/.test(src); }).then(function () {
