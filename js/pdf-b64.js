@@ -38,7 +38,18 @@ function closePanel(){if(panel){panel.remove();panel=null;}if(curUrl){var u=curU
 function el(t,css,txt){var e=document.createElement(t);e.style.cssText=css||'';if(txt)e.textContent=txt;return e;}
 function fetchParts(base,n){var r=[];for(var i=1;i<=n;i++)r.push(fetch(BASE+base+'-'+i+'.txt').then(function(x){if(!x.ok)throw new Error('viewer file '+x.status);return x.text().then(function(t){return t.replace(/\n$/,'');});}));return Promise.all(r).then(function(a){return a.join('');});}
 function inject(code){var s=document.createElement('script');s.text=code;document.head.appendChild(s);s.remove();}
+function loadScript(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=function(){res();};s.onerror=function(){rej(new Error('viewer script'));};document.head.appendChild(s);});}
+/* Preferred: real script files, which work under a Content-Security-Policy without 'unsafe-inline' (so the page can be opened by the in-page router). Fallback: the old chunked text parts run as inline scripts. */
 function loadPdfjs(){
+  if(pdfjs)return Promise.resolve(pdfjs);
+  return loadScript(BASE+'js/pdfjs/lib.js').then(function(){return loadScript(BASE+'js/pdfjs/worker.js');}).then(function(){
+    var lib=window['pdfjs-lib'],wk=window['pdfjs-worker'];
+    if(!lib||!wk)throw new Error('viewer init');
+    window.pdfjsWorker=wk;lib.GlobalWorkerOptions.workerSrc=BASE+'js/pdfjs/worker.js';
+    pdfjs=lib;return lib;
+  }).catch(function(){return loadPdfjsInline();});
+}
+function loadPdfjsInline(){
   if(pdfjs)return Promise.resolve(pdfjs);
   return Promise.all([fetchParts('js/pdfjs/lib',3),fetchParts('js/pdfjs/worker',6)]).then(function(c){
     inject(c[0]);inject(c[1]);
