@@ -17,21 +17,25 @@ html.l,html.l body{background:#f3f3f1}
 <iframe id="f" title="Deutsch" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
 <script src="js/shellplayer.js"></script>
 <script>
+/* The outer page. The address bar always shows the real page address (for example /German/a1/s07/), never shell.html. */
 (function () {
   var f = document.getElementById('f'), root = location.pathname.replace(/[^/]*$/, '');
+  if (window.top !== window) { location.replace(root); return; }
   try { var th = localStorage.getItem('german-site.theme'); if (th === 'dark') document.documentElement.className = 'd'; else if (th === 'light') document.documentElement.className = 'l'; } catch (e) {}
   var q = new URLSearchParams(location.search).get('p') || 'index.html';
-  if (!/^[A-Za-z0-9_\-.\/]+(\?[A-Za-z0-9_\-.=&%]*)?(#[A-Za-z0-9_\-.]*)?$/.test(q) || q.indexOf('..') >= 0 || q.indexOf('//') >= 0 || q.charAt(0) === '/') q = 'index.html';
+  if (!/^[A-Za-z0-9_\-.\/]+(\?[A-Za-z0-9_\-.=&%]*)?(#[A-Za-z0-9_\-.]*)?$/.test(q) || q.indexOf('..') >= 0 || q.indexOf('//') >= 0 || q.charAt(0) === '/' || /^shell\.html/.test(q)) q = 'index.html';
+  function shown(rel) { return root + rel.replace(/(^|\/)index\.html(?=$|[?#])/, '$1'); }
+  function show(rel) { try { history.replaceState(null, '', shown(rel)); } catch (e) {} }
+  show(q);
   f.src = root + q;
   function sync() {
     var w; try { w = f.contentWindow.location; if (!w || w.origin !== location.origin) return; } catch (e) { return; }
-    var rel = w.pathname.indexOf(root) === 0 ? w.pathname.slice(root.length) : null;
-    if (rel === null) return;
-    try { history.replaceState(null, '', location.pathname + '?p=' + rel + (w.search || '') + (w.hash || '')); } catch (e) {}
+    if (w.pathname.indexOf(root) !== 0) return;
+    var rel = w.pathname.slice(root.length) || 'index.html';
+    show(rel + (w.search || '') + (w.hash || ''));
     try { if (f.contentDocument.title) document.title = f.contentDocument.title; } catch (e) {}
   }
   f.addEventListener('load', sync);
-  window.addEventListener('hashchange', function () {});
 })();
 </script>
 </body>
