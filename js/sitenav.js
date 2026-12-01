@@ -1,4 +1,26 @@
 (function () {
+  /* Shell entry. A page opened directly (bookmark, typed address, reload) goes into shell.html so the player can keep
+     playing across pages. The address bar still shows the real page path. SHELL_DEFAULT is the switch for everyone;
+     ?shell=1 turns it on for one browser, ?shell=0 turns it off for one browser. */
+  var SHELL_DEFAULT = false;
+  function shellRedirect() {
+    try {
+      if (window.top !== window) return false;
+      var cs = document.currentScript, src = cs && cs.src; if (!src) return false;
+      var root = src.replace(/js\/sitenav\.js(\?.*)?$/, ''); if (root === src || root.indexOf(location.origin) !== 0) return false;
+      var rootPath = root.slice(location.origin.length), q = location.search;
+      if (/[?&]shell=0(&|$)/.test(q)) { try { localStorage.removeItem('german-site.shell'); sessionStorage.setItem('german-site.noshell', '1'); } catch (e) {} return false; }
+      if (/[?&]shell=1(&|$)/.test(q)) { try { localStorage.setItem('german-site.shell', '1'); sessionStorage.removeItem('german-site.noshell'); } catch (e) {} }
+      var on = SHELL_DEFAULT; try { on = on || localStorage.getItem('german-site.shell') === '1'; if (sessionStorage.getItem('german-site.noshell')) on = false; } catch (e) {}
+      if (!on || location.pathname.indexOf(rootPath) !== 0) return false;
+      var rel = location.pathname.slice(rootPath.length) || 'index.html';
+      var rest = q.replace(/([?&])shell=[01](&|$)/, '$1').replace(/[?&]$/, '');
+      window.stop();
+      location.replace(rootPath + 'shell.html?p=' + rel + rest + location.hash);
+      return true;
+    } catch (e) { return false; }
+  }
+  if (shellRedirect()) return;
   var KEY = 'german-site.lang';
   var LEVELS = {
     a1: { code: 'A1', sessions: [], exam: '28' },
