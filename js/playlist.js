@@ -34,7 +34,7 @@
     if (SP) {
       /* Framed in the shell: the shell owns the audio, so it keeps playing across pages. This page is only the controls. */
       var MODES = ['seq', 'one', 'shuf'], MODE_TXT = { seq: 'Continuous: one after another', one: 'Repeat: this recording loops', shuf: 'Shuffle: random order' }, MODE_LBL = { seq: 'Play mode: continuous', one: 'Play mode: repeat this recording', shuf: 'Play mode: shuffle' };
-      SP.setList(LV, T.map(function (t) { return { n: t.n, key: t.key, title: t.title, rowTitle: t.rowTitle, e: t.e, src: t.src ? true : null, nosrc: !!t.nosrc }; }));
+      if (SP.state().cur < 0) SP.setList(LV, T.map(function (t) { return { n: t.n, key: t.key, title: t.title, rowTitle: t.rowTitle, e: t.e, src: t.src ? true : null, nosrc: !!t.nosrc }; }));
       var fnow = el('p', { class: 'pl-now' }, ['Pick a lesson; the next one plays automatically']), fsub = el('p', { class: 'pl-sub' }, []);
       var ftc = el('span', {}, ['0:00']), ftd = el('span', {}, ['0:00']), frg = el('input', { type: 'range', min: '0', max: '1000', value: '0', 'aria-label': 'Playback position' });
       var fP = el('button', { type: 'button', 'aria-label': 'Previous' }, []); setIcon(fP, 'prev', 22);
