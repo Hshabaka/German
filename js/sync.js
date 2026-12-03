@@ -7,7 +7,7 @@
   if (window.GermanSync) return;
   var SELF = document.currentScript && document.currentScript.src;
   var DBX_KEY = 'h10czia4kzs8g54', FILE = '/german-progress.json', REDIR = 'https://hshabaka.github.io/German/', SCHEMA = 2;
-  var KD = 'german-dbx.v1', KP = 'german-dbx.pending', KDS = 'german-dbx.last', KMETA = 'german-sync.meta.v1';
+  var KD = 'german-dbx.v1', KP = 'german-dbx.pending', KDS = 'german-dbx.last', KMETA = 'german-sync.meta.v1', KIT = 'german-sync.items.v1';
   var S = { rev: '', fails: 0, nextOk: 0, noMeta: 0, pt: 0, busy: false, again: false, err: '', msg: '', timer: 0, internal: 0, touched: {} }, subs = [], sections = [];
   var rawSet = Storage.prototype.setItem, rawDel = Storage.prototype.removeItem;
 
@@ -41,6 +41,51 @@
     var t = [a.updatedAt, b.updatedAt].filter(Boolean).sort().pop(); if (t) o.updatedAt = t;
     return o;
   }
+  /* Lesson steps and answers: every item keeps its own time. An untick or a cleared answer is a removal with a time (tombstone), so the
+     newest change per item wins on every device, in both directions. Items without a recorded time count as set at the time of their entry. */
+  function itStamp(side, kind, id) {
+    var x = side.it && side.it[kind + ':' + id];
+    if (x) return { u: x.u || 0, d: !!x.d };
+    var m = side.val && side.val[kind === 't' ? 'tracker' : 'answers'];
+    if (m && Object.prototype.hasOwnProperty.call(m, id)) return { u: side.u || 0, d: false };
+    return null;
+  }
+  function lessonMerge(a, b) {
+    var ua = a.u || 0, ub = b.u || 0, nw = ub > ua ? b : a, ow = nw === a ? b : a, o = {}, it = {}, cut = Date.now() - 90 * 864e5;
+    var ov = isObj(ow.val) ? ow.val : {}, nv = isObj(nw.val) ? nw.val : {};
+    Object.keys(ov).forEach(function (k) { o[k] = ov[k]; }); Object.keys(nv).forEach(function (k) { o[k] = nv[k]; });
+    o.answers = {}; o.tracker = {};
+    [['t', 'tracker'], ['a', 'answers']].forEach(function (kd) {
+      var ids = {};
+      [a, b].forEach(function (sd) {
+        Object.keys((sd.val && sd.val[kd[1]]) || {}).forEach(function (id) { ids[id] = 1; });
+        Object.keys(sd.it || {}).forEach(function (x) { if (x.indexOf(kd[0] + ':') === 0) ids[x.slice(2)] = 1; });
+      });
+      Object.keys(ids).forEach(function (id) {
+        var sa = itStamp(a, kd[0], id), sb = itStamp(b, kd[0], id), w, from;
+        if (!sa) { w = sb; from = b; } else if (!sb) { w = sa; from = a; }
+        else if (sa.u !== sb.u) { if (sa.u > sb.u) { w = sa; from = a; } else { w = sb; from = b; } }
+        else if (sa.d !== sb.d) { w = sa.d ? sb : sa; from = sa.d ? b : a; }
+        else { w = ub > ua ? sb : sa; from = ub > ua ? b : a; }
+        if (!w) return;
+        if (w.d) { if (w.u >= cut) it[kd[0] + ':' + id] = { u: w.u, d: 1 }; return; }
+        var src = from.val && from.val[kd[1]];
+        if (src && Object.prototype.hasOwnProperty.call(src, id)) { o[kd[1]][id] = src[id]; if (from.it && from.it[kd[0] + ':' + id]) it[kd[0] + ':' + id] = { u: w.u }; }
+      });
+    });
+    var t = [a.val && a.val.updatedAt, b.val && b.val.updatedAt].filter(Boolean).sort().pop(); if (t) o.updatedAt = t;
+    var r = { val: o, u: Math.max(ua, ub) }; if (Object.keys(it).length) r.it = it; return r;
+  }
+  function trackItems(k, oldV, newV) {
+    if (!isObj(newV)) return;
+    var items = get(KIT, {}), it = items[k] || {}, now = Date.now(), ch = false; oldV = isObj(oldV) ? oldV : {};
+    [['t', 'tracker'], ['a', 'answers']].forEach(function (kd) {
+      var o = oldV[kd[1]] || {}, n = newV[kd[1]] || {};
+      Object.keys(n).forEach(function (id) { if (!(id in o) || canon(o[id]) !== canon(n[id])) { it[kd[0] + ':' + id] = { u: now }; ch = true; } });
+      Object.keys(o).forEach(function (id) { if (!(id in n)) { it[kd[0] + ':' + id] = { u: now, d: 1 }; ch = true; } });
+    });
+    if (ch) { items[k] = it; put(KIT, items); }
+  }
   var EX = { n: 'german-exam.notebook.v1', r: 'german-exam.review.v1', h: 'german-exam.history.v1', t: 'german-exam.tomb.v1', c: 'german-exam.histclr.v1' };
   function entries(L, R) {
     function v(M, k, d) { return M[k] && !M[k].del && M[k].val != null ? M[k].val : d; }
@@ -64,7 +109,7 @@
   var STRAT = {
     newest: perKey(newer),
     union: perKey(unionVal),
-    lesson: perKey(function (a, b) { if (a.del || b.del) return newer(a, b); return { val: lessonVal(a.val, b.val, a.u || 0, b.u || 0), u: Math.max(a.u || 0, b.u || 0) }; }),
+    lesson: perKey(function (a, b) { if (a.del || b.del) return newer(a, b); return lessonMerge(a, b); }),
     entries: entries
   };
 
@@ -89,7 +134,8 @@
       var s = sectionOf(String(k));
       if (s) {
         if (S.touched[k] && s.strategy === 'lesson') { try { var cur = JSON.parse(localStorage.getItem(k)), inc = JSON.parse(v); if (isObj(cur) && isObj(inc)) v = JSON.stringify(lessonVal(cur, inc, 0, 1)); } catch (e) {} delete S.touched[k]; }
-        var r = rawSet.call(this, k, v); var m = get(KMETA, {}); m[k] = { u: Date.now() }; put(KMETA, m); soon(); return r;
+        var oldV = null, newV = null; if (s.strategy === 'lesson') { try { oldV = JSON.parse(localStorage.getItem(k)); newV = JSON.parse(v); } catch (e) {} }
+        var r = rawSet.call(this, k, v); if (newV) trackItems(k, oldV, newV); var m = get(KMETA, {}); m[k] = { u: Date.now() }; put(KMETA, m); soon(); return r;
       }
     }
     return rawSet.apply(this, arguments);
@@ -209,6 +255,7 @@
     if (p[1]) { val = val || {}; (val[p[1]] = val[p[1]] || {})[p[2]] = v; }
     else if (p[2] === null) e.val = v; else { if (!isObj(val)) return; val[p[2]] = v; if (isObj(v) && u) v.u = u; }
     if (u) e.u = u;
+    if (u && p[1] === 'answers') { e.it = e.it || {}; e.it['a:' + p[2]] = { u: u }; }
   }
   function recover(list) {
     var rec = get('german-sync.recover.v1', []), now = Date.now(); rec = rec.filter(function (x) { return now - x.t < 30 * 864e5; });
@@ -223,7 +270,7 @@
       var k = localStorage.key(i), s = sectionOf(k); if (!s) continue;
       var val; try { val = JSON.parse(localStorage.getItem(k)); } catch (e) { continue; }
       if (val == null) continue;
-      (by[s.id] = by[s.id] || {})[k] = { val: val, u: (meta[k] && meta[k].u) || 0 };
+      var ent = { val: val, u: (meta[k] && meta[k].u) || 0 }; if (s.strategy === 'lesson') { var li = get(KIT, {})[k]; if (li) ent.it = li; } (by[s.id] = by[s.id] || {})[k] = ent;
     }
     Object.keys(meta).forEach(function (k) { var s = sectionOf(k); if (s && meta[k].del && localStorage.getItem(k) == null) (by[s.id] = by[s.id] || {})[k] = { del: 1, u: meta[k].u }; });
     return by;
@@ -245,6 +292,7 @@
         if (e.del) { if (localStorage.getItem(k) != null) { drop(k); changed = true; } }
         else if (!l || l.del || canon(l.val) !== canon(e.val)) { put(k, e.val); changed = true; if (s.strategy === 'lesson') S.touched[k] = 1; }
         meta[k] = e.del ? { u: e.u, del: 1 } : { u: e.u || 0 };
+        if (s.strategy === 'lesson' && !e.del) { var its = get(KIT, {}); if (e.it) its[k] = e.it; else delete its[k]; put(KIT, its); }
       });
       out[s.id] = { keys: M };
     });
@@ -399,8 +447,8 @@
   /* ---------- on every page: sync icon next to Refresh, a short status note, and the one conflict question ---------- */
   var BASEURL = SELF ? SELF.replace(/js\/sync\.js.*$/, '') : '';
   var GCSS = CSS
-    + 'html:root:root:root .hb.gsu-u{position:relative;overflow:visible;display:inline-grid;place-items:center;padding:0;gap:0;text-decoration:none}html:root:root:root .hb.gsu-u svg{display:block;margin:0;grid-area:1/1}@media (max-width:560px){html:root:root:root .hdr .hr{gap:2px}}html:root:root:root .gsu-u svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}html:root:root:root .gsu-u .gsu-ring{inset:0;border-radius:50%}html:root:root:root .gsu-u.syncing .gsu-ring{opacity:1;border-top-color:var(--gs-ac);border-right-color:var(--gs-ac);animation:gsuspin .85s linear infinite}html:root:root:root .gsu-udot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:transparent}html:root:root:root .gsu-udot.ok{background:var(--gs-ok)}html:root:root:root .gsu-udot.warn{background:var(--gs-no)}'
-    + '@media (prefers-reduced-motion:reduce){html:root:root:root .gsu-u.syncing .gsu-ring{animation:none;border-color:var(--gs-ac);opacity:.55}html:root:root:root .gsu-mt.syncing svg{animation:none}}'
+    + 'html:root:root:root .hb.gsu-u{position:relative;overflow:visible;display:inline-grid;place-items:center;padding:0;gap:0;text-decoration:none}html:root:root:root .hb.gsu-u svg{display:block;margin:0;grid-area:1/1}@media (max-width:560px){html:root:root:root .hdr .hr{gap:2px}}html:root:root:root .gsu-u svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}html:root:root:root .gsu-u .gsu-ring{inset:0;border-radius:50%}html:root:root:root .gsu-u.syncing .gsu-ring{opacity:1;border-top-color:var(--gs-ac);border-right-color:var(--gs-ac);animation:gsuspin .85s linear infinite}html:root:root:root .gsu-udot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:transparent}html:root:root:root .gsu-udot.warn{background:var(--gs-no)}'
+    + '@media (prefers-reduced-motion:reduce){html:root:root:root .gsu-u.syncing .gsu-ring{animation:gsuspin 1.8s linear infinite}html:root:root:root .gsu-mt.syncing svg{animation:none}}'
     + 'html:root:root:root .gsu-mt.syncing svg{animation:gsuspin .85s linear infinite}'
     + 'html:root:root:root .gsu-toast{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:92vw;white-space:nowrap;background:var(--gs-cd);color:var(--gs-tx);border:1px solid var(--gs-bd);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center}'
     + 'html:root:root:root .gsu-toast[hidden]{display:none}html:root:root:root .gsu-toast button{background:none;border:0;color:var(--gs-ac);font:inherit;font-weight:800;padding:4px 2px;cursor:pointer}'
@@ -461,7 +509,7 @@
     };
     subs.push(function (e) {
       var x = status();
-      if (x.busy) G.spin = Date.now() + 1100; else if (e.type === 'pending') G.spin = Date.now() + 3200;
+      if (x.busy) G.spin = Date.now() + 1600; else if (e.type === 'pending') G.spin = Date.now() + 3200;
       paintAll(); if (!x.busy) setTimeout(paintAll, Math.max(0, G.spin - Date.now()) + 20);
       if (e.type === 'conflict') showConflict();
     });
