@@ -15,6 +15,7 @@
 
   var arNum = function (n) { return String(n); };
 
+  var lastRaw = null, pendApply = false, applyTimer = 0;
   var store = {
     data: { answers: {}, tracker: {}, updatedAt: null },
     queued: false,
@@ -23,10 +24,11 @@
       try {
         var raw = localStorage.getItem(CONFIG.localKey);
         if (raw) this.data = JSON.parse(raw);
+        lastRaw = raw;
       } catch (e) { /* storage unavailable: session-only state */ }
     },
     saveLocal: function () {
-      try { localStorage.setItem(CONFIG.localKey, JSON.stringify(this.data)); } catch (e) {}
+      try { var j = JSON.stringify(this.data); localStorage.setItem(CONFIG.localKey, j); lastRaw = j; } catch (e) {}
     },
     // Remote sync through the intermediary. When the gate is live, /api/session answers 200
     // and the endpoint activates; locally everything stays on-device.
@@ -1096,6 +1098,29 @@
     ]));
     if (keep.querySelector('iframe')) patchKids(keep, host); else { keep.textContent = ''; while (host.firstChild) keep.appendChild(host.firstChild); }
   }
+
+  /* Live apply: when the sync layer pulls newer data from another device, show it here without a reload. */
+  function busyNow() {
+    var app = document.getElementById('app'), a = document.activeElement;
+    if (a && app && app.contains(a) && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|file)$/.test(a.type)) || a.isContentEditable)) return true;
+    var m = app ? app.querySelectorAll('audio,video') : [];
+    for (var i = 0; i < m.length; i++) if (!m[i].paused) return true;
+    return false;
+  }
+  function applyRemote() {
+    clearTimeout(applyTimer); applyTimer = 0;
+    var raw = null; try { raw = localStorage.getItem(CONFIG.localKey); } catch (e) { return; }
+    if (raw !== lastRaw && raw) {
+      var d = null; try { d = JSON.parse(raw); } catch (e) { return; }
+      if (!d || typeof d !== 'object') return;
+      store.data = { answers: d.answers || {}, tracker: d.tracker || {}, updatedAt: d.updatedAt || null };
+      lastRaw = raw; pendApply = true;
+    }
+    if (!pendApply || !state.session) return;
+    if (busyNow()) { applyTimer = setTimeout(applyRemote, 1500); return; }
+    pendApply = false; render();
+  }
+  window.addEventListener('germansync-change', applyRemote);
 
   window.addEventListener('online', function () {
     if (state.syncState === 'offline-queued') { store.flush(setSync); render(); }
