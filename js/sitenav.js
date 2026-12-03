@@ -63,7 +63,7 @@
       if (c.tagName === 'LINK' && /stylesheet/i.test(c.rel)) waits.push(new Promise(function (res) { c.onload = c.onerror = res; setTimeout(res, 2500); }));
       head.appendChild(c); keep.push(c);
     });
-    old.forEach(function (o) { if (o.tagName === 'META' && /content-security-policy/i.test(o.getAttribute('http-equiv') || '')) return; if (keep.indexOf(o) < 0) { if (o.tagName === 'STYLE' || (o.tagName === 'LINK' && /stylesheet/i.test(o.rel))) { o.setAttribute('data-stale', '1'); } else if (o.tagName === 'META' || o.tagName === 'TITLE') { if (o.tagName === 'TITLE') {} else o.remove(); } } });
+    old.forEach(function (o) { if (o.tagName === 'LINK' && /manifest/i.test(o.rel)) return; if (o.tagName === 'META' && /content-security-policy/i.test(o.getAttribute('http-equiv') || '')) return; if (keep.indexOf(o) < 0) { if (o.tagName === 'STYLE' || (o.tagName === 'LINK' && /stylesheet/i.test(o.rel))) { o.setAttribute('data-stale', '1'); } else if (o.tagName === 'META' || o.tagName === 'TITLE') { if (o.tagName === 'TITLE') {} else o.remove(); } } });
     var t = doc.querySelector('title'); if (t) document.title = t.textContent;
     return Promise.all(waits);
   }
