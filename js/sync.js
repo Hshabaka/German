@@ -213,7 +213,7 @@
   function dl() {
     return dbx('https://content.dropboxapi.com/2/files/download', { path: FILE }).then(function (r) {
       if (r.status === 409) return { data: null, rev: '' };
-      if (!r.ok) throw new Error('http ' + r.status);
+      if (!r.ok) { if (r.status === 429 || r.status >= 500) backoff(r); throw new Error('http ' + r.status); }
       var rev = ''; try { rev = JSON.parse(r.headers.get('dropbox-api-result')).rev || ''; } catch (e) {}
       return r.text().then(function (t) { var d = null; try { d = JSON.parse(t); } catch (e) {} S.rev = rev; return { data: d, rev: rev }; });
     });
@@ -222,7 +222,7 @@
     var mode = rev ? { '.tag': 'update', update: rev } : { '.tag': 'add' };
     return dbx('https://content.dropboxapi.com/2/files/upload', { path: FILE, mode: mode, mute: true }, JSON.stringify(m)).then(function (r) {
       if (r.status === 409) { var e = new Error('conflict'); e.conflict = 1; throw e; }
-      if (!r.ok) throw new Error('http ' + r.status);
+      if (!r.ok) { if (r.status === 429 || r.status >= 500) backoff(r); throw new Error('http ' + r.status); }
       return r.json().then(function (j) { if (j && j.rev) S.rev = j.rev; }, function () {});
     });
   }
@@ -323,7 +323,7 @@
       var b = build(r.data, loc, opts.resolve || null, confl); changed = b.changed;
       var same = r.data && canon(r.data.sections) === canon(b.file.sections);
       return same ? 0 : (b.file.at = Date.now(), up(b.file, r.rev));
-    }).then(function () { if (!asked) { put(KDS, Date.now()); S.msg = ''; } }).catch(function (e) {
+    }).then(function () { if (!asked) { put(KDS, Date.now()); S.msg = ''; S.fails = 0; } }).catch(function (e) {
       if (e && e.conflict && (n || 0) < 2) { S.busy = false; return sync(opts, (n || 0) + 1); }
       var m = (e && e.message) || '', off = (typeof navigator !== 'undefined' && navigator.onLine === false) || /Failed to fetch|NetworkError|Load failed/i.test(m);
       S.err = m === 'out' ? 'out' : m === 'newer' ? 'The sync file is from a newer version of the site. Reload this page.' : m === 'noworker' ? 'nosw' : off ? 'offline' : 'Sync failed. Will retry.';
@@ -349,13 +349,14 @@
     return p.join(', ');
   }
   function autoPage() { return true; }
-  function soon() { if (!signedIn() || !autoPage() || S.conflict) return; clearTimeout(S.timer); S.dirty = 1; emit('pending'); S.timer = setTimeout(function () { S.dirty = 0; sync(); }, 2500); }
+  function soon() { if (!signedIn() || !autoPage() || S.conflict) return; clearTimeout(S.timer); S.dirty = 1; emit('pending'); S.timer = setTimeout(function () { S.dirty = 0; autoSync(); }, Math.max(400, S.nextOk - Date.now())); }
+  function autoSync() { if (Date.now() < S.nextOk) { clearTimeout(S.timer); S.timer = setTimeout(autoSync, S.nextOk - Date.now() + 50); return Promise.resolve(); } return sync(); }
   function leave() { if (S.dirty && signedIn() && !S.conflict) { S.dirty = 0; clearTimeout(S.timer); try { sync(); } catch (e) {} } }
 
-  /* ---------- automatic check about every 10 seconds ----------
+  /* ---------- automatic check about every 30 seconds ----------
      While the page is open and visible: ask Dropbox only for the file's revision (a tiny call), download and merge only when it
      changed. Hidden tab or offline: nothing is sent. Rate limit or errors: wait longer (Retry-After honoured), then resume. */
-  var POLL = 10000;
+  var POLL = 30000;
   function backoff(r) {
     S.fails++; var wait = Math.min(300000, POLL * Math.pow(2, Math.min(S.fails, 5)));
     var ra = r && r.headers && parseInt(r.headers.get('retry-after'), 10); if (ra > 0) wait = Math.max(wait, ra * 1000);
@@ -363,6 +364,7 @@
   }
   function checkMeta() {
     if (!signedIn() || !autoPage() || S.conflict || S.busy || document.visibilityState !== 'visible' || navigator.onLine === false || Date.now() < S.nextOk) return Promise.resolve();
+    if (Date.now() - get(KDS, 0) < 15000) return Promise.resolve();
     emit('check');
     if (S.err && S.err !== 'out' && S.err !== 'nosw' && S.err !== 'offline') return sync();
     if (S.noMeta) { if (Date.now() - get(KDS, 0) < 30000) return Promise.resolve(); return sync(); }
@@ -550,11 +552,11 @@
   };
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
   window.addEventListener('pagehide', leave);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && signedIn() && autoPage() && !S.conflict && Date.now() - get(KDS, 0) > 60000) sync(); });
-  window.addEventListener('online', function () { if (signedIn() && autoPage()) sync(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && signedIn() && autoPage() && !S.conflict && Date.now() - get(KDS, 0) > 30000) autoSync(); });
+  window.addEventListener('online', function () { if (signedIn() && autoPage()) autoSync(); });
   tick();
   var qs = new URLSearchParams(location.search);
-  if (qs.get('state') && (qs.get('code') || qs.get('error')) && get(KP, null)) finishSignIn(qs); else if (signedIn()) setTimeout(function () { sync(); }, 600);
+  if (qs.get('state') && (qs.get('code') || qs.get('error')) && get(KP, null)) finishSignIn(qs); else if (signedIn()) setTimeout(function () { autoSync(); }, 600);
   function boot() { mount(); mountGlobal(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
