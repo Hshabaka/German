@@ -365,10 +365,10 @@
       else tg.appendChild(ilink('training/', 'list', 'Exercise Library'));
       if (tg.childNodes.length) rg.appendChild(tg);
     }
-    var ub = el('a', 'hb hb-u gsu-u'); ub.href = '#user'; ub.setAttribute('aria-label', 'User settings'); ub.title = 'User settings'; ub.appendChild(icon('guser')); ub.appendChild(el('span', 'gsu-ring')); ub.appendChild(el('span', 'gsu-udot'));
-    ub.addEventListener('click', function (e) { e.stopPropagation(); var base = location.href.replace(/(\/German\/).*$/, '$1'); if (/^https?:\/\/[^/]+\/German\/(index\.html)?(#.*)?$/.test(location.href)) { e.preventDefault(); location.hash = '#user'; } else { e.preventDefault(); location.href = base + '#user'; } });
-    rg.appendChild(ub); setTimeout(function () { if (window.GermanSync && window.GermanSync.paint) window.GermanSync.paint(); }, 0);
+    var ub = el('button', 'hb hb-u gsu-u'); ub.type = 'button'; ub.setAttribute('aria-label', 'Sync progress'); ub.title = 'Sync progress'; ub.appendChild(icon('gsync')); ub.appendChild(el('span', 'gsu-ring')); ub.appendChild(el('span', 'gsu-udot'));
+    ub.addEventListener('click', function (e) { e.stopPropagation(); if (window.GermanSync && window.GermanSync.syncIcon) window.GermanSync.syncIcon(); else location.href = location.href.replace(/(\/German\/).*$/, '$1progress/?sync=1'); });
     rg.appendChild(themeBtn(PG.kind === 'home'));
+    rg.appendChild(ub); setTimeout(function () { if (window.GermanSync && window.GermanSync.paint) window.GermanSync.paint(); }, 0);
     rg.insertBefore(npEq(), rg.firstChild);
     rg.appendChild(menuBtn);
     syncGate(); syncLesson();
@@ -426,9 +426,9 @@
     function tbn(name, aria, fn, pressed) { var b = el('button', 'tbn'); b.type = 'button'; b.setAttribute('aria-label', aria); b.title = aria; if (name.length > 1 && I[name]) b.appendChild(icon(name)); if (pressed != null) b.setAttribute('aria-pressed', pressed ? 'true' : 'false'); b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); return b; }
     var zg = el('div', 'tbz'); zg.appendChild(tbn('minus', t.zout, function () { setZoom(getZoom() - 0.1); })); zg.appendChild(el('span', 'tbv', String(Math.round(getZoom() * 100)))); zg.appendChild(tbn('plus', t.zin, function () { setZoom(getZoom() + 0.1); })); bar.appendChild(zg);
     if (document.getElementById('lock-btn')) bar.appendChild(tbn('refresh', t.upd, function () { var o = document.getElementById('upd-btn'); if (o) o.click(); }));
-    var gb = tbn('gsync', 'Sync progress', function () { if (window.GermanSync && window.GermanSync.syncIcon) window.GermanSync.syncIcon(); else location.href = location.href.replace(/(\/German\/).*$/, '$1progress/?sync=1'); }); gb.className += ' gsu-mt'; bar.appendChild(gb); setTimeout(function () { if (window.GermanSync && window.GermanSync.paint) window.GermanSync.paint(); }, 0);
     if (isBrowse()) { var lm = layMode(), nx = lm === 'list' ? 'cards' : (lm === 'cards' ? 'tiles' : 'list'); bar.appendChild(tbn('lay_' + lm, 'Layout: ' + lm, function () { setLay(nx); })); }
     if (document.getElementById('lock-btn')) bar.appendChild(tbn('lock', t.lock, function () { var o = document.getElementById('lock-btn'); if (o) o.click(); }));
+    var gb = tbn('guser', 'User settings', function () { var base = location.href.replace(/(\/German\/).*$/, '$1'); if (/^https?:\/\/[^/]+\/German\/(index\.html)?(#.*)?$/.test(location.href)) { location.hash = '#user'; setOpen(false); } else location.href = base + '#user'; }); gb.className += ' gsu-mu'; bar.appendChild(gb);
     var cx = el('button', 'mi mclose'); cx.type = 'button'; cx.setAttribute('aria-label', 'Close'); cx.appendChild(el('span', 'mt', 'Close')); cx.appendChild(el('span', 'mx', '\u2715')); cx.addEventListener('click', function (e) { e.stopPropagation(); setOpen(false); }); panel.appendChild(cx);
     function row(h, ic, label, cur, depth, badge, off) {
       var e = off ? el('div', 'mi off') : a(h, '', 'mi'); if (off) e.setAttribute('aria-disabled', 'true');
