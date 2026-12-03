@@ -151,6 +151,7 @@
         else if ((pm2 = pth.match(/\/(a1|a2|b1)\/(files|playlist)\/?(index\.html)?$/))) pk = pm2[2];
         else if (/\/(a1|a2|b1)\/s[0-9a-z]+\/?(index\.html)?$/.test(pth)) pk = 'lesson';
         else if (/\/(a1|a2|b1)\/(index\.html)?$/.test(pth)) pk = 'list';
+        else if (/\/learning\/deutsch\/exam\/?(index\.html)?$/.test(pth)) pk = 'dexam';
         else if (/\/learning\/deutsch\/?(index\.html)?$/.test(pth)) pk = 'deutsch';
         else if (/\/learning\/?(index\.html)?$/.test(pth)) pk = 'learning';
         else if (pth.indexOf('/training/') !== -1) pk = 'training';
@@ -273,6 +274,7 @@
     if ((m = p.match(/\/(a1|a2|b1)\/(files|playlist)\/?(index\.html)?$/))) return { kind: m[2], level: m[1] };
     if ((m = p.match(/\/(a1|a2|b1)\/s([0-9a-z]+)\/?(index\.html)?$/))) { var sid = m[2]; if (/^\d+$/.test(sid)) sid = String(parseInt(sid, 10)); return { kind: 'lesson', level: m[1], sid: sid }; }
     if ((m = p.match(/\/(a1|a2|b1)\/(index\.html)?$/))) return { kind: 'list', level: m[1] };
+    if (/\/learning\/deutsch\/exam\/?(index\.html)?$/.test(p)) return { kind: 'dexam' };
     if (/\/learning\/deutsch\/?(index\.html)?$/.test(p)) return { kind: 'deutsch' };
     if (/\/learning\/?(index\.html)?$/.test(p)) return { kind: 'learning' };
     if (p.indexOf('/training/') !== -1) return { kind: 'training' };
@@ -290,7 +292,7 @@
   function proxy(id) { return function () { var o = document.getElementById(id); if (o) o.click(); }; }
   function title() {
     var t = T[L], k = PG.kind, s = '';
-    if (k === 'home') s = t.home; else if (k === 'learning') s = t.learning; else if (k === 'deutsch') s = t.deutsch; else if (k === 'training') s = t.training;
+    if (k === 'home') s = t.home; else if (k === 'learning') s = t.learning; else if (k === 'deutsch') s = t.deutsch; else if (k === 'training') s = t.training; else if (k === 'dexam') s = 'Training & Exam';
     else if (k === 'lesson') s = LV.code + ' · ' + slabel(PG.sid); else if (k === 'list') s = LV.code + ' · ' + t.lessons;
     else if (k === 'playlist') s = LV.code + ' · ' + t.playlist; else if (k === 'files') s = LV.code + ' · ' + t.files; else s = 'A1 · S28 · ' + t.exam;
     return s;
@@ -463,6 +465,7 @@
         }, false, null);
         toggleRow('a2', null, t.level + ' A2', 'A2', 2, function () { row('learning/deutsch/a2/', 'list', t.lessons, k === 'list' && PG.level === 'a2', 3); row('a2/files/', 'file', 'A2 ' + t.files, k === 'files' && PG.level === 'a2', 3); }, false, null);
         toggleRow('b1', null, t.level + ' B1', 'B1', 2, function () { row('learning/deutsch/b1/', 'list', t.lessons, k === 'list' && PG.level === 'b1', 3); row('b1/files/', 'file', 'B1 ' + t.files, k === 'files' && PG.level === 'b1', 3); }, false, null);
+        row('learning/deutsch/exam/', 'chart', 'Training & Exam', k === 'dexam', 2);
       }, false, null);
     }, false, null);
     row('training/', 'dumbbell', t.training, k === 'training', 0);
@@ -549,7 +552,7 @@
     return Promise.all([fetch(NPROOT + 'data/audio.json').then(function (r) { return r.json(); }), ix]).then(function (x) {
       var out = [], ti = {}; ((x[1] && x[1].sessions) || []).forEach(function (q) { ti[String(q.sid)] = String(q.title || '').replace(/^(Session|Episode)\s*\d+[a-z]*:\s*/i, ''); });
       (x[0][lv] || []).forEach(function (e) {
-        var key = String(e.n !== undefined ? e.n : e.id), num = e.n !== undefined ? String(e.n) : String(e.id).toUpperCase(), tt = lv === 'a1' ? (NP_EN[e.n - 1] || '') : (ti[key] || '');
+        var key = String(e.n !== undefined ? e.n : e.id), num = mergedNum(lv, e.n !== undefined ? String(e.n) : String(e.id).toUpperCase()), tt = lv === 'a1' ? (NP_EN[e.n - 1] || '') : (ti[key] || '');
         if (e.tracks && e.tracks.length > 1) e.tracks.forEach(function (t, k) { out.push({ id: lv + '|' + key + '|' + k, num: num, title: (tt || num) + ' (' + (t.label || 'Part ' + (k + 1)) + ')', base: tt || num, part: (k + 1) + '/' + e.tracks.length, dur: t.dur }); });
         else out.push({ id: lv + '|' + key + '|' + (e.tracks && e.tracks.length ? 0 : -1), num: num, title: tt || num, dur: e.dur });
       });
@@ -712,11 +715,13 @@
     im.src = TB + m[1] + '-' + (/^[0-9]/.test(m[2]) ? 's' + m[2] : m[2]) + '.jpg';
   }
   /* lesson number in front of the title line (card and tile views): 1. Title, 5 (2). Title for part 2, 15a. Title; the review has none */
+  /* A2 pages 6 and 8 each hold two of the teacher's episodes (6+7 and 8+9), as published by the teacher */
+  function mergedNum(lv, n) { return lv === 'a2' && n === '6' ? '6+7' : (lv === 'a2' && n === '8' ? '8+9' : n); }
   function numTag(x) {
     if (x.getAttribute('data-nm')) return; x.setAttribute('data-nm', '1');
-    var m = /(?:a1|a2|b1)\/s([0-9]+[a-z0-9]*)\/?(?:[?#].*)?$/.exec(x.getAttribute('href') || ''), t = x.children[1]; if (!m || !t) return;
-    var q = /^0*([0-9]+)(?:p([0-9]+))?([a-z]?)$/.exec(m[1]); if (!q) return;
-    var n = q[1] + (q[2] ? ' (' + q[2] + ')' : q[3] || '');
+    var m = /(a1|a2|b1)\/s([0-9]+[a-z0-9]*)\/?(?:[?#].*)?$/.exec(x.getAttribute('href') || ''), t = x.children[1]; if (!m || !t) return;
+    var q = /^0*([0-9]+)(?:p([0-9]+))?([a-z]?)$/.exec(m[2]); if (!q) return;
+    var n = mergedNum(m[1], q[1]) + (q[2] ? ' (' + q[2] + ')' : q[3] || '');
     var b = document.createElement('b'); b.className = 'sn-num'; b.textContent = n + '. '; t.insertBefore(b, t.firstChild);
   }
   function markDone() { if (PG.kind !== 'list') return; [].forEach.call(document.querySelectorAll('#app div.lx > a'), function (x) { thumb(x); numTag(x); var l = x.lastElementChild; x.classList.toggle('sn-done', !!l && l.textContent.indexOf('\u2713') !== -1); }); }
