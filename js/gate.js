@@ -70,7 +70,7 @@
   function afterPull(fn) {
     var d = null; try { d = JSON.parse(localStorage.getItem('german-dbx.v1')); } catch (e) {}
     var hubPage = (location.origin + location.pathname === BASE || location.origin + location.pathname === BASE + 'index.html') || /\/progress\/(index\.html)?$/.test(location.pathname);
-    if (!d || !d.rt || !hubPage) { fn(); return; }
+    if (!d || !d.rt) { fn(); return; }
     var done = false;
     function go(changed) {
       if (done) return; done = true;
