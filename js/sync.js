@@ -350,6 +350,9 @@
   }
   function autoPage() { return true; }
   function soon() { if (!signedIn() || !autoPage() || S.conflict) return; clearTimeout(S.timer); S.dirty = 1; emit('pending'); S.timer = setTimeout(function () { S.dirty = 0; autoSync(); }, Math.max(400, S.nextOk - Date.now())); }
+  /* Moving between pages of the site: if the last sync was under 30 seconds ago, do not sync again at load (no call, no spinner).
+     A reload, opening the site fresh or the installed app, an edit, and the sync button always sync. */
+  function skipLoad() { try { var n = performance.getEntriesByType('navigation')[0]; if (n && n.type === 'reload') return false; return !!document.referrer && new URL(document.referrer).origin === location.origin && Date.now() - get(KDS, 0) < 30000; } catch (e) { return false; } }
   function autoSync() { if (Date.now() < S.nextOk) { clearTimeout(S.timer); S.timer = setTimeout(autoSync, S.nextOk - Date.now() + 50); return Promise.resolve(); } return sync(); }
   function leave() { if (S.dirty && signedIn() && !S.conflict) { S.dirty = 0; clearTimeout(S.timer); try { sync(); } catch (e) {} } }
 
@@ -546,7 +549,8 @@
   window.GermanSync = {
     version: SCHEMA, register: register, signIn: signIn, signOut: signOut, syncNow: function () { return sync(); }, touch: soon,
     mount: function () { mount(); mountGlobal(); }, syncIcon: function () { syncNow(); }, paint: function () { paintAll(); }, firstPull: function (ms) {
-      if (!signedIn()) return Promise.resolve(false);
+      var again = S.fpDone; S.fpDone = 1;
+      if (!signedIn() || (again ? Date.now() - get(KDS, 0) < 30000 : skipLoad())) return Promise.resolve(false);
       return new Promise(function (res) { var t = setTimeout(function () { res(false); }, ms || 2000); sync().then(function () { clearTimeout(t); res(!!S.lastChanged); }); });
     }, resolve: function (c) { return sync({ resolve: c }); }, conflict: function () { return S.conflict; }, status: status, on: function (f) { subs.push(f); }, strategies: STRAT
   };
@@ -556,7 +560,7 @@
   window.addEventListener('online', function () { if (signedIn() && autoPage()) autoSync(); });
   tick();
   var qs = new URLSearchParams(location.search);
-  if (qs.get('state') && (qs.get('code') || qs.get('error')) && get(KP, null)) finishSignIn(qs); else if (signedIn()) setTimeout(function () { autoSync(); }, 600);
+  if (qs.get('state') && (qs.get('code') || qs.get('error')) && get(KP, null)) finishSignIn(qs); else if (signedIn() && !skipLoad()) setTimeout(function () { autoSync(); }, 600);
   function boot() { mount(); mountGlobal(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
