@@ -328,7 +328,7 @@
       S.err = m === 'out' ? 'out' : m === 'newer' ? 'The sync file is from a newer version of the site. Reload this page.' : m === 'noworker' ? 'nosw' : off ? 'offline' : 'Sync failed. Will retry.';
       if (S.err === 'out') S.msg = 'Signed out. Sign in again.';
     }).then(function () {
-      S.busy = false; S.lastChanged = changed; emit('status'); if (changed) emit('change'); if (asked) emit('conflict');
+      S.busy = false; S.lastChanged = changed; emit('status'); if (changed) { emit('change'); try { window.dispatchEvent(new Event('germansync-change')); } catch (e) {} } if (asked) emit('conflict');
       if (S.again) { S.again = false; soon(); }
     });
   }
@@ -362,6 +362,8 @@
   }
   function checkMeta() {
     if (!signedIn() || !autoPage() || S.conflict || S.busy || document.visibilityState !== 'visible' || navigator.onLine === false || Date.now() < S.nextOk) return Promise.resolve();
+    emit('check');
+    if (S.err && S.err !== 'out' && S.err !== 'nosw' && S.err !== 'offline') return sync();
     if (S.noMeta) { if (Date.now() - get(KDS, 0) < 30000) return Promise.resolve(); return sync(); }
     var tk = token(false);
     return tk.then(function (t) {
@@ -509,7 +511,7 @@
     };
     subs.push(function (e) {
       var x = status();
-      if (x.busy) G.spin = Date.now() + 1600; else if (e.type === 'pending') G.spin = Date.now() + 3200;
+      if (x.busy) G.spin = Date.now() + 1600; else if (e.type === 'pending') G.spin = Date.now() + 3200; else if (e.type === 'check') G.spin = Math.max(G.spin, Date.now() + 1600);
       paintAll(); if (!x.busy) setTimeout(paintAll, Math.max(0, G.spin - Date.now()) + 20);
       if (e.type === 'conflict') showConflict();
     });
