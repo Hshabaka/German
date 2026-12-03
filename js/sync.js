@@ -299,8 +299,9 @@
     var p = []; if (n.exam) p.push(n.exam + ' exam item' + (n.exam > 1 ? 's' : '')); if (n.lesson) p.push(n.lesson + ' lesson answer' + (n.lesson > 1 ? 's' : '')); if (n.other) p.push(n.other + ' other item' + (n.other > 1 ? 's' : ''));
     return p.join(', ');
   }
-  function autoPage() { return isHome() || isProgress(); }
-  function soon() { if (!signedIn() || !autoPage() || S.conflict) return; clearTimeout(S.timer); S.timer = setTimeout(function () { sync(); }, 2500); }
+  function autoPage() { return true; }
+  function soon() { if (!signedIn() || !autoPage() || S.conflict) return; clearTimeout(S.timer); S.dirty = 1; emit('pending'); S.timer = setTimeout(function () { S.dirty = 0; sync(); }, 2500); }
+  function leave() { if (S.dirty && signedIn() && !S.conflict) { S.dirty = 0; clearTimeout(S.timer); try { sync(); } catch (e) {} } }
 
   /* ---------- automatic check about every 10 seconds ----------
      While the page is open and visible: ask Dropbox only for the file's revision (a tiny call), download and merge only when it
@@ -340,7 +341,7 @@
     + 'html:root:root:root .gsu-ring{position:absolute;inset:-5px;border-radius:50%;border:3px solid transparent;pointer-events:none;opacity:0}html:root:root:root button.gsu-btn.syncing .gsu-ring{opacity:1;border-top-color:var(--gs-ac);border-right-color:var(--gs-ac);animation:gsuspin .85s linear infinite}'
     + '@keyframes gsuspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){html:root:root:root button.gsu-btn.syncing .gsu-ring{animation:none;border-color:var(--gs-ac);opacity:.55}}'
     + 'html:root:root:root .gsu-dot{position:absolute;top:4px;right:4px;width:11px;height:11px;border-radius:50%;border:2px solid var(--gs-cd);background:var(--gs-mu)}html:root:root:root .gsu-dot.ok{background:var(--gs-ok)}html:root:root:root .gsu-dot.warn{background:var(--gs-no)}'
-    + 'html:root:root:root .gsu-view{color:var(--gs-tx);line-height:1.5}html:root:root:root .gsu-view[hidden],html:root:root:root .gsu-home[hidden]{display:none}'
+    + 'html:root:root:root .gsu-view{color:var(--gs-tx);line-height:1.5;grid-column:1/-1;flex:0 0 100%;width:100%}html:root:root:root .gsu-view[hidden],html:root:root:root .gsu-home[hidden]{display:none}'
     + 'html:root:root:root button.gsu-back{background:none;border:0;color:var(--gs-ac);font:inherit;font-weight:700;padding:10px 0;min-height:44px;cursor:pointer}'
     + 'html:root:root:root .gsu-view{width:100%;box-sizing:border-box}html:root:root:root .gsu-card{box-sizing:border-box;width:100%}html:root:root:root .gsu-view h2{font-size:24px;margin:4px 0 2px}html:root:root:root .gsu-sub{margin:0 0 12px;color:var(--gs-mu)}'
     + 'html:root:root:root .gsu-card{background:var(--gs-cd);border:1px solid var(--gs-bd);border-radius:14px;padding:12px 14px;margin:10px 0}'
@@ -354,7 +355,7 @@
     var main = document.querySelector('#app main.lx'); if (!main || main.getAttribute('data-gsu')) return;
     main.setAttribute('data-gsu', '1');
     if (!document.getElementById('gsu-css')) { var st = h('style'); st.id = 'gsu-css'; st.textContent = CSS; document.head.appendChild(st); }
-    var home = h('div', 'gsu-home'); while (main.firstChild) home.appendChild(main.firstChild);
+    var kids = []; for (var ki = 0; ki < main.children.length; ki++) kids.push(main.children[ki]);
     var bar = h('div', 'gsu-bar'), btn = h('button', 'gsu-btn'); btn.type = 'button'; btn.setAttribute('aria-label', 'User settings');
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
     var dot = h('span', 'gsu-dot'); btn.appendChild(dot); var ring = h('span', 'gsu-ring'); btn.appendChild(ring); var spinUntil = 0; bar.appendChild(btn);
@@ -364,7 +365,7 @@
     var card = h('div', 'gsu-card');
     var st1 = h('p', 'gsu-s'), ar = h('p', 'gsu-ar'); ar.setAttribute('dir', 'rtl'); var row = h('div', 'gsu-row'), note = h('p', 'gsu-n');
     card.appendChild(st1); card.appendChild(ar); card.appendChild(row); card.appendChild(note); view.appendChild(card);
-    main.appendChild(home); main.appendChild(view);
+    main.appendChild(view);
     function b(t, cls, fn) { var x = h('button', cls, t); x.type = 'button'; x.addEventListener('click', fn); row.appendChild(x); return x; }
     function paint() {
       var x = status(); row.textContent = '';
@@ -386,7 +387,7 @@
         b('Sign out', 'o no', function () { if (confirm('Sign out? Progress stays on this phone.')) signOut(); });
       }
     }
-    function show(v) { view.hidden = !v; home.hidden = v; bar.hidden = v; if (v) { paint(); window.scrollTo(0, 0); } }
+    function show(v) { view.hidden = !v; kids.forEach(function (k) { if (v) { if (k.getAttribute('data-gsd') == null) k.setAttribute('data-gsd', k.style.display || ''); k.style.display = 'none'; } else if (k.getAttribute('data-gsd') != null) { k.style.display = k.getAttribute('data-gsd'); k.removeAttribute('data-gsd'); } }); bar.hidden = v; if (v) { paint(); window.scrollTo(0, 0); } }
     btn.addEventListener('click', function () { try { history.pushState(null, '', location.pathname + location.search + '#user'); } catch (e) {} show(true); });
     back.addEventListener('click', function () { try { history.pushState(null, '', location.pathname + location.search); } catch (e) {} show(false); });
     window.addEventListener('hashchange', function () { show(location.hash === '#user'); });
@@ -398,7 +399,7 @@
   /* ---------- on every page: sync icon next to Refresh, a short status note, and the one conflict question ---------- */
   var BASEURL = SELF ? SELF.replace(/js\/sync\.js.*$/, '') : '';
   var GCSS = CSS
-    + 'html:root:root:root .hb.gsu-u{position:relative;overflow:visible}html:root:root:root .gsu-u svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}html:root:root:root .gsu-u .gsu-ring{inset:0;border-radius:50%}html:root:root:root .gsu-u.syncing .gsu-ring{opacity:1;border-top-color:var(--gs-ac);border-right-color:var(--gs-ac);animation:gsuspin .85s linear infinite}html:root:root:root .gsu-udot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:transparent}html:root:root:root .gsu-udot.ok{background:var(--gs-ok)}html:root:root:root .gsu-udot.warn{background:var(--gs-no)}'
+    + 'html:root:root:root .hb.gsu-u{position:relative;overflow:visible;display:inline-grid;place-items:center;padding:0;width:40px;min-width:40px;gap:0;text-decoration:none}html:root:root:root .hb.gsu-u svg{display:block;margin:0;grid-area:1/1}@media (max-width:560px){html:root:root:root .hb.gsu-u{width:34px;min-width:34px}html:root:root:root .hdr .hr{gap:2px}}html:root:root:root .gsu-u svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}html:root:root:root .gsu-u .gsu-ring{inset:0;border-radius:50%}html:root:root:root .gsu-u.syncing .gsu-ring{opacity:1;border-top-color:var(--gs-ac);border-right-color:var(--gs-ac);animation:gsuspin .85s linear infinite}html:root:root:root .gsu-udot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:transparent}html:root:root:root .gsu-udot.ok{background:var(--gs-ok)}html:root:root:root .gsu-udot.warn{background:var(--gs-no)}'
     + '@media (prefers-reduced-motion:reduce){html:root:root:root .gsu-u.syncing .gsu-ring{animation:none;border-color:var(--gs-ac);opacity:.55}html:root:root:root .gsu-mt.syncing svg{animation:none}}'
     + 'html:root:root:root .gsu-mt.syncing svg{animation:gsuspin .85s linear infinite}'
     + 'html:root:root:root .gsu-toast{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:92vw;white-space:nowrap;background:var(--gs-cd);color:var(--gs-tx);border:1px solid var(--gs-bd);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center}'
@@ -460,7 +461,7 @@
     };
     subs.push(function (e) {
       var x = status();
-      if (x.busy) G.spin = Date.now() + 700;
+      if (x.busy) G.spin = Date.now() + 1100; else if (e.type === 'pending') G.spin = Date.now() + 3200;
       paintAll(); if (!x.busy) setTimeout(paintAll, Math.max(0, G.spin - Date.now()) + 20);
       if (e.type === 'conflict') showConflict();
     });
@@ -471,10 +472,12 @@
   window.GermanSync = {
     version: SCHEMA, register: register, signIn: signIn, signOut: signOut, syncNow: function () { return sync(); }, touch: soon,
     mount: function () { mount(); mountGlobal(); }, syncIcon: function () { syncNow(); }, paint: function () { paintAll(); }, firstPull: function (ms) {
-      if (!signedIn() || !autoPage()) return Promise.resolve(false);
+      if (!signedIn() || !(isHome() || isProgress())) return Promise.resolve(false);
       return new Promise(function (res) { var t = setTimeout(function () { res(false); }, ms || 2000); sync().then(function () { clearTimeout(t); res(!!S.lastChanged); }); });
     }, resolve: function (c) { return sync({ resolve: c }); }, conflict: function () { return S.conflict; }, status: status, on: function (f) { subs.push(f); }, strategies: STRAT
   };
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
+  window.addEventListener('pagehide', leave);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && signedIn() && autoPage() && !S.conflict && Date.now() - get(KDS, 0) > 60000) sync(); });
   window.addEventListener('online', function () { if (signedIn() && autoPage()) sync(); });
   tick();
