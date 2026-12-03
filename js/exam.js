@@ -486,20 +486,18 @@
     stopAudio(); run = null;
     var m = clear(); backLink(m);
     m.appendChild(h('h2', 'ex-h', 'Review cards'));
-    arLine(m, 'الكلمات اللي غلطت فيها بترجع لك بعد يوم، وبعدها بعد 3 أيام، وبعدها بعد أسبوع، لحد ما تثبت.');
     var r = reviewStats();
     var st = h('div', 'ex-stats');
     [['Due today', r.due.length], ['Learning', r.learn.length], ['Stuck', r.stuck]].forEach(function (x) { var d = h('div', 'ex-stat'); d.appendChild(h('b', '', String(x[1]))); d.appendChild(h('small', '', x[0])); st.appendChild(d); });
     m.appendChild(st);
-    if (!r.all.length) { m.appendChild(h('p', 'ex-p', 'No cards yet. A word you get wrong in Training or the Final Exam becomes a card.')); arLine(m, 'أي كلمة تغلط فيها في التدريب أو الامتحان هتتحول لكارت هنا.'); return; }
+    if (!r.all.length) { m.appendChild(h('p', 'ex-p', 'No cards yet. A word you miss in Training or the Final Exam comes back here.')); return; }
     if (r.due.length) {
-      var go = h('button', 'ex-btn', 'Start (' + Math.min(r.due.length, 20) + ' cards)'); go.type = 'button';
+      var go = h('button', 'ex-btn', 'Start (' + Math.min(r.due.length, 20) + (Math.min(r.due.length, 20) === 1 ? ' card)' : ' cards)')); go.type = 'button';
       go.addEventListener('click', function () { reviewRun(shuffle(r.due).slice(0, 20)); });
       m.appendChild(go);
       if (r.due.length > 20) m.appendChild(h('p', 'ex-p ex-mu', r.due.length - 20 + ' more are waiting for the next round.'));
     } else {
       m.appendChild(h('p', 'ex-p', 'Nothing due today.' + (r.next ? ' Next cards ' + relDay(r.next) + '.' : '')));
-      arLine(m, 'خلصت كروت النهاردة. هترجع لك الكلمات في معادها.');
     }
     var up = r.learn.filter(function (c) { return c.due > Date.now(); }).sort(function (a, b) { return a.due - b.due; }).slice(0, 8);
     if (up.length) {
@@ -578,7 +576,6 @@
     stopAudio(); run = null;
     var m = clear(); backLink(m);
     m.appendChild(h('h2', 'ex-h', 'Mistakes notebook'));
-    arLine(m, 'كل إجابة غلط من كل التدريبات والامتحانات هنا. لما تجاوبها صح بتتشال.');
     var body = h('div', ''); m.appendChild(body);
     var n = nb(), filter = 'all';
     function paint() {
