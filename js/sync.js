@@ -6,7 +6,7 @@
   'use strict';
   if (window.GermanSync) return;
   var SELF = document.currentScript && document.currentScript.src;
-  var DBX_KEY = 'h10czia4kzs8g54', FILE = '/german-progress.json', REDIR = 'https://hshabaka.github.io/German/', SCHEMA = 2;
+  var DBX_KEY = 'h10czia4kzs8g54', FILE = '/german-progress.json', REDIR = 'https://hshabaka.github.io/Jarvis/', SCHEMA = 2;
   var KD = 'german-dbx.v1', KP = 'german-dbx.pending', KDS = 'german-dbx.last', KMETA = 'german-sync.meta.v1', KIT = 'german-sync.items.v1';
   var S = { rev: '', fails: 0, nextOk: 0, noMeta: 0, pt: 0, busy: false, again: false, err: '', msg: '', timer: 0, internal: 0, touched: {} }, subs = [], sections = [];
   var rawSet = Storage.prototype.setItem, rawDel = Storage.prototype.removeItem;
