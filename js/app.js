@@ -283,38 +283,10 @@
       if (doneAt) li.appendChild(el('span', { class: 'done-at' }, [new Date(doneAt).toLocaleDateString('en-GB')]));
       return li;
     }));
-    var fileInput = el('input', { type: 'file', accept: 'application/json,.json', style: 'display:none' });
-    fileInput.addEventListener('change', function () {
-      var f = fileInput.files && fileInput.files[0];
-      if (!f) return;
-      var rd = new FileReader();
-      rd.onload = function () {
-        try {
-          var data = JSON.parse(rd.result);
-          if (data && typeof data === 'object' && (data.tracker || data.answers)) {
-            store.data = { answers: data.answers || {}, tracker: data.tracker || {}, updatedAt: data.updatedAt || null };
-            persist(); render();
-          }
-        } catch (e) { /* invalid file: ignore */ }
-      };
-      rd.readAsText(f);
-    });
-    var tools = el('div', { class: 'progress-tools' }, [
-      el('button', {
-        class: 'btn btn-secondary', type: 'button', title: 'Download progress file', 'aria-label': 'Download progress file',
-        onclick: function () {
-          var blob = new Blob([JSON.stringify(store.data, null, 2)], { type: 'application/json' });
-          var a = el('a', { href: URL.createObjectURL(blob), download: 'german-progress.json' });
-          document.body.appendChild(a); a.click(); a.remove();
-        }
-      }, ['\u2193']),
-      el('button', { class: 'btn btn-ghost', type: 'button', title: 'Upload progress file', 'aria-label': 'Upload progress file', onclick: function () { fileInput.click(); } }, ['\u2191']),
-      fileInput
-    ]);
     var tdone = s.tracker.filter(function (st) { return store.data.tracker[st.id]; }).length;
     var tpct = s.tracker.length ? Math.round((tdone / s.tracker.length) * 100) : 0;
     var top = el('div', { class: 'trk-top' }, [buildRing(tpct), el('button', { class: 'trk-x', type: 'button', 'aria-label': 'Close', title: 'Close', onclick: function () { document.documentElement.classList.remove('prog-open'); } }, ['\u2715'])]);
-    return panel('chart', 'Your progress', 'Tick each step when you finish it', [top, list, tools], '', 'span-12', 'sec-tracker');
+    return panel('chart', 'Your progress', 'Tick each step when you finish it', [top, list], '', 'span-12', 'sec-tracker');
   }
 
   var NV = { state: 'loading', url: null, expires: 0, video: null, wrap: null, busy: false };
