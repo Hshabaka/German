@@ -1,3 +1,5 @@
+/* Progress sync layer (optional Dropbox): load it on every page so lesson progress syncs too. */
+(function () { try { if (window.GermanSync) { if (window.GermanSync.mount) window.GermanSync.mount(); return; } var me = document.currentScript && document.currentScript.src; if (!me) return; var s = document.createElement('script'); s.src = me.replace(/sitenav\.js.*$/, 'sync.js'); s.async = true; document.head.appendChild(s); } catch (e) {} })();
 /* Same-page navigation. The first page that loads stays as the one document; clicking an internal link fetches the next
    page, swaps its content in, and re-runs that page's scripts, so the audio element (kept in a hidden holder) never
    stops. Anything that cannot be swapped falls back to a normal page load. */
@@ -152,6 +154,7 @@
         else if (/\/(a1|a2|b1)\/s[0-9a-z]+\/?(index\.html)?$/.test(pth)) pk = 'lesson';
         else if (/\/(a1|a2|b1)\/(index\.html)?$/.test(pth)) pk = 'list';
         else if (/\/learning\/deutsch\/exam\/?(index\.html)?$/.test(pth)) pk = 'dexam';
+        else if (/\/progress\/?(index\.html)?$/.test(pth)) pk = 'dprog';
         else if (/\/learning\/deutsch\/?(index\.html)?$/.test(pth)) pk = 'deutsch';
         else if (/\/learning\/?(index\.html)?$/.test(pth)) pk = 'learning';
         else if (pth.indexOf('/training/') !== -1) pk = 'training';
@@ -249,6 +252,8 @@
     file: '<path d="M7 3h7l5 5v13H7zM14 3v5h5"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
     refresh: '<path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>',
+    gsync: '<path d="M20 12a8 8 0 0 0-14-5.3L4 9"/><path d="M4 4v5h5"/><path d="M4 12a8 8 0 0 0 14 5.3L20 15"/><path d="M20 20v-5h-5"/>',
+    guser: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
     next: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     prev: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     reset: '<path d="M4 4v6h6M4.5 15a8 8 0 100-6"/>',
@@ -275,6 +280,7 @@
     if ((m = p.match(/\/(a1|a2|b1)\/s([0-9a-z]+)\/?(index\.html)?$/))) { var sid = m[2]; if (/^\d+$/.test(sid)) sid = String(parseInt(sid, 10)); return { kind: 'lesson', level: m[1], sid: sid }; }
     if ((m = p.match(/\/(a1|a2|b1)\/(index\.html)?$/))) return { kind: 'list', level: m[1] };
     if (/\/learning\/deutsch\/exam\/?(index\.html)?$/.test(p)) return { kind: 'dexam' };
+    if (/\/progress\/?(index\.html)?$/.test(p)) return { kind: 'dprog' };
     if (/\/learning\/deutsch\/?(index\.html)?$/.test(p)) return { kind: 'deutsch' };
     if (/\/learning\/?(index\.html)?$/.test(p)) return { kind: 'learning' };
     if (p.indexOf('/training/') !== -1) return { kind: 'training' };
@@ -292,7 +298,7 @@
   function proxy(id) { return function () { var o = document.getElementById(id); if (o) o.click(); }; }
   function title() {
     var t = T[L], k = PG.kind, s = '';
-    if (k === 'home') s = t.home; else if (k === 'learning') s = t.learning; else if (k === 'deutsch') s = t.deutsch; else if (k === 'training') s = t.training; else if (k === 'dexam') s = 'Training & Exam';
+    if (k === 'home') s = t.home; else if (k === 'learning') s = t.learning; else if (k === 'deutsch') s = t.deutsch; else if (k === 'training') s = t.training; else if (k === 'dexam') s = 'Training & Exam'; else if (k === 'dprog') s = L === 'ar' ? '\u062a\u0642\u062f\u0651\u0645\u064a' : 'My progress';
     else if (k === 'lesson') s = LV.code + ' · ' + slabel(PG.sid); else if (k === 'list') s = LV.code + ' · ' + t.lessons;
     else if (k === 'playlist') s = LV.code + ' · ' + t.playlist; else if (k === 'files') s = LV.code + ' · ' + t.files; else s = 'A1 · S28 · ' + t.exam;
     return s;
@@ -359,6 +365,9 @@
       else tg.appendChild(ilink('training/', 'list', 'Exercise Library'));
       if (tg.childNodes.length) rg.appendChild(tg);
     }
+    var ub = el('a', 'hb hb-u gsu-u'); ub.href = '#user'; ub.setAttribute('aria-label', 'User settings'); ub.title = 'User settings'; ub.appendChild(icon('guser')); ub.appendChild(el('span', 'gsu-ring')); ub.appendChild(el('span', 'gsu-udot'));
+    ub.addEventListener('click', function (e) { e.stopPropagation(); var base = location.href.replace(/(\/German\/).*$/, '$1'); if (/^https?:\/\/[^/]+\/German\/(index\.html)?(#.*)?$/.test(location.href)) { e.preventDefault(); location.hash = '#user'; } else { e.preventDefault(); location.href = base + '#user'; } });
+    rg.appendChild(ub); setTimeout(function () { if (window.GermanSync && window.GermanSync.paint) window.GermanSync.paint(); }, 0);
     rg.appendChild(themeBtn(PG.kind === 'home'));
     rg.insertBefore(npEq(), rg.firstChild);
     rg.appendChild(menuBtn);
@@ -417,6 +426,7 @@
     function tbn(name, aria, fn, pressed) { var b = el('button', 'tbn'); b.type = 'button'; b.setAttribute('aria-label', aria); b.title = aria; if (name.length > 1 && I[name]) b.appendChild(icon(name)); if (pressed != null) b.setAttribute('aria-pressed', pressed ? 'true' : 'false'); b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); return b; }
     var zg = el('div', 'tbz'); zg.appendChild(tbn('minus', t.zout, function () { setZoom(getZoom() - 0.1); })); zg.appendChild(el('span', 'tbv', String(Math.round(getZoom() * 100)))); zg.appendChild(tbn('plus', t.zin, function () { setZoom(getZoom() + 0.1); })); bar.appendChild(zg);
     if (document.getElementById('lock-btn')) bar.appendChild(tbn('refresh', t.upd, function () { var o = document.getElementById('upd-btn'); if (o) o.click(); }));
+    var gb = tbn('gsync', 'Sync progress', function () { if (window.GermanSync && window.GermanSync.syncIcon) window.GermanSync.syncIcon(); else location.href = location.href.replace(/(\/German\/).*$/, '$1progress/?sync=1'); }); gb.className += ' gsu-mt'; bar.appendChild(gb); setTimeout(function () { if (window.GermanSync && window.GermanSync.paint) window.GermanSync.paint(); }, 0);
     if (isBrowse()) { var lm = layMode(), nx = lm === 'list' ? 'cards' : (lm === 'cards' ? 'tiles' : 'list'); bar.appendChild(tbn('lay_' + lm, 'Layout: ' + lm, function () { setLay(nx); })); }
     if (document.getElementById('lock-btn')) bar.appendChild(tbn('lock', t.lock, function () { var o = document.getElementById('lock-btn'); if (o) o.click(); }));
     var cx = el('button', 'mi mclose'); cx.type = 'button'; cx.setAttribute('aria-label', 'Close'); cx.appendChild(el('span', 'mt', 'Close')); cx.appendChild(el('span', 'mx', '\u2715')); cx.addEventListener('click', function (e) { e.stopPropagation(); setOpen(false); }); panel.appendChild(cx);
@@ -468,6 +478,7 @@
         row('learning/deutsch/exam/', 'chart', 'Training & Exam', k === 'dexam', 2);
       }, false, null);
     }, false, null);
+    row('progress/', 'chart', L === 'ar' ? '\u062a\u0642\u062f\u0651\u0645\u064a' : 'My progress', k === 'dprog', 0);
     row('training/', 'dumbbell', t.training, k === 'training', 0);
     panel.appendChild(bar);
     panel.querySelectorAll('a.mi').forEach(function (x) { x.addEventListener('click', function () { setOpen(false); }); });
