@@ -47,7 +47,7 @@
     if (document.getElementById('gate')) return;
     var box = mk('div', { id: 'gate' });
     var card = mk('form', { class: 'gate-card' });
-    var h = mk('h1', {}, 'German course');
+    var h = mk('h1', {}, 'Jarvis');
     var input = mk('input', { type: 'password', autocomplete: 'current-password', inputmode: 'text', 'aria-label': 'Access code', placeholder: 'Access code' });
     var btn = mk('button', { type: 'submit' }, 'Open');
     var msg = mk('p', { class: 'gate-msg', role: 'alert' }, '');
