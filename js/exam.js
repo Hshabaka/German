@@ -235,7 +235,7 @@
       cs[lv] = c; m.appendChild(c.a);
       sessionList(lv).then(function (ss) { c.sub.textContent = lastText(lv, ss.length + ' sessions'); }).catch(function () { c.sub.textContent = lastText(lv, 'Training'); });
     });
-    m.appendChild(card('learning/deutsch/exam/?l=final', '\ud83c\udfc1', 'Final Exam', lastText('final', 'A1 + A2 + B1 \u00b7 60 mixed questions'), true).a);
+    m.appendChild(card('learning/deutsch/exam/?l=final', '\ud83c\udfc1', 'Final Exam', lastText('final', 'A1 + A2 + B1 \u00b7 60 mixed questions'), false).a);
     var rc = card('learning/deutsch/exam/?l=review', '\u21bb', 'Review cards', reviewSub(), false); m.appendChild(rc.a);
     var nc = card('learning/deutsch/exam/?l=notebook', '\u2717', 'Mistakes notebook', notebookSub(), false); m.appendChild(nc.a);
     var hs = hist();
