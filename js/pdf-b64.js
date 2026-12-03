@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var BASE=(function(){var s=document.currentScript&&document.currentScript.src;return s?s.replace(/js\/pdf-b64\.js.*$/,''):location.origin+'/German/';})();
+var BASE=(function(){var s=document.currentScript&&document.currentScript.src;return s?s.replace(/js\/pdf-b64\.js.*$/,''):location.origin+'/Jarvis/';})();
 var manifest=null,toast=null,timer=null;
 function say(msg,kind){
   if(!toast){toast=document.createElement('div');toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');
