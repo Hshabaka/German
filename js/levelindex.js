@@ -14,14 +14,15 @@
   Promise.all([fetch('data/' + LV + '-index.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }), mapP]).then(function (rr) {
     var idx = rr[0], CMAP = rr[1];
     app.textContent = '';
-    var w = el('div', { class: 'lx' }, []);
+    var w = el('div', { class: 'lx' }, []), marks = [];
+    window.addEventListener('germansync-change', function () { marks.forEach(function (x) { var t = done(x[0]) ? '✓' : '→'; if (x[1].textContent !== t) x[1].textContent = t; }); });
     idx.sessions.forEach(function (s) {
       var shref = s.route;
       if (CMAP && CMAP[LV]) { var skey = s.route.replace(/^[^/]+\//, '').replace(/\/$/, ''); if (CMAP[LV].indexOf(skey) !== -1) shref = 'learning/deutsch/' + s.route; }
       w.appendChild(el('a', { href: shref, style: 'display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;color:inherit;text-decoration:none' }, [
         el('span', { style: 'font-weight:700;min-width:92px;direction:ltr' }, [label(s)]),
         el('span', { style: 'flex:1' }, [s.title.replace(/^.*?:\s*/, '')]),
-        el('span', {}, [done(s) ? '✓' : '→'])
+        (function () { var m = el('span', {}, [done(s) ? '✓' : '→']); marks.push([s, m]); return m; })()
       ]));
     });
     app.appendChild(w);
