@@ -121,6 +121,7 @@
   }
   register({ id: 'lesson', prefix: 'german-site.progress.', strategy: 'lesson' });
   register({ id: 'practice', keys: ['german-a1-progress'], strategy: 'union' });
+  register({ id: 'notif', keys: ['german-notif.seen.v1'], strategy: 'newest' });
   register({ id: 'exam', keys: [EX.n, EX.r, EX.h, EX.t, EX.c], strategy: 'entries' });
   function sectionOf(k) {
     for (var i = 0; i < sections.length; i++) { var s = sections[i]; if (s.keys.indexOf(k) >= 0 || (s.prefix && k.indexOf(s.prefix) === 0)) return s; }
@@ -404,7 +405,7 @@
     if (!isHome()) return;
     var main = document.querySelector('#app main.lx'); if (!main || main.getAttribute('data-gsu')) return;
     main.setAttribute('data-gsu', '1');
-    if (!document.getElementById('gsu-css')) { var st = h('style'); st.id = 'gsu-css'; st.textContent = CSS; document.head.appendChild(st); }
+    ensureStyle('gsu-css', CSS);
     var kids = []; for (var ki = 0; ki < main.children.length; ki++) kids.push(main.children[ki]);
     var bar = h('div', 'gsu-bar'), btn = h('button', 'gsu-btn'); btn.type = 'button'; btn.setAttribute('aria-label', 'User settings');
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
@@ -486,6 +487,7 @@
   }
   var syncNow = function () {};
   function paintAll() {
+    if (ready()) ensureStyle('gsu-gcss', GCSS);
     var x = status(), on = x.busy || (G && G.spin > Date.now()), cls = (x.signedIn && !x.err && !x.conflict) ? 'ok' : (x.conflict || (x.err && x.err !== 'out')) ? 'warn' : '';
     var l = document.querySelectorAll('.gsu-u'); for (var i = 0; i < l.length; i++) { l[i].classList.toggle('syncing', !!on); var d = l[i].querySelector('.gsu-udot'); if (d) d.className = 'gsu-udot ' + cls; }
     l = document.querySelectorAll('.gsu-mt'); for (i = 0; i < l.length; i++) l[i].classList.toggle('syncing', !!on);
@@ -494,9 +496,29 @@
     if (!G) return; var u = document.getElementById('upd-btn');
     if (u) { var r = u.getBoundingClientRect(); if (r.width) { G.btn.style.top = Math.round(r.top + r.height / 2 - 18) + 'px'; G.btn.style.left = Math.round(r.right + 8) + 'px'; } }
   }
+  /* The page swap in sitenav.js marks head styles that the next page does not list as stale and removes them. Our styles are
+     not in any page, so keep them: clear the stale mark, put them back if gone, and watch the head for the same thing later. */
+  function ensureStyle(id, css) {
+    var e = document.getElementById(id);
+    if (e) { if (e.hasAttribute('data-stale')) e.removeAttribute('data-stale'); if (!e.isConnected && document.head) document.head.appendChild(e); return; }
+    if (!document.head) return;
+    var st = h('style'); st.id = id; st.textContent = css; document.head.appendChild(st);
+  }
+  var headObs = null;
+  function keepStyles() {
+    if (headObs || !window.MutationObserver || !document.head) return;
+    headObs = new MutationObserver(function () {
+      if (!ready()) return;
+      var a = document.getElementById('gsu-gcss'); if (!a || a.hasAttribute('data-stale')) ensureStyle('gsu-gcss', GCSS);
+      var b = document.getElementById('gsu-css'); if (b && b.hasAttribute('data-stale')) ensureStyle('gsu-css', CSS);
+      if (G) { if (G.toast && !G.toast.isConnected) document.body.appendChild(G.toast); if (G.modal && !G.modal.isConnected) document.body.appendChild(G.modal); }
+    });
+    headObs.observe(document.head, { childList: true, attributes: true, subtree: true, attributeFilter: ['data-stale'] });
+  }
   function mountGlobal() {
-    if (G || !ready()) return;
-    if (!document.getElementById('gsu-gcss')) { var st = h('style'); st.id = 'gsu-gcss'; st.textContent = GCSS; document.head.appendChild(st); }
+    if (!ready()) return;
+    ensureStyle('gsu-gcss', GCSS); keepStyles();
+    if (G) { if (G.toast && document.body && !G.toast.isConnected) document.body.appendChild(G.toast); if (G.modal && document.body && !G.modal.isConnected) document.body.appendChild(G.modal); return; }
     var btn = h('button', 'gsu-sync'); btn.type = 'button'; btn.setAttribute('aria-label', 'Sync my progress now');
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 0-14-5.3L4 9"/><path d="M4 4v5h5"/><path d="M4 12a8 8 0 0 0 14 5.3L20 15"/><path d="M20 20v-5h-5"/></svg>';
     btn.appendChild(h('span', 'gsu-ring'));
