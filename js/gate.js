@@ -95,8 +95,9 @@
       fetch(BASE + 'data/gate.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (d && persisted === d.hash) { gateData = d; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} afterPull(function () { root.classList.remove('locked'); addLockButton(); }); }
         else { clearPersistent(); if (!d) { showGate(); } else { gateData = d; showGate(); } }
-      }).catch(function () { showGate(); });
+      }).catch(function () { if (navigator.onLine === false) { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} root.classList.remove('locked'); try { addLockButton(); } catch (e) {} } else showGate(); });
     } else if (unlocked) { afterPull(function () { root.classList.remove('locked'); addLockButton(); }); } else showGate();
+    try { if (BASE && !document.querySelector('link[rel=manifest]')) { var ml = document.createElement('link'); ml.rel = 'manifest'; ml.href = BASE + 'manifest.webmanifest'; document.head.appendChild(ml); } } catch (e) {}
     if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register(BASE + 'sw.js', { updateViaCache: 'none' }).then(function (r) { return r.update(); }).catch(function () {}); } catch (e) {} }
     if (!persisted) { fetch(BASE + 'data/gate.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { gateData = d; }).catch(function () {}); }
   }
