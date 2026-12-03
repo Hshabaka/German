@@ -2,6 +2,7 @@
    questions in the browser. Nothing is copied. Results and mistakes are kept in this browser only (localStorage). */
 (function () {
   'use strict';
+  var ME = document.currentScript && document.currentScript.src;
   var app = document.getElementById('app');
   if (!app) return;
   var KH = 'german-exam.history.v1', KM = 'german-exam.mistakes.v1', PASS = 70;
@@ -23,7 +24,8 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pick(a, n, not) { var r = [], s = shuffle(a); for (var i = 0; i < s.length && r.length < n; i++) { if (not.indexOf(s[i]) < 0 && r.indexOf(s[i]) < 0) r.push(s[i]); } return r; }
   function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function rawSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsSet(k, v) { try { stamp(k, v); } catch (e) {} rawSet(k, v); if (k === 'german-exam.notebook.v1' || k === 'german-exam.review.v1' || k === 'german-exam.history.v1') { try { syncSoon(); } catch (e) {} } }
   function norm(s) { return String(s).replace(/[.!?,;:\u061f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function fj(url) { if (!cache[url]) cache[url] = fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }); return cache[url]; }
   function stopAudio() { ptok++; if (audio) { try { audio.pause(); } catch (e) {} audio = null; } }
@@ -80,10 +82,10 @@
       var wrong = pick(levelCards.map(function (x) { return x.ar; }), 3, [c.ar]);
       if (wrong.length >= 2) {
         var o = shuffle(wrong.concat([c.ar]));
-        add('word', i, { prompt: c.de, hint: 'What does it mean?', opts: o, ans: o.indexOf(c.ar), ar: c.ar, audio: au(c.audio), dir: 'ltr' });
+        add('word', i, { card: { id: ses.lv + '|' + ses.s.sid + '|c|' + i, de: c.de, ar: c.ar, art: c.article || '', audio: au(c.audio) }, prompt: c.de, hint: 'What does it mean?', opts: o, ans: o.indexOf(c.ar), ar: c.ar, audio: au(c.audio), dir: 'ltr' });
       }
       if (/^(der|die|das)$/.test(c.article || '')) {
-        add('article', i, { prompt: c.de, hint: 'Which article?', opts: ['der', 'die', 'das'], ans: ['der', 'die', 'das'].indexOf(c.article), ar: c.ar, audio: au(c.audio), dir: 'ltr', correctText: c.article + ' ' + c.de });
+        add('article', i, { card: { id: ses.lv + '|' + ses.s.sid + '|c|' + i, de: c.de, ar: c.ar, art: c.article || '', audio: au(c.audio) }, prompt: c.de, hint: 'Which article?', opts: ['der', 'die', 'das'], ans: ['der', 'die', 'das'].indexOf(c.article), ar: c.ar, audio: au(c.audio), dir: 'ltr', correctText: c.article + ' ' + c.de });
       }
     });
     (d.sentences || []).forEach(function (s, i) {
@@ -148,24 +150,70 @@
 
   /* ---------- storage ---------- */
   function hist() { return lsGet(KH, []); }
-  function mist() { return lsGet(KM, {}); }
+  var KN = 'german-exam.notebook.v1', KR = 'german-exam.review.v1', KMG = 'german-exam.nbmig.v1', INT = [1, 3, 7];
+  function dayStart(off) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + off); return d.getTime(); }
+  /* Notebook: every wrong answer, one entry per question id, kept until it is answered right. */
+  function nb() {
+    var n = lsGet(KN, {});
+    if (!lsGet(KMG, 0)) {
+      var m = lsGet(KM, {});
+      Object.keys(m).forEach(function (lv) { (m[lv] || []).forEach(function (id) { if (!n[id]) { var p = id.split('|'); n[id] = { id: id, lv: p[0], sid: p[1], type: p[2], q: '', a: '', ar: '', code: '', route: '', n: 1, t: Date.now(), legacy: 1 }; } }); });
+      lsSet(KN, n); lsSet(KMG, 1);
+    }
+    return n;
+  }
+  function mist() { var n = nb(), o = {}; Object.keys(n).forEach(function (id) { var x = n[id]; (o[x.lv] = o[x.lv] || []).push(id); }); return o; }
+  function rv() { return lsGet(KR, {}); }
+  function describe(q) {
+    var t = q.type;
+    if (t === 'order') return { q: q.ar || '', a: q.answer, ar: q.ar || '' };
+    if (t === 'word') return { q: q.prompt, a: q.opts[q.ans], ar: '' };
+    if (t === 'article') return { q: q.prompt, a: q.correctText || q.opts[q.ans], ar: q.ar || '' };
+    if (t === 'listen') return { q: '\u25b6 Listening', a: q.opts[q.ans], ar: q.ar || '' };
+    if (t === 'mistake') return { q: 'Which sentence is correct?', a: q.opts[q.ans], ar: q.ar || '' };
+    return { q: q.prompt, a: q.opts[q.ans], ar: q.ar || '' };
+  }
   function saveResult(r) {
-    var hs = hist(); hs.unshift(r); lsSet(KH, hs.slice(0, 60));
-    var m = mist();
+    var n = nb(), R = rv(), now = Date.now();
+    var hs = hist(); hs.unshift({ t: r.t, lv: r.lv, mode: r.mode, n: r.n, s: r.s, pct: r.pct, types: r.types }); lsSet(KH, hs.slice(0, 60));
     r.items.forEach(function (it) {
-      var lv = it.q.lv; m[lv] = m[lv] || [];
-      var i = m[lv].indexOf(it.q.id);
-      if (it.ok) { if (i >= 0) m[lv].splice(i, 1); } else if (i < 0) m[lv].push(it.q.id);
+      var q = it.q, id = q.id;
+      if (it.ok) { delete n[id]; return; }
+      var d = describe(q), old = n[id];
+      n[id] = { id: id, lv: q.lv, sid: q.sid, code: q.code, route: q.route, type: q.type, q: d.q, a: d.a, ar: d.ar, n: (old && old.n || 0) + 1, t: now };
+      if (q.card) {
+        var c = q.card, o = R[c.id];
+        R[c.id] = { id: c.id, lv: q.lv, sid: q.sid, code: q.code, route: q.route, de: c.de, ar: c.ar, art: c.art, audio: c.audio, box: 0, due: dayStart(1), miss: (o && o.miss || 0) + 1, t: now };
+      }
     });
-    lsSet(KM, m);
+    lsSet(KN, n); lsSet(KR, R);
+  }
+  /* ---------- sync (optional, see js/sync.js) ----------
+     The sync layer lives in js/sync.js and works on every page. Here: stamp each changed entry and remember removals, so another
+     device can tell "deleted" from "never had it", and show the sign-in / status panel. */
+  var KT = 'german-exam.tomb.v1', KHC = 'german-exam.histclr.v1';
+  var SYNC_SRC = (ME && ME.replace(/exam\.js.*$/, 'sync.js')) || 'js/sync.js';
+  var sy = { onHub: false };
+  function syncSoon() {}
+  function GS(fn) {
+    if (window.GermanSync) return fn(window.GermanSync);
+    var s = document.createElement('script'); s.src = SYNC_SRC; s.onload = function () { if (window.GermanSync) fn(window.GermanSync); }; document.head.appendChild(s);
+  }
+  function sig(x) { var c = {}; Object.keys(x).forEach(function (k) { if (k !== 'u') c[k] = x[k]; }); return JSON.stringify(c); }
+  function stamp(k, v) {
+    if (k !== KN && k !== KR) return;
+    var o = lsGet(k, {}), tb = lsGet(KT, {}), now = Date.now(), pre = k === KN ? 'n:' : 'r:';
+    Object.keys(o).forEach(function (id) { if (!v[id]) tb[pre + id] = now; });
+    Object.keys(v).forEach(function (id) { var a = o[id]; if (!a || sig(a) !== sig(v[id])) v[id].u = now; });
+    rawSet(KT, tb);
   }
   function fmtDate(t) {
     var d = new Date(t); try { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return d.toISOString().slice(0, 16); }
   }
-  function modeName(x) { return (x.lv === 'final' ? 'Final Exam' : (x.mode === 'mist' ? 'Mistakes ' : 'Training ') + LV[x.lv].code); }
+  function modeName(x) { if (x.mode === 'mist') return 'Mistakes' + (LV[x.lv] ? ' ' + LV[x.lv].code : ' notebook'); return x.lv === 'final' ? 'Final Exam' : 'Training ' + LV[x.lv].code; }
 
   /* ---------- views ---------- */
-  function clear() { app.textContent = ''; var m = h('main', 'ex'); app.appendChild(m); return m; }
+  function clear() { sy.onHub = false; app.textContent = ''; var m = h('main', 'ex'); app.appendChild(m); return m; }
   function card(href, badge, title, sub, strong) {
     var a = h('a', 'ex-card' + (strong ? ' ex-strong' : '')); a.href = href;
     a.appendChild(h('span', 'ex-badge', badge));
@@ -188,7 +236,10 @@
       sessionList(lv).then(function (ss) { c.sub.textContent = lastText(lv, ss.length + ' sessions'); }).catch(function () { c.sub.textContent = lastText(lv, 'Training'); });
     });
     m.appendChild(card('learning/deutsch/exam/?l=final', '\ud83c\udfc1', 'Final Exam', lastText('final', 'A1 + A2 + B1 \u00b7 60 mixed questions'), true).a);
+    var rc = card('learning/deutsch/exam/?l=review', '\u21bb', 'Review cards', reviewSub(), false); m.appendChild(rc.a);
+    var nc = card('learning/deutsch/exam/?l=notebook', '\u2717', 'Mistakes notebook', notebookSub(), false); m.appendChild(nc.a);
     var hs = hist();
+    sy.onHub = true;
     m.appendChild(h('h3', 'ex-h3', 'My attempts'));
     if (!hs.length) m.appendChild(h('p', 'ex-p', 'No attempts yet. Your results stay on this phone.'));
     else {
@@ -202,7 +253,7 @@
       });
       m.appendChild(box);
       var cl = h('button', 'ex-link', 'Clear history'); cl.type = 'button';
-      cl.addEventListener('click', function () { if (confirm('Delete all attempts and saved mistakes on this phone?')) { try { localStorage.removeItem(KH); localStorage.removeItem(KM); } catch (e) {} viewHub(); } });
+      cl.addEventListener('click', function () { if (confirm('Delete the list of attempts? Your mistakes notebook and review cards stay.')) { rawSet(KHC, Date.now()); try { localStorage.removeItem(KH); } catch (e) {} syncSoon(); viewHub(); } });
       m.appendChild(cl);
     }
   }
@@ -380,8 +431,6 @@
     });
     var res = { t: Date.now(), lv: run.cfg.lv, mode: run.cfg.mode, n: n, s: s, pct: pct, types: types, items: items };
     saveResult({ t: res.t, lv: res.lv, mode: res.mode, n: n, s: s, pct: pct, types: types, items: items });
-    /* history keeps the summary only */
-    var hs = hist(); if (hs[0] && hs[0].items) { delete hs[0].items; lsSet(KH, hs); }
     var m = clear(), pass = pct >= PASS;
     m.appendChild(h('h2', 'ex-h ex-c', modeName(res)));
     var ring = h('div', 'ex-ring'); ring.style.background = 'conic-gradient(var(--ex-ac) 0 ' + pct + '%,var(--ex-bd) 0)';
@@ -409,6 +458,173 @@
       m.appendChild(rb);
     }
     var again = h('a', 'ex-btn ex-btn-o', 'Back to Training & Exam'); again.href = 'learning/deutsch/exam/'; m.appendChild(again);
+  }
+
+
+  /* ---------- review cards (1 day, 3 days, 1 week) ---------- */
+  function relDay(t) {
+    var d = Math.round((t - dayStart(0)) / 86400000);
+    if (d <= 0) return 'today'; if (d === 1) return 'tomorrow'; if (d < 7) return 'in ' + d + ' days'; if (d === 7) return 'in 1 week';
+    return fmtDate(t).replace(/ \d\d:\d\d$/, '');
+  }
+  function reviewStats() {
+    var R = rv(), now = Date.now(), all = Object.keys(R).map(function (k) { return R[k]; });
+    var learn = all.filter(function (c) { return c.box < 3; }), due = learn.filter(function (c) { return c.due <= now; });
+    var next = learn.filter(function (c) { return c.due > now; }).sort(function (a, b) { return a.due - b.due; })[0];
+    return { all: all, learn: learn, due: due, stuck: all.length - learn.length, next: next ? next.due : 0 };
+  }
+  function reviewSub() {
+    var r = reviewStats();
+    if (!r.all.length) return 'Words you miss come back here';
+    if (r.due.length) return r.due.length + ' due today \u00b7 ' + r.learn.length + ' learning \u00b7 ' + r.stuck + ' stuck';
+    return 'Nothing due today' + (r.next ? ' \u00b7 next ' + relDay(r.next) : '') + ' \u00b7 ' + r.stuck + ' stuck';
+  }
+  function notebookSub() { var k = Object.keys(nb()).length; return k ? k + ' mistake' + (k > 1 ? 's' : '') + ' to redo' : 'Every wrong answer lands here'; }
+  function arLine(m, t) { var p = h('p', 'ex-p ex-arl', t); p.setAttribute('dir', 'rtl'); m.appendChild(p); }
+
+  function viewReview() {
+    stopAudio(); run = null;
+    var m = clear(); backLink(m);
+    m.appendChild(h('h2', 'ex-h', 'Review cards'));
+    arLine(m, 'الكلمات اللي غلطت فيها بترجع لك بعد يوم، وبعدها بعد 3 أيام، وبعدها بعد أسبوع، لحد ما تثبت.');
+    var r = reviewStats();
+    var st = h('div', 'ex-stats');
+    [['Due today', r.due.length], ['Learning', r.learn.length], ['Stuck', r.stuck]].forEach(function (x) { var d = h('div', 'ex-stat'); d.appendChild(h('b', '', String(x[1]))); d.appendChild(h('small', '', x[0])); st.appendChild(d); });
+    m.appendChild(st);
+    if (!r.all.length) { m.appendChild(h('p', 'ex-p', 'No cards yet. A word you get wrong in Training or the Final Exam becomes a card.')); arLine(m, 'أي كلمة تغلط فيها في التدريب أو الامتحان هتتحول لكارت هنا.'); return; }
+    if (r.due.length) {
+      var go = h('button', 'ex-btn', 'Start (' + Math.min(r.due.length, 20) + ' cards)'); go.type = 'button';
+      go.addEventListener('click', function () { reviewRun(shuffle(r.due).slice(0, 20)); });
+      m.appendChild(go);
+      if (r.due.length > 20) m.appendChild(h('p', 'ex-p ex-mu', r.due.length - 20 + ' more are waiting for the next round.'));
+    } else {
+      m.appendChild(h('p', 'ex-p', 'Nothing due today.' + (r.next ? ' Next cards ' + relDay(r.next) + '.' : '')));
+      arLine(m, 'خلصت كروت النهاردة. هترجع لك الكلمات في معادها.');
+    }
+    var up = r.learn.filter(function (c) { return c.due > Date.now(); }).sort(function (a, b) { return a.due - b.due; }).slice(0, 8);
+    if (up.length) {
+      m.appendChild(h('h3', 'ex-h3', 'Coming up'));
+      var box = h('div', 'ex-hist');
+      up.forEach(function (c) { var row = h('div', 'ex-hr'); var l = h('span', 'ex-hl'); l.appendChild(artBadge(c.art)); l.appendChild(h('b', 'ex-de', c.de)); row.appendChild(l); row.appendChild(h('span', 'ex-hs', relDay(c.due))); box.appendChild(row); });
+      m.appendChild(box);
+    }
+  }
+  function artBadge(a) { var s = h('span', /^(der|die|das)$/.test(a) ? 'art art-' + a : 'ex-noart', /^(der|die|das)$/.test(a) ? a : ''); s.setAttribute('dir', 'ltr'); return s; }
+  function cardAudio(c) {
+    if (!c.audio) return;
+    sessionList(c.lv).then(function (ss) {
+      var s = ss.filter(function (x) { return x.sid === c.sid; })[0]; if (!s) return;
+      return loadSession(c.lv, s).then(function (ses) { play({ files: ses.ak.files, audio: c.audio }); });
+    }).catch(function () {});
+  }
+  function reviewRun(cards) {
+    var rs = { cards: cards, i: 0, ok: 0, miss: 0, total: cards.length };
+    function show() {
+      stopAudio();
+      if (rs.i >= rs.cards.length) return done();
+      var c = rs.cards[rs.i], m = clear();
+      var top = h('div', 'ex-top'); top.appendChild(h('span', 'ex-tl', 'Card ' + Math.min(rs.i + 1, rs.total) + ' of ' + rs.total)); top.appendChild(h('span', 'ex-tr', c.code)); m.appendChild(top);
+      var bar = h('div', 'ex-bar'); var bi = h('i'); bi.style.width = Math.round(rs.i / rs.cards.length * 100) + '%'; bar.appendChild(bi); m.appendChild(bar);
+      var box = h('div', 'ex-q ex-cardbox');
+      box.appendChild(h('div', 'ex-tag', 'REVIEW \u00b7 You missed this word. Do you remember it?'));
+      var w = h('div', 'ex-word'); w.appendChild(artBadge(c.art)); var de = h('span', 'ex-wde', c.de); de.setAttribute('dir', 'ltr'); w.appendChild(de); box.appendChild(w);
+      if (c.audio) { var pb = h('button', 'ex-play', '\u25b6  Play'); pb.type = 'button'; pb.addEventListener('click', function () { cardAudio(c); }); box.appendChild(pb); }
+      var ans = h('div', 'ex-ans'); ans.hidden = true; var a = h('p', 'ex-prompt', c.ar); a.setAttribute('dir', 'rtl'); ans.appendChild(a); box.appendChild(ans);
+      m.appendChild(box);
+      var showB = h('button', 'ex-btn', 'Show meaning'); showB.type = 'button'; m.appendChild(showB);
+      var row = h('div', 'ex-two'); row.hidden = true;
+      var nextTxt = c.again ? 'back tomorrow' : (c.box === 0 ? 'back in 3 days' : (c.box === 1 ? 'back in 1 week' : 'done, it stuck'));
+      var no = h('button', 'ex-btn ex-btn-o ex-btn-no', 'Missed it'), yes = h('button', 'ex-btn', 'Got it'); no.type = yes.type = 'button';
+      no.appendChild(h('small', '', 'back tomorrow')); yes.appendChild(h('small', '', nextTxt));
+      row.appendChild(no); row.appendChild(yes); m.appendChild(row);
+      showB.addEventListener('click', function () { showB.hidden = true; ans.hidden = false; row.hidden = false; });
+      function grade(ok) {
+        var R = rv(), x = R[c.id]; if (x && !c.again) {
+          if (ok) { x.box += 1; if (x.box >= 3) { x.due = 0; x.stuckAt = Date.now(); } else x.due = dayStart(INT[x.box]); }
+          else { x.box = 0; x.due = dayStart(1); x.miss = (x.miss || 0) + 1; }
+          lsSet(KR, R);
+        }
+        if (!c.again) { if (ok) rs.ok++; else rs.miss++; }
+        if (!ok && !c.again) { var cp = {}; Object.keys(c).forEach(function (k) { cp[k] = c[k]; }); cp.again = 1; rs.cards.push(cp); }
+        rs.i++; show();
+      }
+      no.addEventListener('click', function () { grade(false); }); yes.addEventListener('click', function () { grade(true); });
+    }
+    function done() {
+      var m = clear(), r = reviewStats();
+      m.appendChild(h('h2', 'ex-h ex-c', 'Review done'));
+      m.appendChild(h('p', 'ex-p ex-c', rs.ok + ' remembered \u00b7 ' + rs.miss + ' missed'));
+      var st = h('div', 'ex-stats');
+      [['Due today', r.due.length], ['Learning', r.learn.length], ['Stuck', r.stuck]].forEach(function (x) { var d = h('div', 'ex-stat'); d.appendChild(h('b', '', String(x[1]))); d.appendChild(h('small', '', x[0])); st.appendChild(d); });
+      m.appendChild(st);
+      if (r.next) m.appendChild(h('p', 'ex-p ex-c', 'Next cards ' + relDay(r.next) + '.'));
+      var b = h('a', 'ex-btn', 'Back to Training & Exam'); b.href = 'learning/deutsch/exam/'; m.appendChild(b);
+    }
+    show();
+  }
+
+  /* ---------- mistakes notebook ---------- */
+  function resolveLegacy(n, cb) {
+    var ids = Object.keys(n).filter(function (id) { return n[id].legacy; });
+    if (!ids.length) return cb();
+    var lvs = {}; ids.forEach(function (id) { lvs[n[id].lv] = 1; });
+    Promise.all(Object.keys(lvs).map(function (lv) { return sessionList(lv).then(function (ss) { return levelPool(lv, ss); }); })).then(function (all) {
+      var by = {}; [].concat.apply([], all).forEach(function (q) { by[q.id] = q; });
+      ids.forEach(function (id) { var q = by[id]; if (!q) { delete n[id]; return; } var d = describe(q); n[id].q = d.q; n[id].a = d.a; n[id].ar = d.ar; n[id].code = q.code; n[id].route = q.route; delete n[id].legacy; });
+      lsSet(KN, n); cb();
+    }).catch(function () { cb(); });
+  }
+  function viewNotebook() {
+    stopAudio(); run = null;
+    var m = clear(); backLink(m);
+    m.appendChild(h('h2', 'ex-h', 'Mistakes notebook'));
+    arLine(m, 'كل إجابة غلط من كل التدريبات والامتحانات هنا. لما تجاوبها صح بتتشال.');
+    var body = h('div', ''); m.appendChild(body);
+    var n = nb(), filter = 'all';
+    function paint() {
+      body.textContent = '';
+      n = lsGet(KN, {});
+      var ids = Object.keys(n).sort(function (a, b) { return n[b].t - n[a].t; });
+      if (!ids.length) { body.appendChild(h('p', 'ex-p', 'Nothing here yet. Every wrong answer from Training and the Final Exam lands here.')); return; }
+      var cnt = { all: ids.length, a1: 0, a2: 0, b1: 0 }; ids.forEach(function (id) { cnt[n[id].lv] = (cnt[n[id].lv] || 0) + 1; });
+      var chips = h('div', 'ex-chips'); body.appendChild(chips);
+      [['all', 'All'], ['a1', 'A1'], ['a2', 'A2'], ['b1', 'B1']].forEach(function (f) {
+        if (f[0] !== 'all' && !cnt[f[0]]) return;
+        var b = h('button', 'ex-chip' + (filter === f[0] ? ' on' : ''), f[1] + ' (' + cnt[f[0]] + ')'); b.type = 'button';
+        b.addEventListener('click', function () { filter = f[0]; paint(); }); chips.appendChild(b);
+      });
+      var fl = ids.filter(function (id) { return filter === 'all' || n[id].lv === filter; });
+      var go = h('button', 'ex-btn', 'Redo ' + Math.min(fl.length, 30) + (fl.length > 30 ? ' of ' + fl.length : '') + ' now'); go.type = 'button';
+      var msg = h('p', 'ex-p ex-err'); msg.hidden = true;
+      go.addEventListener('click', function () { redoIds(shuffle(fl).slice(0, 30), go, msg); });
+      body.appendChild(go); body.appendChild(msg);
+      var list = h('div', 'ex-nl'); body.appendChild(list);
+      fl.forEach(function (id) {
+        var x = n[id], r = h('div', 'ex-nr');
+        r.appendChild(h('div', 'ex-nt', (TNAME[x.type] || x.type) + ' \u00b7 ' + (x.code || x.lv.toUpperCase()) + (x.n > 1 ? ' \u00b7 missed ' + x.n + ' times' : '')));
+        var q = h('div', 'ex-nq', x.q || '\u2026'); q.setAttribute('dir', /[\u0600-\u06FF]/.test(x.q) ? 'rtl' : 'ltr'); r.appendChild(q);
+        var a = h('div', 'ex-na', x.a || ''); a.setAttribute('dir', 'ltr'); r.appendChild(a);
+        if (x.ar && x.ar !== x.q) { var ar = h('div', 'ex-nar', x.ar); ar.setAttribute('dir', 'rtl'); r.appendChild(ar); }
+        var act = h('div', 'ex-nact');
+        if (x.route) { var ln = h('a', 'ex-link', 'Open session'); ln.href = x.route; act.appendChild(ln); }
+        var rm = h('button', 'ex-link', 'Remove'); rm.type = 'button';
+        rm.addEventListener('click', function () { if (confirm('Remove this from the notebook?')) { var k = lsGet(KN, {}); delete k[id]; lsSet(KN, k); paint(); } });
+        act.appendChild(rm); r.appendChild(act); list.appendChild(r);
+      });
+    }
+    var body0 = h('p', 'ex-p', 'Loading\u2026'); body.appendChild(body0);
+    resolveLegacy(n, paint);
+  }
+  function redoIds(ids, btn, msg) {
+    var old = btn.textContent; btn.disabled = true; btn.textContent = 'Loading\u2026'; msg.hidden = true;
+    var n = lsGet(KN, {}), lvs = {}; ids.forEach(function (id) { if (n[id]) lvs[n[id].lv] = 1; });
+    Promise.all(Object.keys(lvs).map(function (lv) { return sessionList(lv).then(function (ss) { return levelPool(lv, ss); }); })).then(function (all) {
+      var set = {}; ids.forEach(function (i) { set[i] = 1; });
+      var qs = [].concat.apply([], all).filter(function (q) { return set[q.id]; });
+      if (!qs.length) throw new Error('none');
+      var one = Object.keys(lvs).length === 1 ? Object.keys(lvs)[0] : 'nb';
+      start({ lv: one, mode: 'mist', qs: shuffle(qs) });
+    }).catch(function () { btn.disabled = false; btn.textContent = old; msg.textContent = 'Could not load the questions. Try again.'; msg.hidden = false; });
   }
 
   /* ---------- style ---------- */
@@ -457,11 +673,25 @@
     + 'html:root:root:root .ex-ring{width:132px;height:132px;border-radius:50%;margin:12px auto;display:grid;place-items:center}'
     + 'html:root:root:root .ex-ring span{width:104px;height:104px;border-radius:50%;background:var(--ex-pg);display:grid;place-items:center;font-size:30px;font-weight:800}'
     + 'html:root:root:root .ex-tr2{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ex-bd)}.ex-tr2:last-child{border:0}'
+    + 'html:root:root:root .ex-arl{font-size:15px;line-height:1.6}'
+    + 'html:root:root:root .ex-stats{display:flex;gap:8px;margin:10px 0}html:root:root:root .ex-stat{flex:1;background:var(--ex-cd);border:1px solid var(--ex-bd);border-radius:12px;padding:10px 6px;text-align:center}.ex-stat b{display:block;font-size:26px;color:var(--ex-ac)}.ex-stat small{color:var(--ex-mu);font-size:12px}'
+    + 'html:root:root:root .ex-cardbox{text-align:center;padding:22px 16px}html:root:root:root .ex-word{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}.ex-wde{font-size:30px;font-weight:700}.ex-noart{display:none}'
+    + 'html:root:root:root .ex-ans{margin-top:10px;padding-top:10px;border-top:1px solid var(--ex-bd)}html:root:root:root .ex-ans[hidden],html:root:root:root .ex-two[hidden]{display:none}'
+    + 'html:root:root:root .ex-two{display:flex;gap:10px}html:root:root:root .ex-two .ex-btn{flex:1;margin-top:14px}.ex-btn small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:2px}'
+    + 'html:root:root:root .ex-btn-no{border-color:var(--ex-no);color:var(--ex-no)}'
+    + 'html:root:root:root .ex-de{font-size:17px}html:root:root:root .ex-hl .art{margin-right:8px}'
+    + 'html:root:root:root .ex-nl{margin-top:8px}html:root:root:root .ex-nr{background:var(--ex-cd);border:1px solid var(--ex-bd);border-radius:14px;padding:12px 14px;margin:10px 0}'
+    + 'html:root:root:root .ex-nt{font-size:12px;font-weight:800;color:var(--ex-mu);letter-spacing:.02em}html:root:root:root .ex-nq{font-size:18px;font-weight:600;margin:6px 0 2px;unicode-bidi:plaintext}'
+    + 'html:root:root:root .ex-na{color:var(--ex-ok);font-weight:700;unicode-bidi:plaintext}html:root:root:root .ex-nar{color:var(--ex-mu);margin-top:2px}'
+    + 'html:root:root:root .ex-nact{display:flex;gap:18px;margin-top:2px}html:root:root:root .ex-nact .ex-link{margin-top:0;padding:10px 0;font-size:14px}'
+    + 'html:root:root:root .ex-sline{margin:6px 0 2px;font-weight:700}html:root:root:root .ex-sline:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--ex-mu)}html:root:root:root .ex-s-ok:before{background:var(--ex-ok)}html:root:root:root .ex-s-warn:before{background:var(--ex-no)}'
+    + 'html:root:root:root .ex-sbtn .ex-btn{margin-top:10px}html:root:root:root .ex-sbtn .ex-btn:disabled{opacity:.55}'
     + 'html:root:root:root a.ex-rl{display:block;padding:10px 0;color:var(--ex-ac);font-weight:700;text-decoration:none}';
   var old = document.getElementById('ex-css'); if (old) old.remove();
   var st = document.createElement('style'); st.id = 'ex-css'; st.textContent = css; document.head.appendChild(st);
 
   /* ---------- go ---------- */
   var q = new URLSearchParams(location.search).get('l');
-  if (q === 'final' || LV[q]) viewSetup(q); else viewHub();
+  GS(function (g) { window.__exh = function (e) { if (e.type === 'change' && sy.onHub) viewHub(); }; if (!window.__exsub) { window.__exsub = 1; g.on(function (e) { if (window.__exh) window.__exh(e); }); } });
+  if (q === 'review') viewReview(); else if (q === 'notebook') viewNotebook(); else if (q === 'final' || LV[q]) viewSetup(q); else viewHub();
 })();
