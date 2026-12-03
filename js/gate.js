@@ -65,6 +65,26 @@
     box.appendChild(card); document.body.appendChild(box);
     setTimeout(function () { input.focus(); }, 50);
   }
+  /* Pull first: when signed in to Dropbox sync, the page stays closed (it already is, behind the lock) until the newest saved
+     progress is merged, at most about 2 seconds. Nothing newer, slow, offline or signed out: continue with local data. */
+  function afterPull(fn) {
+    var d = null; try { d = JSON.parse(localStorage.getItem('german-dbx.v1')); } catch (e) {}
+    var hubPage = (location.origin + location.pathname === BASE || location.origin + location.pathname === BASE + 'index.html') || /\/progress\/(index\.html)?$/.test(location.pathname);
+    if (!d || !d.rt || !hubPage) { fn(); return; }
+    var done = false;
+    function go(changed) {
+      if (done) return; done = true;
+      var again = false; try { again = sessionStorage.getItem('german-sync.reload') === '1'; } catch (e) {}
+      if (changed && !again) { try { sessionStorage.setItem('german-sync.reload', '1'); } catch (e) {} location.reload(); return; }
+      try { sessionStorage.removeItem('german-sync.reload'); } catch (e) {}
+      fn();
+    }
+    setTimeout(function () { go(false); }, 2300);
+    var s = document.createElement('script'); s.src = BASE + 'js/sync.js';
+    s.onload = function () { if (window.GermanSync) window.GermanSync.firstPull(2000).then(go, function () { go(false); }); else go(false); };
+    s.onerror = function () { go(false); };
+    document.head.appendChild(s);
+  }
   function start() {
     var unlocked = false; try { unlocked = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
     var persisted = readPersistent();
@@ -73,10 +93,10 @@
        A changed code (or unreachable policy) keeps the gate closed. */
     if (persisted) {
       fetch(BASE + 'data/gate.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-        if (d && persisted === d.hash) { gateData = d; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} root.classList.remove('locked'); addLockButton(); }
+        if (d && persisted === d.hash) { gateData = d; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} afterPull(function () { root.classList.remove('locked'); addLockButton(); }); }
         else { clearPersistent(); if (!d) { showGate(); } else { gateData = d; showGate(); } }
       }).catch(function () { showGate(); });
-    } else if (unlocked) { root.classList.remove('locked'); addLockButton(); } else showGate();
+    } else if (unlocked) { afterPull(function () { root.classList.remove('locked'); addLockButton(); }); } else showGate();
     if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register(BASE + 'sw.js', { updateViaCache: 'none' }).then(function (r) { return r.update(); }).catch(function () {}); } catch (e) {} }
     if (!persisted) { fetch(BASE + 'data/gate.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { gateData = d; }).catch(function () {}); }
   }
