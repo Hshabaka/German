@@ -45,3 +45,12 @@ html.look2 .hd-t b{font-size:16px}
 html.look2 .hd-t small{color:var(--mu);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.look2 .hd-nl{color:var(--tx)!important}
 @media(min-width:900px){html.look2 .hd{grid-template-columns:repeat(3,1fr)}html.look2[data-pg=home] #app main.lx{max-width:1100px!important}html.look2 .hd{padding:0}}
+/* Learning level grid (desktop): 3 columns, flat cards, short thumbnails */
+@media(min-width:900px){
+  html.look2.sn-lay-tiles div.lx,html.look2.sn-lay-cards div.lx{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:1300px!important;gap:14px!important;padding:14px 18px}
+  html.look2.sn-lay-tiles div.lx>a,html.look2.sn-lay-cards div.lx>a{background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:14px!important;box-shadow:none!important;padding:0 0 10px!important;overflow:hidden;gap:8px!important;align-items:stretch!important;text-align:left!important}
+  html.look2.sn-lay-tiles div.lx>a.sn-hasimg>span:first-child img{aspect-ratio:16/6!important;border-radius:0!important}
+  html.look2.sn-lay-tiles div.lx>a>span:nth-child(2){padding:0 14px;font-size:15px;color:var(--tx)!important;-webkit-line-clamp:2}
+  html.look2.sn-lay-tiles div.lx>a>span:first-child{color:#fff}
+}
+@media(min-width:900px){html.look2.sn-lay-tiles div.lx>a.sn-hasimg>span:first-child{align-items:flex-start!important;gap:6px!important}html.look2.sn-lay-tiles div.lx>a.sn-hasimg>span:first-child .sn-code{padding:0 14px;color:var(--mu)!important;font-size:12px;order:2}html.look2 #app div.lx{margin-left:auto;margin-right:auto}}
