@@ -4,12 +4,15 @@
   var ROOT = new URL('./', document.baseURI).pathname;
   /* Look switch: new look (css/theme2.css) is on by default. ?look=classic turns it off on this device, ?look=new turns it back on. */
   try {
-    var LK = 'german-site.look', qs = location.search;
+    var LK = 'german-site.look2', qs = location.search;
+    try { localStorage.removeItem('german-site.look'); } catch (e0) {}
     if (/[?&]look=classic/.test(qs)) localStorage.setItem(LK, 'classic'); else if (/[?&]look=new/.test(qs)) localStorage.removeItem(LK);
     if (localStorage.getItem(LK) !== 'classic') {
       var de = document.documentElement, rp = location.pathname.indexOf(ROOT) === 0 ? location.pathname.slice(ROOT.length) : location.pathname;
       de.classList.add('look2'); de.setAttribute('data-pg', /^notes/.test(rp) ? 'notes' : /^training/.test(rp) ? 'training' : /^(learning|a1|a2|b1|lessons|materials)/.test(rp) ? 'learning' : /^progress/.test(rp) ? 'progress' : (rp === '' || /^(index|home)\.html$/.test(rp)) ? 'home' : 'other');
       var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = ROOT + 'css/theme2.css'; lk.id = 'sn-v9'; document.head.appendChild(lk);
+      if (/^learning\/|^a1\/|^a2\/|^b1\//.test(rp)) { try { localStorage.setItem('german-site.last', rp.replace(/[?#].*$/, '')); } catch (e2) {} }
+      if (de.getAttribute('data-pg') === 'home') { var hs = document.createElement('script'); hs.src = ROOT + 'js/home2.js'; document.head.appendChild(hs); }
     }
   } catch (e) {}
   var IC = { home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', learning: '<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/>', health: '<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>', notes: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', minus: '<path d="M5 12h14"/>', plus: '<path d="M12 5v14M5 12h14"/>', refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', download: '<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>', layout: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>' };
@@ -45,6 +48,7 @@
   sset.appendChild(sb('szp', 'plus', 'Bigger', function () { zoomTo(Math.min(150, zoomNow() + 5)); }));
   var bDl = document.createElement('a'); bDl.className = 'sg'; bDl.id = 'sdl'; bDl.href = 'downloads/'; bDl.setAttribute('aria-label', 'Download Manager'); bDl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC.download + '</svg>';
   sset.appendChild(bRef); sset.appendChild(bLock); sset.appendChild(bDl); sset.appendChild(bLay);
+  var bLk = document.createElement('button'); bLk.className = 'sg'; bLk.id = 'slook'; bLk.type = 'button'; bLk.setAttribute('aria-label', 'Classic look'); bLk.style.cssText = 'font:700 11px system-ui,sans-serif;width:auto;padding:0 8px'; bLk.textContent = 'Classic'; bLk.addEventListener('click', function () { try { localStorage.setItem('german-site.look2', 'classic'); } catch (e) {} location.reload(); }); sset.appendChild(bLk);
   function setPaint() { zv.textContent = String(zoomNow()); bRef.style.display = bLock.style.display = document.getElementById('lock-btn') ? '' : 'none'; var s = S(); bLay.style.display = s && s.isBrowse() ? '' : 'none'; }
   gear.addEventListener('click', function () { SET_ON = !SET_ON; bar.classList.toggle('seton', SET_ON); gear.setAttribute('aria-pressed', SET_ON ? 'true' : 'false'); setPaint(); });
   setInterval(function () { if (SET_ON) setPaint(); }, 700);
