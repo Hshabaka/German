@@ -68,7 +68,7 @@
     }
     window.__decor = decor;
     var pre = null;
-    function unhide() { if (pre && pre.parentNode) pre.parentNode.removeChild(pre); pre = null; if (wide()) de.classList.add('look2-ok'); }
+    function unhide() { if (pre && pre.parentNode) pre.parentNode.removeChild(pre); pre = null; de.classList.add('sn-rdy'); if (wide()) de.classList.add('look2-ok'); }
     function apply() {
       try {
         var r = rpath();
