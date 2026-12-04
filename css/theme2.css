@@ -11,12 +11,8 @@ html.look2 .hdr .ht{font-size:15px;font-weight:600;color:var(--tx)}
 html.look2 .hdr .hb{color:var(--tx)}
 html.look2 .hdr .hb:hover,html.look2 .hdr .hb:focus-visible{background:var(--bt)}
 html.look2 .hdr .hr .hb,html.look2 .hdr .hr button{min-width:34px;height:34px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--tx)}
-/* floating bottom bar on phone and tablet */
-html.look2 #sbar{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));height:52px;padding:5px;transform:translateX(-50%);gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:none;z-index:70;justify-content:center}
-html.look2 #sbar a,html.look2 #sbar .sg{flex:1;min-width:0;min-height:42px;height:42px;border-radius:10px;font-size:10px;color:var(--mu)}
-html.look2 #sbar a svg,html.look2 #sbar .sg svg{width:17px;height:17px}
+html.look2 #sbar a,html.look2 #sbar .sg{min-width:0;color:var(--mu)}
 html.look2 #sbar a[aria-current],html.look2 #sbar.seton #sgear{background:var(--acs);color:var(--ac)}
-html.look2:root body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(min-width:900px){
   html.look2:root body{padding-left:var(--rail);padding-bottom:0}
   html.look2 #sbar{left:0;top:0;bottom:0;right:auto;transform:none;width:var(--rail);height:auto;border:0;border-right:1px solid var(--bd);border-radius:0;background:var(--side);flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:58px 0 12px}
@@ -73,7 +69,6 @@ html.look2 .hd-t small{color:var(--mu);font-size:13px}
 html.look2 .pb2{display:block;height:6px;border-radius:4px;background:var(--bt);overflow:hidden;margin:4px 14px 0}
 html.look2 .pb2 i{display:block;height:100%;background:var(--ac)}
 html.look2 .pb-big{height:8px;margin:2px 0 0}
-@media(max-width:899px){html.look2 .hd-crow{flex-direction:column;align-items:stretch}html.look2 .hd-th{flex:none;max-width:none;width:100%}html.look2 .hd-big{font-size:19px}}
 @media(min-width:900px){html.look2 .hd{grid-template-columns:1fr 1fr 1fr;padding:0}html.look2 .hd-cont{grid-column:1/3}html.look2 .hd-rev{grid-column:3}html.look2 .hd-work{grid-column:1}html.look2 .hd-notes{grid-column:2/4}html.look2 .hd-tiles{display:grid}}
 /* Learning lessons: Tiles, List and Cards keep the site's own layouts (no forced grid) */
 html.look2 #app div.lx{margin-left:auto;margin-right:auto}
@@ -82,7 +77,6 @@ html.look2 .hd-nt b{text-align:left}
 html.look2 .hd-t small{display:block!important;visibility:visible!important}
 html.look2 .hd-tile .hd-t{text-align:left}
 html.look2 .hd-note{justify-content:flex-start}
-@media(max-width:899px){html.look2 .hd{padding-bottom:96px}html.look2 .hd-th{aspect-ratio:16/8}}
 html.look2 .hd b,html.look2 .hd small{text-align:left!important;width:100%;display:block}
 html.look2 .hd-nt,html.look2 .hd-t{align-items:flex-start!important;flex:1}
 html.look2 .hd-note{text-align:left!important}
