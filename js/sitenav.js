@@ -412,7 +412,9 @@
     rg.appendChild(ub); setTimeout(function () { if (window.GermanSync && window.GermanSync.paint) window.GermanSync.paint(); }, 0);
     rg.insertBefore(npEq(), rg.firstChild);
     rg.appendChild(bellBtn());
-    rg.appendChild(menuBtn);
+    var ur = el('button', 'hb hb-u hb-usr'); ur.type = 'button'; ur.setAttribute('aria-label', 'User'); ur.title = 'User'; ur.appendChild(icon('guser'));
+    ur.addEventListener('click', function (e) { e.stopPropagation(); var base = location.href.replace(/(\/Jarvis\/).*$/, '$1'); if (/^https?:\/\/[^/]+\/Jarvis\/(index\.html)?(#.*)?$/.test(location.href)) { location.hash = '#user'; setOpen(false); } else location.href = base + '#user'; });
+    rg.appendChild(ur);
     syncGate(); syncLesson();
   }
   function rtl0() { return L === 'ar'; }
