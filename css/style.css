@@ -44,6 +44,9 @@ body {
 }
 
 #app { padding: 0 0 92px; zoom: .8; }
+/* Hub pages: stay invisible until sitenav.js has built the header, bar and layout (one paint, no jump). Shows by itself after 2.5s if the script never runs. */
+body:not(.has-sn)>#app>main.lx,body:not(.has-sn)>#app>main.tx{visibility:hidden;animation:sn-show 0s linear 2.5s forwards}
+@keyframes sn-show{to{visibility:visible}}
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 
