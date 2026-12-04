@@ -22,7 +22,7 @@
             lk.onload = unhide; lk.onerror = unhide; document.head.appendChild(lk);
           } else if (pre) { unhide(); }
           if (/^learning\/|^a1\/|^a2\/|^b1\//.test(r)) localStorage.setItem('german-site.last', r.replace(/[?#].*$/, ''));
-          if (pg !== 'home') addJs('prog2.js');
+          if (pg !== 'home') { addJs('prog2.js'); if (window.__prog2) window.__prog2(); }
           if (pg === 'home') { addJs('home2.js'); if (window.__home2) window.__home2(); }
         } else {
           if (de.classList.contains('look2')) de.classList.remove('look2');
