@@ -170,6 +170,8 @@
           }
         }
       } catch (e) {}
+      /* Apply the user's zoom to the fetched page BEFORE it is inserted, so it never paints at 100% first. */
+      try { var zS = window.__snSet && window.__snSet.getZoom && window.__snSet.getZoom(), zA = doc.getElementById('app'); if (zA && zS) zA.style.zoom = String(zS); } catch (e) {}
       var key = fu.pathname, st = R.stash[key], np = window.__np;
       var useStash = !!(st && np && np.cur && st.els.some(function (e) { return e.el === np.cur; }) && scripts.some(function (s) { return /js\/playlist\.js/.test(s.getAttribute('src') || ''); }));
       return swapHead(doc, fu).then(function () {
@@ -756,7 +758,7 @@
   var TK = 'german-site.theme', ZK = 'german-site.zoom';
   function getTheme() { try { if (localStorage.getItem(TK + '.v') !== '2') { localStorage.removeItem(TK); localStorage.setItem(TK + '.v', '2'); } return localStorage.getItem(TK) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
   function getZoom() { try { if (localStorage.getItem(ZK + '.v') !== '2') { localStorage.removeItem(ZK); localStorage.setItem(ZK + '.v', '2'); } var z = parseFloat(localStorage.getItem(ZK)); return z >= 0.6 ? Math.min(z, 1.5) : 0.8; } catch (e) { return 0.8; } }
-  function applyView() { document.documentElement.classList.toggle('sn-dark', getTheme() === 'dark'); ['list', 'cards', 'tiles'].forEach(function (m) { document.documentElement.classList.toggle('sn-lay-' + m, layMode() === m); }); var tcm = document.querySelector('meta[name=theme-color]'); if (!tcm) { tcm = document.createElement('meta'); tcm.name = 'theme-color'; document.head.appendChild(tcm); } tcm.content = getTheme() === 'dark' ? '#2a2b2e' : '#f3f3f1'; var cm = document.querySelector('meta[name=color-scheme]'); if (cm) cm.content = getTheme() === 'dark' ? 'dark' : 'light dark'; var app = document.getElementById('app'); if (app) app.style.zoom = getZoom() === 1 ? '' : String(getZoom()); }
+  function applyView() { document.documentElement.classList.toggle('sn-dark', getTheme() === 'dark'); ['list', 'cards', 'tiles'].forEach(function (m) { document.documentElement.classList.toggle('sn-lay-' + m, layMode() === m); }); var tcm = document.querySelector('meta[name=theme-color]'); if (!tcm) { tcm = document.createElement('meta'); tcm.name = 'theme-color'; document.head.appendChild(tcm); } tcm.content = getTheme() === 'dark' ? '#2a2b2e' : '#f3f3f1'; var cm = document.querySelector('meta[name=color-scheme]'); if (cm) cm.content = getTheme() === 'dark' ? 'dark' : 'light dark'; var app = document.getElementById('app'); if (app) app.style.zoom = String(getZoom()); }
   var LAYK = 'german-site.layout';
   function isBrowse() { return /^(home|learning|deutsch|list)$/.test(PG.kind) || (PG.kind === 'training' && /\/training\/(index\.html)?$/.test(location.pathname)); }
   function layMode() { var v = null; try { v = localStorage.getItem(LAYK); } catch (e) {} if (v === 'list' || v === 'cards' || v === 'tiles') return v; return PG.kind === 'list' ? 'cards' : 'tiles'; }
