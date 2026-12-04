@@ -1,0 +1,38 @@
+/* Jarvis theme v2 (desktop rail + top bar, phone floating bar). Loaded only when html.look2 is set by js/tabbar.js.
+   Classic look: add ?look=classic to any page URL (or use the Classic look button in Settings). Back to new: ?look=new */
+html.look2:root{--bg:#f5f5f3;--card:#fff;--side:#faf9f7;--bd:#e4e2dc;--bt:#eceae5;--tx:#1b2330;--mu:#6b7280;--ac:#0f766e;--acs:#e3f0ee;--rd:#dc2626;--rds:#fde8e8;
+  --ink:var(--tx);--ink-2:var(--mu);--ink-3:var(--mu);--hairline:var(--bd);--paper:var(--card);--sand-1:var(--bg);--sand-2:var(--bt);--teal:var(--ac);--teal-soft:var(--acs);--red:var(--rd);
+  --shadow:0 8px 28px rgba(0,0,0,.14);--shadow-sm:none;--rail:84px;--top:52px}
+html.look2.sn-dark:root{--bg:#1e2124;--card:#282c30;--side:#23272a;--bd:#3a3f44;--bt:#31363a;--tx:#e8eaed;--mu:#9aa1a9;--ac:#2dd4bf;--acs:rgba(45,212,191,.14);--rd:#f87171;--rds:rgba(248,113,113,.16);
+  --ink:var(--tx);--ink-2:var(--mu);--ink-3:var(--mu);--hairline:var(--bd);--paper:var(--card);--sand-1:var(--bg);--sand-2:var(--bt);--teal:var(--ac);--teal-soft:var(--acs);--red:var(--rd);--shadow:0 8px 28px rgba(0,0,0,.4)}
+html.look2:root body,html.look2:root body.has-sn,html.look2.sn-dark:root body,html.look2.sn-dark:root body.has-sn{background:var(--bg)!important;color:var(--tx);font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:15px}
+html.look2 .hdr{background:var(--bg);color:var(--tx);border-bottom:1px solid var(--bd);box-shadow:none;height:var(--top);padding:0 14px}
+html.look2 .hdr .ht{font-size:15px;font-weight:600;color:var(--tx)}
+html.look2 .hdr .hb{color:var(--tx)}
+html.look2 .hdr .hb:hover,html.look2 .hdr .hb:focus-visible{background:var(--bt)}
+html.look2 .hdr .hr .hb,html.look2 .hdr .hr button{min-width:34px;height:34px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--tx)}
+/* floating bottom bar on phone and tablet */
+html.look2 #sbar{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));height:52px;padding:5px;transform:translateX(-50%);gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:none;z-index:70;justify-content:center}
+html.look2 #sbar a,html.look2 #sbar .sg{flex:1;min-width:0;min-height:42px;height:42px;border-radius:10px;font-size:10px;color:var(--mu)}
+html.look2 #sbar a svg,html.look2 #sbar .sg svg{width:17px;height:17px}
+html.look2 #sbar a[aria-current],html.look2 #sbar.seton #sgear{background:var(--acs);color:var(--ac)}
+html.look2:root body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(min-width:900px){
+  html.look2:root body{padding-left:var(--rail);padding-bottom:0}
+  html.look2 #sbar{left:0;top:0;bottom:0;right:auto;transform:none;width:var(--rail);height:auto;border:0;border-right:1px solid var(--bd);border-radius:0;background:var(--side);flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:58px 0 12px}
+  html.look2 #sbar::before{content:"Jarvis";position:absolute;top:16px;left:0;right:0;text-align:center;color:var(--ac);font:700 15px "Segoe UI",Roboto,Arial,sans-serif}
+  html.look2 #sbar a,html.look2 #sbar .sg{flex:none;width:64px;height:54px;border-radius:12px;font-size:10.5px;gap:3px}
+  html.look2 #sbar a svg,html.look2 #sbar .sg svg{width:20px;height:20px}
+  html.look2 #sbar #sgear{margin-top:0}
+  html.look2 #sbar #sset{flex:none;flex-direction:column;gap:6px;justify-content:flex-start}
+  html.look2 #sbar.seton #sset{display:flex}
+  html.look2 .hdr{padding:0 24px}
+  html.look2 .hdr .hl:empty::before{content:"Home";font-size:15px;font-weight:600;padding:0 6px}
+  html.look2[data-pg=notes] .hdr .hl:empty::before{content:""}
+  html.look2 .nt-top{margin-top:-48px}
+}
+html.look2 ::-webkit-scrollbar{width:0;height:0}
+html.look2{scrollbar-width:none}
+html.look2 .hdr .hb-th{width:34px;min-width:34px;padding:0}
+html.look2 .hdr .hb-th .sw-k{display:none}
+html.look2 .hdr .hl .hb,html.look2 .hdr .hl .ht{border:0;background:transparent;box-shadow:none}
