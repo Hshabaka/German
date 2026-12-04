@@ -84,7 +84,6 @@
           if (ub && !ub.__l2) { ub.__l2 = 1; ub.addEventListener('click', function (e) { if (!wide()) return; var b = [].slice.call(document.querySelectorAll('#sbar button')).filter(function (x) { return /Settings/.test(x.textContent); })[0]; if (b) { e.stopImmediatePropagation(); e.preventDefault(); b.click(); } }, true); }
           decor(document, r);
           if (pg !== 'home') { addJs('prog2.js'); if (window.__prog2) window.__prog2(); }
-          if (pg === 'home') { addJs('home2.js'); if (window.__home2) window.__home2(); }
         } else {
           if (de.classList.contains('look2')) de.classList.remove('look2');
           if (de.hasAttribute('data-pg')) de.removeAttribute('data-pg');
