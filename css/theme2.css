@@ -67,3 +67,13 @@ html.look2 #sp2 a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orie
   html.look2 body #app>main.lx>a:hover{border-color:var(--teal)}
   html.look2 body #app>div.lx{box-sizing:border-box;max-width:none!important;margin:0!important;padding:16px 18px 24px;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important}
 }
+
+/* Health (Exercise Library), desktop. Fill the whole area. */
+@media(min-width:900px){
+  html.look2 body main.tx:has(>.lib-list){box-sizing:border-box;max-width:none!important;margin:0!important;padding:16px 18px 20px}
+  html.look2 body main.tx>.lib-list{grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-auto-rows:auto;gap:14px}
+  html.look2 body main.tx>.lib-list>.lib-muscle{height:max(190px,calc((100vh - 305px)/2/var(--zm,1)));min-width:0;aspect-ratio:auto!important;border-radius:16px;overflow:hidden}
+  html.look2 body main.tx>.lib-list>.lib-muscle .lib-mmap{height:62%!important;width:auto!important}
+  html.look2 body main.tx>.lib-list>.lib-muscle .lib-mtext b{font-size:16px}
+  html.look2 body main.tx>.lib-list .lib-sec{grid-column:1/-1}
+}
