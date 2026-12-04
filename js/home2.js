@@ -82,7 +82,7 @@
     function tile(href, p, t, s) { var a = link(href, 'hd-tile', ''); a.appendChild(ic(p)); var b = el('span', 'hd-t'); b.appendChild(el('b', '', t)); b.appendChild(el('small', '', s)); a.appendChild(b); return a; }
     function build() {
       if (!de.classList.contains('look2') || de.getAttribute('data-pg') !== 'home') return;
-      var main = document.querySelector('#app main.lx'); if (!main || main.getAttribute('data-hd')) return;
+      var main = document.querySelector('#app main.lx'); if (!main || main.getAttribute('data-hd')) { if (main && main.getAttribute('data-hd')) de.classList.add('h2r'); return; }
       main.setAttribute('data-hd', '1');
       var w = el('div', 'hd');
       w.appendChild(cont()); w.appendChild(review()); w.appendChild(work()); w.appendChild(notes());
@@ -92,6 +92,7 @@
       tl.appendChild(tile('notes/', P_NOTE, 'Notes', 'Folders, tasks, graph'));
       w.appendChild(tl);
       main.parentNode.insertBefore(w, main);
+      de.classList.add('h2r');
     }
     window.__home2 = build;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
