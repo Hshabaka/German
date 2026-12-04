@@ -490,3 +490,9 @@ html.sn-dark .tab[aria-selected="true"] .tab-count{background:rgba(94,234,212,.2
 .tap-play:active { transform: scale(0.99); }
 .tap-play:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .tap-play[data-state="playing"] { box-shadow: 0 0 0 2px var(--teal); }
+
+/* Desktop: keep the page hidden until the desktop theme is ready, so the old layout never shows. Phone is not affected. */
+@media (min-width: 900px) {
+  html:not(.look2-ok) body { visibility: hidden; animation: lkshow 0s 1.5s forwards; }
+}
+@keyframes lkshow { to { visibility: visible; } }
