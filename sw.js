@@ -1,4 +1,5 @@
-/* App-shell cache. Install only precaches the small shell. Pages and code stay network-first
+/* App-shell cache. Install precaches the small shell, then a background pass downloads every page and code file listed in
+   data/offline-manifest.json (no audio, no video) so the site opens offline. Pages and code stay network-first
    (so a publish shows up on the next visit). Heavy static files (audio bundles,
    thumbs, icons, materials) are cache-first and filled on first use. */
 const CACHE = 'german-site-live100';
@@ -15,15 +16,82 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (/(video-urls|gate)\.json$/.test(url.pathname)) return;
+  if (/video-urls\.json$/.test(url.pathname)) return;
   if (/\/audio\/a1\//.test(url.pathname) || e.request.headers.has('range')) return;
+  if (e.request.mode === 'navigate' && Date.now() - lastRun > 6 * 3600 * 1000) { e.waitUntil(precache()); }
   const cacheFirst = HEAVY.test(url.pathname);
-  const put = (res) => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return res; };
+  const key = /gate\.json$/.test(url.pathname) ? url.origin + url.pathname : e.request;
+  const put = (res) => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); } return res; };
   e.respondWith(cacheFirst
     ? caches.match(e.request).then((hit) => hit || fetch(e.request).then(put))
-    : fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(put).catch(() => caches.match(e.request).then((hit) => hit || caches.match(e.request, { ignoreSearch: true })))
+    : fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(put).catch(() => caches.match(e.request).then((hit) => hit || caches.match(e.request, { ignoreSearch: true })).then((hit) => hit || altKey(url)))
   );
 });
+
+/* ---- Offline download of pages and code (no audio, no video) ---- */
+const MEDIA = /\.(mp4|m4a|wav|mp3|webm|ogg|mov)(\?|$)|\/(audio\/|data\/la\/|data\/training-media\/|js\/audio-)/;
+const STATE_KEY = new Request('https://offline.invalid/state');
+let lastRun = 0, running = false;
+function altKey(url) {
+  let p = url.pathname, alt = null;
+  if (/\/index\.html$/.test(p)) alt = url.origin + p.replace(/index\.html$/, '');
+  else if (/\/$/.test(p)) alt = url.origin + p + 'index.html';
+  return alt ? caches.match(alt, { ignoreSearch: true }) : undefined;
+}
+async function precache() {
+  if (running) return; running = true; lastRun = Date.now();
+  try {
+    const sd = self.navigator && self.navigator.connection && self.navigator.connection.saveData; if (sd) return;
+    const scope = self.registration.scope;
+    const mr = await fetch(scope + 'data/offline-manifest.json', { cache: 'no-cache' });
+    if (!mr.ok) return;
+    const man = await mr.json();
+    const c = await caches.open(CACHE);
+    let state = {}; try { const sr = await c.match(STATE_KEY); if (sr) state = await sr.json(); } catch (x) {}
+    const known = new Set(man.files.map((f) => f[0]));
+    const queue = [];
+    for (const f of man.files) {
+      const p = f[0]; if (MEDIA.test(p)) continue;
+      if (state[p] === f[1] && await c.match(scope + p)) continue;
+      queue.push(f);
+    }
+    let fails = 0, done = 0;
+    const save = () => c.put(STATE_KEY, new Response(JSON.stringify(state)));
+    async function one(f) {
+      const p = f[0], u = scope + p;
+      try {
+        const r = await fetch(u, { cache: 'no-cache', credentials: 'same-origin' });
+        if (!r.ok) { if (++done % 30 === 0) await save(); return; }
+        await c.put(u, r.clone());
+        if (/\/$/.test(p)) await c.put(u + 'index.html', r.clone());
+        state[p] = f[1]; fails = 0;
+      } catch (x) { fails++; }
+      if (++done % 30 === 0) await save();
+    }
+    let i = 0;
+    await Promise.all([0, 1, 2, 3].map(async () => { while (i < queue.length && fails < 6) { await one(queue[i++]); } }));
+    await save();
+    if (fails >= 6) { lastRun = 0; return; }
+    /* New pages that are linked from the main pages but not yet in the list: fetch them too (one level, capped). */
+    const seeds = ['index.html', 'learning/', 'training/', 'notes/', 'progress/', 'a1/', 'a2/', 'b1/'];
+    const extra = new Set();
+    for (const sp of seeds) {
+      const hit = await c.match(scope + sp) || await c.match(scope + sp + 'index.html');
+      if (!hit) continue;
+      const txt = await hit.text();
+      for (const m of txt.matchAll(/href="([^"#?]+)"/g)) {
+        let u; try { u = new URL(m[1], scope + sp); } catch (x) { continue; }
+        if (u.origin !== location.origin || u.href.indexOf(scope) !== 0) continue;
+        const rel = u.href.slice(scope.length);
+        if (!rel || MEDIA.test(rel) || known.has(rel) || !(/\/$/.test(rel) || /\.html$/.test(rel))) continue;
+        extra.add(rel);
+      }
+    }
+    let n = 0;
+    for (const rel of extra) { if (n++ >= 150) break; if (await c.match(scope + rel)) continue; try { const r = await fetch(scope + rel, { cache: 'no-cache', credentials: 'same-origin' }); if (r.ok) { await c.put(scope + rel, r.clone()); if (/\/$/.test(rel)) await c.put(scope + rel + 'index.html', r.clone()); } } catch (x) {} }
+  } catch (x) { lastRun = 0; } finally { running = false; }
+}
+self.addEventListener('install', () => { setTimeout(() => { precache(); }, 3000); });
 
 /* Progress sync helper: pages whose security policy blocks Dropbox ask this worker to make the call. Only the two Dropbox API
    hosts are allowed, POST only. The page keeps the tokens and all the data; the worker stores nothing. */
