@@ -28,19 +28,44 @@
     u.setAttribute('style', 'position:fixed;top:52px;left:10px;z-index:50;border:1px solid rgba(28,25,23,.35);border-radius:999px;padding:7px 14px;background:rgba(255,253,251,.92);color:#1c1917;font-size:13px;cursor:pointer');
     u.addEventListener('click', refreshSite); document.body.appendChild(u);
   }
-  /* Clears only this site's cached files (service worker + Cache Storage + HTTP cache copies), then reloads.
-     Progress and settings (localStorage) and the unlock state (sessionStorage) are not touched. */
+  /* Refresh: needs internet. Builds the new copy of every page and code file first, writing over the old ones one by one,
+     so the saved pages are never emptied. Saved audio and video are not touched. Progress shows on screen. */
   function refreshSite() {
-    var u = document.getElementById('upd-btn'); if (u) { u.disabled = true; u.textContent = 'Refreshing…'; }
-    var urls = [location.href];
-    Array.prototype.forEach.call(document.querySelectorAll('script[src],link[rel=stylesheet][href]'), function (n) { urls.push(n.src || n.href); });
-    ['data/registry.json', 'data/audio.json', 'sw.js'].forEach(function (f) { urls.push(BASE + f); });
-    var done = function () { var q = location.search.replace(/[?&]_r=\d+/, ''); location.replace(location.pathname + (q ? q + '&' : '?') + '_r=' + Date.now() + location.hash); };
-    var regs = navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }) : Promise.resolve();
-    var cs = window.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== 'german-media-v1'; }).map(function (x) { return caches.delete(x); })); }) : Promise.resolve();
-    Promise.all([regs, cs]).catch(function () {}).then(function () {
-      return Promise.all(urls.map(function (x) { return fetch(x, { cache: 'reload' }).catch(function () {}); }));
-    }).then(done, done);
+    var u = document.getElementById('upd-btn');
+    var msg = document.getElementById('rf-msg');
+    if (!msg) { msg = document.createElement('div'); msg.id = 'rf-msg'; msg.setAttribute('role', 'status'); msg.setAttribute('style', 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100000;max-width:90vw;padding:10px 16px;border-radius:12px;background:#0b625b;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.3);display:none'); document.body.appendChild(msg); }
+    var say = function (t, ms) { msg.textContent = t; msg.style.display = 'block'; if (ms) setTimeout(function () { msg.style.display = 'none'; }, ms); };
+    if (window.__refreshing) return;
+    if (navigator.onLine === false || !window.caches || !window.fetch) { say('Needs internet. Nothing was changed.', 4000); return; }
+    window.__refreshing = 1;
+    if (u) { u.disabled = true; u.textContent = 'Saving…'; }
+    var finish = function () { window.__refreshing = 0; if (u) { u.disabled = false; u.textContent = 'Refresh ↻'; } };
+    var MEDIA = /\.(mp4|m4a|wav|mp3|webm|ogg|mov)(\?|$)|\/(audio\/|data\/la\/|data\/training-media\/|js\/audio-)/;
+    var abs = function (p) { return new URL(BASE + p, location.href).href; };
+    say('Saving pages... wait until it finishes');
+    fetch(BASE + 'data/offline-manifest.json', { cache: 'reload' }).then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); }).then(function (man) {
+      var files = man.files.map(function (f) { return f[0]; }).filter(function (p) { return !MEDIA.test(p); });
+      files.push('sw.js');
+      return caches.open('german-site-live100').then(function (c) {
+        var i = 0, done = 0, fails = 0, total = files.length;
+        var one = function (p) {
+          return fetch(abs(p), { cache: 'reload', credentials: 'same-origin' }).then(function (r) {
+            if (!r.ok) { fails++; return; }
+            var pr = [c.put(abs(p), r.clone())];
+            if (/\/$/.test(p)) pr.push(c.put(abs(p) + 'index.html', r.clone()));
+            return Promise.all(pr);
+          }).catch(function () { fails++; }).then(function () { done++; say('Saving pages... ' + done + ' of ' + total + '. Wait until it finishes.'); });
+        };
+        var worker = function () { if (i >= total || fails > Math.max(10, total * 0.05)) return Promise.resolve(); return one(files[i++]).then(worker); };
+        return Promise.all([worker(), worker(), worker(), worker()]).then(function () {
+          if (fails > Math.max(10, total * 0.05)) { say('Not finished. Old pages are still saved. Try again with internet.', 6000); finish(); return; }
+          return (navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(function (g) { return g && g.update(); }) : Promise.resolve()).catch(function () {}).then(function () {
+            say('Done. Reloading...');
+            var q = location.search.replace(/[?&]_r=\d+/, ''); location.replace(location.pathname + (q ? q + '&' : '?') + '_r=' + Date.now() + location.hash);
+          });
+        });
+      });
+    }).catch(function () { say('Needs internet. Nothing was changed.', 4000); finish(); });
   }
   function showGate() {
     root.classList.add('locked');
