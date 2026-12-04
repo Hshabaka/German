@@ -42,7 +42,20 @@
       w.appendChild(grp([['Lessons', 'learning/deutsch/' + L + '/', true], ['PDF', L + '/files/', false], ['Training', 'training/', false]]));
       lx.parentNode.insertBefore(w, lx);
     }
-    window.__prog2 = function () { record(); bars(); seg(); };
+    function hseg() {
+      var old = document.getElementById('hg2'); var r = rpath().replace(/[?#].*$/, '');
+      var m = /^training\/(program\/)?$/.exec(r);
+      if (!de.classList.contains('look2') || !m) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+      var app = document.getElementById('app'); if (!app) return; var first = app.firstElementChild; if (!first || first.id === 'hg2') return;
+      var prog = !!m[1];
+      if (old && old.getAttribute('data-p') === (prog ? '1' : '0') && old.parentNode === app) return;
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var w = document.createElement('div'); w.id = 'hg2'; w.className = 'sg2'; w.setAttribute('data-p', prog ? '1' : '0');
+      var g = document.createElement('div'); g.className = 'sg2g';
+      [['Library', 'training/', !prog], ['Program', 'training/program/', prog]].forEach(function (x) { var a = document.createElement('a'); a.href = ROOTP + x[1]; a.textContent = x[0]; if (x[2]) a.className = 'on'; g.appendChild(a); });
+      w.appendChild(g); app.insertBefore(w, first);
+    }
+    window.__prog2 = function () { record(); bars(); seg(); hseg(); };
     window.__prog2();
     setTimeout(window.__prog2, 1200);
   } catch (e) {}
