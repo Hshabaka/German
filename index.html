@@ -7,14 +7,24 @@
 <title>Jarvis: الرئيسية</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/lessons.css">
+<link rel="stylesheet" href="css/home.css" id="sn-v9">
 <meta name="theme-color" content="#0f172a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white'%3EDe%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<div id="app"><main class="lx" style="max-width:720px;margin:0 auto;padding:12px"><a href="learning/" style="display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 16px;margin:10px 0;border:1px solid #cbd5e1;border-radius:14px;color:inherit;text-decoration:none"><strong style="font-size:22px;min-width:84px">📚</strong><span style="flex:1"><b data-en="Learning" data-ar="التعلّم">Learning</b><br><small data-en="Deutsch: German course" data-ar="Deutsch: كورس الألماني">Deutsch: German course</small></span><span data-en="→" data-ar="←">→</span></a>
+<div id="app"><main class="lx hm-ph" style="max-width:720px;margin:0 auto;padding:12px"><a href="learning/" style="display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 16px;margin:10px 0;border:1px solid #cbd5e1;border-radius:14px;color:inherit;text-decoration:none"><strong style="font-size:22px;min-width:84px">📚</strong><span style="flex:1"><b data-en="Learning" data-ar="التعلّم">Learning</b><br><small data-en="Deutsch: German course" data-ar="Deutsch: كورس الألماني">Deutsch: German course</small></span><span data-en="→" data-ar="←">→</span></a>
 <a href="training/" style="display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 16px;margin:10px 0;border:1px solid #cbd5e1;border-radius:14px;color:inherit;text-decoration:none"><strong style="font-size:22px;min-width:84px">💪</strong><span style="flex:1"><b data-en="Training" data-ar="التمرين">Training</b><br><small data-en="Home workouts" data-ar="تمارين البيت">Home workouts</small></span><span data-en="→" data-ar="←">→</span></a>
-</main></div>
-<script src="js/gate.js"></script><script src="js/sitenav.js"></script>
+</main><main class="hom">
+<section class="hm-card hm-cont"><h2 class="hm-h">Continue learning</h2><div class="hm-row"><div class="hm-th" id="hm-th"><b>&#9654;</b></div><div class="hm-cb"><div class="hm-mu" id="hm-eb">A1 &middot; Session 01</div><div class="hm-big" id="hm-t">Start your first lesson</div><div class="hm-bar" id="hm-bar" hidden><i></i></div><div class="hm-mu" id="hm-mu">Your last lesson will show here</div><a class="hm-btn" id="hm-go" href="a1/">Open lessons</a></div></div></section>
+<section class="hm-card hm-rev"><h2 class="hm-h">Review words</h2><div class="hm-mu">Practice the flash cards of your lesson. Counting due words needs spaced review, not built yet.</div><a class="hm-btn" id="hm-rv" href="a1/">Open lessons</a></section>
+<section class="hm-card hm-work"><h2 class="hm-h">Today&#39;s workout</h2><div class="hm-big" style="font-size:18px">Workout program</div><div class="hm-mu">Workout 1 &middot; 2 &middot; 3, saved offline</div><a class="hm-btn" href="training/program/">Open</a></section>
+<section class="hm-card hm-notes"><h2 class="hm-h">Recent notes</h2><div class="hm-nl" id="hm-nl"><div class="hm-mu">No notes yet. Notes you add will show here.</div><a class="hm-btn" href="notes/" style="align-self:flex-start">Open Notes</a></div></section>
+<nav class="hm-tiles" aria-label="Sections">
+<a class="hm-tile" href="learning/"><span class="hm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><span class="hm-t"><b>Learning</b><small>Deutsch A1 &middot; A2 &middot; B1</small></span></a>
+<a class="hm-tile" href="training/"><span class="hm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span><span class="hm-t"><b>Health</b><small>Exercise library &middot; Program</small></span></a>
+<a class="hm-tile" href="notes/"><span class="hm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span><span class="hm-t"><b>Notes</b><small>Folders, tasks, graph</small></span></a>
+</nav></main></div>
+<script src="js/gate.js"></script><script src="js/sitenav.js"></script><script src="js/home.js"></script>
 </body>
 </html>
