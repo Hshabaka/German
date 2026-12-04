@@ -496,3 +496,4 @@ html.sn-dark .tab[aria-selected="true"] .tab-count{background:rgba(94,234,212,.2
   html:not(.look2-ok) body { visibility: hidden; animation: lkshow 0s 1.5s forwards; }
 }
 @keyframes lkshow { to { visibility: visible; } }
+@media (max-width:899px) { html:not(.sn-rdy) body { visibility: hidden; animation: lkshow 0s 1.2s forwards; } }
