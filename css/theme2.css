@@ -86,3 +86,9 @@ html.look2 .hd-note{justify-content:flex-start}
 html.look2 .hd b,html.look2 .hd small{text-align:left!important;width:100%;display:block}
 html.look2 .hd-nt,html.look2 .hd-t{align-items:flex-start!important;flex:1}
 html.look2 .hd-note{text-align:left!important}
+
+/* Level switches (A1/A2/B1, Lessons/PDF/Training) */
+html.look2 #sg2{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;max-width:1300px;margin:14px auto 0;padding:0 18px;box-sizing:border-box}
+html.look2 #sg2 .sg2g{display:inline-flex;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:3px;gap:2px}
+html.look2 #sg2 a{padding:7px 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mu)!important;text-decoration:none}
+html.look2 #sg2 a.on{background:var(--ac);color:#fff!important}
