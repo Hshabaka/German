@@ -32,6 +32,32 @@
   }
   R.quiet = function (fn) { var o = R.rec; R.rec = false; try { return fn(); } finally { R.rec = o; } };
   function fall(url) { location.href = url; }
+  /* Swap without a visible half-built page: the old page stays painted in a frozen overlay while the new page's
+     scripts build its header and bars (hidden), then everything is shown in one frame. */
+  function swOn(oldNodes, sy) {
+    if (!document.getElementById('sn-swcss')) { var c = document.createElement('style'); c.id = 'sn-swcss'; c.textContent = 'html.sn-sw body>*{visibility:hidden!important}html.sn-sw body>#sn-old,html.sn-sw body>#sbar,html.sn-sw body>#np-hold,html.sn-sw body>.np-pop,html.sn-sw body>#sn-bar{visibility:visible!important}html.sn-sw #sn-old *{visibility:visible!important}'; document.documentElement.appendChild(c); }
+    var w = document.getElementById('sn-old');
+    if (!w) { w = document.createElement('div'); w.id = 'sn-old'; w.setAttribute('aria-hidden', 'true'); }
+    var bg = '', cs; try { cs = getComputedStyle(document.body).backgroundColor; if (cs && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs)) bg = cs; else { cs = getComputedStyle(document.documentElement).backgroundColor; if (cs && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs)) bg = cs; } } catch (e) {}
+    w.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden;z-index:50;pointer-events:none;' + (bg ? 'background:' + bg : '');
+    oldNodes.forEach(function (n) { w.appendChild(n); });
+    document.documentElement.classList.add('sn-sw');
+    document.body.appendChild(w);
+    try { w.scrollTop = sy || 0; } catch (e) {}
+    clearTimeout(R.sw); R.sw = setTimeout(swOff, 3000);
+  }
+  function swOff() {
+    clearTimeout(R.sw); var w = document.getElementById('sn-old'); if (w) w.remove();
+    document.documentElement.classList.remove('sn-sw');
+  }
+  function swWait() {
+    var t0 = Date.now();
+    (function chk() {
+      var a = document.getElementById('app'), ok = !a || (a.textContent.trim().length > 0 && getComputedStyle(a).visibility !== 'hidden') || Date.now() - t0 > 700;
+      if (!ok) { setTimeout(chk, 30); return; }
+      requestAnimationFrame(function () { requestAnimationFrame(swOff); });
+    })();
+  }
   function okPath(u) {
     if (u.origin !== location.origin || u.pathname.indexOf(RP) !== 0) return false;
     var last = u.pathname.split('/').pop(); if (last && /\.[A-Za-z0-9]+$/.test(last) && !/\.html?$/i.test(last)) return false;
@@ -182,11 +208,13 @@
         undo(); window.AUDIO_DATA = {};
         var b = document.body, nb = doc.body;
         var persist = [document.getElementById('np-hold'), np && np.pop, document.getElementById('sbar')];
-        [].slice.call(b.childNodes).forEach(function (n) { if (persist.indexOf(n) < 0) b.removeChild(n); });
+        var sy0 = window.scrollY, gone = [].slice.call(b.childNodes).filter(function (n) { return persist.indexOf(n) < 0; });
+        gone.forEach(function (n) { b.removeChild(n); });
         copyAttrs(doc.documentElement, document.documentElement, /^(sn-|np-)/);
         copyAttrs(nb, b, /^(has-sn)$/);
         scripts.forEach(function (s) { s.parentNode && s.parentNode.removeChild(s); });
         [].slice.call(nb.childNodes).forEach(function (n) { b.appendChild(document.importNode(n, true)); });
+        swOn(gone, sy0);
         if (useStash) {
           var ph = document.getElementById('app'); if (ph && ph.parentNode) ph.parentNode.replaceChild(st.app, ph);
           st.els.forEach(function (e) { if (e.parent && e.parent.isConnected) e.parent.insertBefore(e.el, e.next && e.next.parentNode === e.parent ? e.next : null); });
@@ -201,7 +229,7 @@
           if (u.hash) { var t = null; try { t = document.getElementById(decodeURIComponent(u.hash.slice(1))); } catch (e) {} if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }
           else window.scrollTo(0, opt.y || 0);
           if (window.__np && R.f) R.f.npUI();
-          R.busy = 0; sbHide();
+          R.busy = 0; sbHide(); swWait();
         });
       });
     }).catch(function (er) { R.err = String(er && er.stack || er); try { sessionStorage.setItem('snerr', R.err.slice(0, 400)); } catch (x) {} if (my === R.id) fall(u.href); });
