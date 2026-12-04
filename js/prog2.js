@@ -29,8 +29,21 @@
         var b = document.createElement('span'); b.className = 'pb2'; var i = document.createElement('i'); i.style.width = p + '%'; b.appendChild(i); a.appendChild(b);
       });
     }
-    var n = 0;
-    setInterval(function () { n++; record(); bars(); }, 2500);
-    setTimeout(function () { record(); bars(); }, 1200);
+    function seg() {
+      var old = document.getElementById('sg2');
+      var m = /^learning\/deutsch\/(a1|a2|b1)\/$/.exec(rpath().replace(/[?#].*$/, ''));
+      if (!de.classList.contains('look2') || !m) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+      var lx = document.querySelector('div.lx'); if (!lx || !lx.parentNode) return;
+      if (old && old.getAttribute('data-l') === m[1] && old.parentNode === lx.parentNode) return;
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var L = m[1], w = document.createElement('div'); w.id = 'sg2'; w.setAttribute('data-l', L);
+      function grp(items) { var g = document.createElement('div'); g.className = 'sg2g'; items.forEach(function (x) { var a = document.createElement('a'); a.href = ROOTP + x[1]; a.textContent = x[0]; if (x[2]) a.className = 'on'; g.appendChild(a); }); return g; }
+      w.appendChild(grp(['a1', 'a2', 'b1'].map(function (l) { return [l.toUpperCase(), 'learning/deutsch/' + l + '/', l === L]; })));
+      w.appendChild(grp([['Lessons', 'learning/deutsch/' + L + '/', true], ['PDF', L + '/files/', false], ['Training', 'training/', false]]));
+      lx.parentNode.insertBefore(w, lx);
+    }
+    window.__prog2 = function () { record(); bars(); seg(); };
+    window.__prog2();
+    setTimeout(window.__prog2, 1200);
   } catch (e) {}
 })();
