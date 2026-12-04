@@ -17,7 +17,7 @@
           var d = pfs.apply(this, arguments);
           try {
             if (wide() && d && d.documentElement && /html/i.test(String(arguments[1])) && d.head) {
-              d.documentElement.classList.add('look2'); lastDoc = d;
+              d.documentElement.classList.add('look2'); d.documentElement.classList.add('look2-ok'); lastDoc = d;
               if (!d.querySelector('link[href*="css/theme2.css"]')) { var l2 = d.createElement('link'); l2.rel = 'stylesheet'; l2.href = location.origin + ROOT + 'css/theme2.css'; l2.id = 'sn-v9'; d.head.appendChild(l2); }
             }
           } catch (e) {}
@@ -26,13 +26,49 @@
         PP.__l2 = 1;
         var ps = history.pushState;
         history.pushState = function (st, t, u) {
-          try { if (lastDoc && wide() && u) { var q = String(u).split(/[?#]/)[0]; lastDoc.documentElement.setAttribute('data-pg', pgOf(q.indexOf(ROOT) === 0 ? q.slice(ROOT.length) : q)); } } catch (e) {}
+          try { if (lastDoc && wide() && u) { var q = String(u).split(/[?#]/)[0]; var rr = q.indexOf(ROOT) === 0 ? q.slice(ROOT.length) : q; lastDoc.documentElement.setAttribute('data-pg', pgOf(rr)); decor(lastDoc, rr); } } catch (e) {}
           return ps.apply(this, arguments);
         };
       }
     } catch (e) {}
+    /* Switch bars (level page A1/A2/B1 + Lessons/PDF/Training, Health Library/Program). Built into the incoming document before it is shown, so nothing pops in later. */
+    function mkGrp(doc, items) { var g = doc.createElement('div'); g.className = 'sg2g'; items.forEach(function (x) { var a = doc.createElement('a'); a.href = ROOT + x[1]; a.textContent = x[0]; if (x[2]) a.className = 'on'; g.appendChild(a); }); return g; }
+    function decor(doc, r) {
+      try {
+        var app = doc.getElementById('app'); if (!app || !app.parentNode) return;
+        var sm = /^(?:learning\/deutsch\/)?(a1|a2|b1)\/(s[0-9a-z]+)\/$/.exec(r), sp = doc.getElementById('sp2');
+        if (sp && (!sm || window.innerWidth < 1300 || sp.getAttribute('data-l') !== sm[1])) { sp.parentNode.removeChild(sp); sp = null; }
+        if (sm && window.innerWidth >= 1300 && doc.body) {
+          if (sp) { [].forEach.call(sp.querySelectorAll('a'), function (a) { a.className = a.getAttribute('data-s') === sm[2] ? 'on' : ''; }); }
+          else { var list = null; try { list = JSON.parse(localStorage.getItem('german-site.sl.' + sm[1]) || 'null'); } catch (e) {}
+            if (list && list.length) {
+              var pm = {}; try { pm = JSON.parse(localStorage.getItem('german-site.pct') || '{}') || {}; } catch (e) {}
+              sp = doc.createElement('div'); sp.id = 'sp2'; sp.setAttribute('data-l', sm[1]);
+              var hd = doc.createElement('div'); hd.className = 'sp2h'; hd.textContent = sm[1].toUpperCase() + ' sessions'; sp.appendChild(hd);
+              list.forEach(function (x) { var a = doc.createElement('a'); a.href = ROOT + x[1]; a.setAttribute('data-s', x[0]); if (x[0] === sm[2]) a.className = 'on'; var i = doc.createElement('i'); i.textContent = (pm[x[1]] == null ? 0 : pm[x[1]]) + '%'; var t = doc.createElement('span'); t.textContent = x[2]; a.appendChild(i); a.appendChild(t); sp.appendChild(a); });
+              doc.body.appendChild(sp);
+            } }
+        }
+        var m = /^training\/(program\/)?$/.exec(r), lv = /^learning\/deutsch\/(a1|a2|b1)\/$/.exec(r);
+        var h = doc.getElementById('hg2'), g = doc.getElementById('sg2');
+        if (h && !m) h.parentNode.removeChild(h);
+        if (g && (!lv || g.getAttribute('data-l') !== lv[1])) { g.parentNode.removeChild(g); g = null; }
+        if (m) {
+          var prog = !!m[1];
+          if (h && h.getAttribute('data-p') !== (prog ? '1' : '0')) { h.parentNode.removeChild(h); h = null; }
+          if (!h) { h = doc.createElement('div'); h.id = 'hg2'; h.setAttribute('data-p', prog ? '1' : '0'); h.appendChild(mkGrp(doc, [['Library', 'training/', !prog], ['Program', 'training/program/', prog]])); app.parentNode.insertBefore(h, app); }
+        }
+        if (lv && !g) {
+          var L = lv[1]; g = doc.createElement('div'); g.id = 'sg2'; g.setAttribute('data-l', L);
+          g.appendChild(mkGrp(doc, ['a1', 'a2', 'b1'].map(function (l) { return [l.toUpperCase(), 'learning/deutsch/' + l + '/', l === L]; })));
+          g.appendChild(mkGrp(doc, [['Lessons', 'learning/deutsch/' + L + '/', true], ['PDF', L + '/files/', false], ['Training', 'training/', false]]));
+          app.parentNode.insertBefore(g, app);
+        }
+      } catch (e) {}
+    }
+    window.__decor = decor;
     var pre = null;
-    function unhide() { if (pre && pre.parentNode) pre.parentNode.removeChild(pre); pre = null; }
+    function unhide() { if (pre && pre.parentNode) pre.parentNode.removeChild(pre); pre = null; if (wide()) de.classList.add('look2-ok'); }
     function apply() {
       try {
         var r = rpath();
@@ -42,10 +78,11 @@
           if (!document.querySelector('link[href*="css/theme2.css"]')) {
             var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = ROOT + 'css/theme2.css'; lk.id = 'sn-v9';
             lk.onload = unhide; lk.onerror = unhide; document.head.appendChild(lk);
-          } else if (pre) { unhide(); }
+          } else if (document.querySelector('link[href*="css/theme2.css"]').sheet && !de.classList.contains('look2-ok')) { unhide(); }
           if (/^learning\/|^a1\/|^a2\/|^b1\//.test(r)) localStorage.setItem('german-site.last', r.replace(/[?#].*$/, ''));
           var ub = document.querySelector('.hb-usr');
           if (ub && !ub.__l2) { ub.__l2 = 1; ub.addEventListener('click', function (e) { if (!wide()) return; var b = [].slice.call(document.querySelectorAll('#sbar button')).filter(function (x) { return /Settings/.test(x.textContent); })[0]; if (b) { e.stopImmediatePropagation(); e.preventDefault(); b.click(); } }, true); }
+          decor(document, r);
           if (pg !== 'home') { addJs('prog2.js'); if (window.__prog2) window.__prog2(); }
           if (pg === 'home') { addJs('home2.js'); if (window.__home2) window.__home2(); }
         } else {
@@ -56,9 +93,6 @@
         }
       } catch (e) {}
     }
-    try {
-      if (wide()) { pre = document.createElement('style'); pre.textContent = 'html:not(.look2-ok) body{visibility:hidden!important}'; document.head.appendChild(pre); setTimeout(unhide, 1500); }
-    } catch (e) {}
     /* pre only hides body until the theme sheet is loaded: it is removed on load, so no flash of the old look */
     window.__lookApply = apply; apply();
     /* sitenav undoes observers, listeners and intervals on each page swap, so use a self-rescheduling timeout (not recorded) */
