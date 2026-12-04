@@ -86,7 +86,7 @@
       next();
     });
   }
-  function afterNav() { [].forEach.call(document.querySelectorAll('[data-stale]'), function (x) { x.remove(); }); }
+  function afterNav() { [].forEach.call(document.querySelectorAll('[data-stale]'), function (x) { x.remove(); }); [].forEach.call(document.querySelectorAll('[data-sn-ph]'), function (x) { x.remove(); }); }
   function copyAttrs(from, to, keepCls) {
     [].slice.call(to.attributes).forEach(function (a) { if (a.name !== 'class') to.removeAttribute(a.name); });
     [].forEach.call(from.attributes, function (a) { if (a.name !== 'class') to.setAttribute(a.name, a.value); });
@@ -183,12 +183,15 @@
         handoff(leaving);
         undo(); window.AUDIO_DATA = {};
         var b = document.body, nb = doc.body;
+        /* Keep a look-alike of the old header in place until the new page script builds its own, so the content never sits 48px too high. */
+        var hPh = null; try { var oH = document.querySelector('header.hdr'); if (oH) { hPh = oH.cloneNode(true); hPh.setAttribute('data-sn-ph', '1'); hPh.setAttribute('aria-hidden', 'true'); hPh.style.pointerEvents = 'none'; [].forEach.call(hPh.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); }); } } catch (e) {}
         var persist = [document.getElementById('np-hold'), np && np.pop, document.getElementById('sbar')];
         [].slice.call(b.childNodes).forEach(function (n) { if (persist.indexOf(n) < 0) b.removeChild(n); });
         copyAttrs(doc.documentElement, document.documentElement, /^(sn-|np-)/);
         copyAttrs(nb, b, /^(has-sn)$/);
         scripts.forEach(function (s) { s.parentNode && s.parentNode.removeChild(s); });
         [].slice.call(nb.childNodes).forEach(function (n) { b.appendChild(document.importNode(n, true)); });
+        if (hPh) b.insertBefore(hPh, b.firstChild);
         if (useStash) {
           var ph = document.getElementById('app'); if (ph && ph.parentNode) ph.parentNode.replaceChild(st.app, ph);
           st.els.forEach(function (e) { if (e.parent && e.parent.isConnected) e.parent.insertBefore(e.el, e.next && e.next.parentNode === e.parent ? e.next : null); });
@@ -843,7 +846,7 @@
   document.addEventListener('click', function (e) { if (panel && panel.classList.contains('open') && !panel.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   function mount() {
-    document.body.classList.add('has-sn'); document.body.insertBefore(sub, document.body.firstChild); document.body.insertBefore(hdr, document.body.firstChild); render();
+    [].forEach.call(document.querySelectorAll('[data-sn-ph]'), function (x) { x.remove(); }); document.body.classList.add('has-sn'); document.body.insertBefore(sub, document.body.firstChild); document.body.insertBefore(hdr, document.body.firstChild); render();
     new MutationObserver(syncGate).observe(document.body, { childList: true });
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
