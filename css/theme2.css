@@ -36,3 +36,12 @@ html.look2{scrollbar-width:none}
 html.look2 .hdr .hb-th{width:34px;min-width:34px;padding:0}
 html.look2 .hdr .hb-th .sw-k{display:none}
 html.look2 .hdr .hl .hb,html.look2 .hdr .hl .ht{border:0;background:transparent;box-shadow:none}
+/* Home dashboard (js/home2.js) */
+html.look2 .hd{display:grid;grid-template-columns:1fr;gap:12px;margin:12px auto 0;padding:0 12px;max-width:1100px;box-sizing:border-box}
+html.look2 .hd-c{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);text-decoration:none;min-height:72px}
+html.look2 .hd-i{width:42px;height:42px;border-radius:12px;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+html.look2 .hd-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.look2 .hd-t b{font-size:16px}
+html.look2 .hd-t small{color:var(--mu);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.look2 .hd-nl{color:var(--tx)!important}
+@media(min-width:900px){html.look2 .hd{grid-template-columns:repeat(3,1fr)}html.look2[data-pg=home] #app main.lx{max-width:1100px!important}html.look2 .hd{padding:0}}
