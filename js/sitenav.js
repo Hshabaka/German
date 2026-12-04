@@ -143,7 +143,7 @@
       var scripts = [].slice.call(doc.querySelectorAll('script'));
       var hasNav = scripts.some(function (s) { return /js\/sitenav\.js/.test(s.getAttribute('src') || ''); });
       if (!hasNav || doc.querySelector('meta[http-equiv="refresh" i]') || !doc.body) throw new Error('unswappable');
-      if (cspNeeds(cspOf(doc))) throw new Error('csp');
+      if (cspNeeds(cspOf(doc)) && !(window.innerWidth < 900 && window.__np && window.__np.cur && !window.__np.cur.paused)) throw new Error('csp');
       /* Hub pages get their raw h1 + intro paragraph hidden (sn-gone) by the page script only after it re-runs,
          so on slow devices they paint for a moment during the swap. Mark them in the fetched document instead,
          before anything is inserted. Mirrors trimHubHead() in the page script. */
