@@ -13,6 +13,7 @@
       if (window.innerWidth >= 900 && localStorage.getItem('german-site.layout') === 'list') localStorage.setItem('german-site.layout', 'tiles');
       var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = ROOT + 'css/theme2.css'; lk.id = 'sn-v9'; document.head.appendChild(lk);
       if (/^learning\/|^a1\/|^a2\/|^b1\//.test(rp)) { try { localStorage.setItem('german-site.last', rp.replace(/[?#].*$/, '')); } catch (e2) {} }
+      if (!/^(index|home)\.html$|^$/.test(rp)) { var ps = document.createElement('script'); ps.src = ROOT + 'js/prog2.js'; document.head.appendChild(ps); }
       if (de.getAttribute('data-pg') === 'home') { var hs = document.createElement('script'); hs.src = ROOT + 'js/home2.js'; document.head.appendChild(hs); }
     }
   } catch (e) {}
