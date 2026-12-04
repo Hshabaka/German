@@ -10,6 +10,7 @@
     if (localStorage.getItem(LK) !== 'classic') {
       var de = document.documentElement, rp = location.pathname.indexOf(ROOT) === 0 ? location.pathname.slice(ROOT.length) : location.pathname;
       de.classList.add('look2'); de.setAttribute('data-pg', /^notes/.test(rp) ? 'notes' : /^training/.test(rp) ? 'training' : /^(learning|a1|a2|b1|lessons|materials)/.test(rp) ? 'learning' : /^progress/.test(rp) ? 'progress' : (rp === '' || /^(index|home)\.html$/.test(rp)) ? 'home' : 'other');
+      if (window.innerWidth >= 900 && localStorage.getItem('german-site.layout') === 'list') localStorage.setItem('german-site.layout', 'tiles');
       var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = ROOT + 'css/theme2.css'; lk.id = 'sn-v9'; document.head.appendChild(lk);
       if (/^learning\/|^a1\/|^a2\/|^b1\//.test(rp)) { try { localStorage.setItem('german-site.last', rp.replace(/[?#].*$/, '')); } catch (e2) {} }
       if (de.getAttribute('data-pg') === 'home') { var hs = document.createElement('script'); hs.src = ROOT + 'js/home2.js'; document.head.appendChild(hs); }
