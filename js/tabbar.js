@@ -9,6 +9,28 @@
     function pgOf(r) { return /^notes/.test(r) ? 'notes' : /^training/.test(r) ? 'training' : /^(learning|a1|a2|b1|lessons|materials)/.test(r) ? 'learning' : /^progress/.test(r) ? 'progress' : (r === '' || /^(index|home)\.html$/.test(r)) ? 'home' : 'other'; }
     function wide() { return window.innerWidth >= 900; }
     function addJs(f) { if (loaded[f]) return; loaded[f] = 1; var s = document.createElement('script'); s.src = ROOT + 'js/' + f; document.head.appendChild(s); }
+    /* No flash during page swaps: sitenav parses the next page, then copies its html class and head. Put the theme into that incoming document before anything is inserted. */
+    try {
+      var PP = DOMParser.prototype, pfs = PP.parseFromString, lastDoc = null;
+      if (!PP.__l2) {
+        PP.parseFromString = function () {
+          var d = pfs.apply(this, arguments);
+          try {
+            if (wide() && d && d.documentElement && /html/i.test(String(arguments[1])) && d.head) {
+              d.documentElement.classList.add('look2'); lastDoc = d;
+              if (!d.querySelector('link[href*="css/theme2.css"]')) { var l2 = d.createElement('link'); l2.rel = 'stylesheet'; l2.href = location.origin + ROOT + 'css/theme2.css'; l2.id = 'sn-v9'; d.head.appendChild(l2); }
+            }
+          } catch (e) {}
+          return d;
+        };
+        PP.__l2 = 1;
+        var ps = history.pushState;
+        history.pushState = function (st, t, u) {
+          try { if (lastDoc && wide() && u) { var q = String(u).split(/[?#]/)[0]; lastDoc.documentElement.setAttribute('data-pg', pgOf(q.indexOf(ROOT) === 0 ? q.slice(ROOT.length) : q)); } } catch (e) {}
+          return ps.apply(this, arguments);
+        };
+      }
+    } catch (e) {}
     var pre = null;
     function unhide() { if (pre && pre.parentNode) pre.parentNode.removeChild(pre); pre = null; }
     function apply() {
@@ -22,6 +44,8 @@
             lk.onload = unhide; lk.onerror = unhide; document.head.appendChild(lk);
           } else if (pre) { unhide(); }
           if (/^learning\/|^a1\/|^a2\/|^b1\//.test(r)) localStorage.setItem('german-site.last', r.replace(/[?#].*$/, ''));
+          var ub = document.querySelector('.hb-usr');
+          if (ub && !ub.__l2) { ub.__l2 = 1; ub.addEventListener('click', function (e) { if (!wide()) return; var b = [].slice.call(document.querySelectorAll('#sbar button')).filter(function (x) { return /Settings/.test(x.textContent); })[0]; if (b) { e.stopImmediatePropagation(); e.preventDefault(); b.click(); } }, true); }
           if (pg !== 'home') { addJs('prog2.js'); if (window.__prog2) window.__prog2(); }
           if (pg === 'home') { addJs('home2.js'); if (window.__home2) window.__home2(); }
         } else {
@@ -38,7 +62,7 @@
     /* pre only hides body until the theme sheet is loaded: it is removed on load, so no flash of the old look */
     window.__lookApply = apply; apply();
     /* sitenav undoes observers, listeners and intervals on each page swap, so use a self-rescheduling timeout (not recorded) */
-    (function tick() { apply(); setTimeout(tick, 120); })();
+    (function tick() { apply(); setTimeout(tick, 300); })();
   })();
   var IC = { home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', learning: '<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/>', health: '<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>', notes: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', minus: '<path d="M5 12h14"/>', plus: '<path d="M12 5v14M5 12h14"/>', refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', download: '<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>', layout: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>' };
   var TABS = [['home', 'Home', './'], ['learning', 'Learning', 'learning/'], ['health', 'Health', 'training/'], ['notes', 'Notes', 'notes/']];
