@@ -32,53 +32,9 @@ html.look2{scrollbar-width:none}
 html.look2 .hdr .hb-th{width:34px;min-width:34px;padding:0}
 html.look2 .hdr .hb-th .sw-k{display:none}
 html.look2 .hdr .hl .hb,html.look2 .hdr .hl .ht{border:0;background:transparent;box-shadow:none}
-/* Home dashboard (js/home2.js) */
-html.look2[data-pg=home] #app main.lx{display:none!important}
-html.look2 .hd{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px auto 0;padding:0 12px;max-width:1300px;box-sizing:border-box}
-html.look2 .hd-card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;min-width:0}
-html.look2 .hd-h{font-size:16px;margin:0 0 10px;font-weight:700;color:var(--tx)}
-html.look2 .hd-cont{grid-column:1/-1}
-html.look2 .hd-crow{display:flex;gap:16px;align-items:center}
-html.look2 .hd-th{position:relative;flex:0 0 38%;max-width:220px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#9bbdb8,#cfdfc9)}
-html.look2 .hd-th img{width:100%;height:100%;object-fit:cover;display:block}
-html.look2 .hd-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;text-shadow:0 1px 6px rgba(0,0,0,.45)}
-html.look2 .hd-cb{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-html.look2 .hd-eb{color:var(--mu);font-size:13px}
-html.look2 .hd-big{font-size:22px;font-weight:700;color:var(--tx)}
-html.look2 .hd-big2{font-size:18px;font-weight:700;color:var(--tx)}
-html.look2 .hd-mu{color:var(--mu);font-size:13px}
-html.look2 .hd-btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 18px;border-radius:8px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;font-size:14px;margin-top:8px;align-self:flex-start}
-html.look2.sn-dark .hd-btn{color:#0b1f1c}
-html.look2 .hd-rev,html.look2 .hd-work{display:flex;flex-direction:column;gap:6px}
-html.look2 .hd-rev .hd-btn,html.look2 .hd-work .hd-btn{align-self:stretch}
-html.look2 .hd-notes{grid-column:1/-1}
-html.look2 .hd-note{display:flex;gap:12px;align-items:center;padding:10px 12px;margin-bottom:8px;border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:10px;text-decoration:none;color:var(--tx)}
-html.look2 .hd-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--ac);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--ac);flex:none}
-html.look2 .hd-dot:not(.tk){border:0;font-size:18px;color:var(--mu)}
-html.look2 .hd-nt{display:flex;flex-direction:column;gap:4px;min-width:0}
-html.look2 .hd-nt b{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html.look2 .hd-meta{display:flex;gap:6px;flex-wrap:wrap}
-html.look2 .hd-meta em{font-style:normal;font-size:12px;background:var(--bt);color:var(--mu);padding:1px 7px;border-radius:6px}
-html.look2 .hd-meta em.tg{background:var(--acs);color:var(--ac)}
-html.look2 .hd-tiles{display:none;grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:12px}
-html.look2 .hd-tile{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--bd);border-radius:14px;text-decoration:none;color:var(--tx)}
-html.look2 .hd-i{width:44px;height:44px;border-radius:12px;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center;flex:none}
-html.look2 .hd-t{display:flex;flex-direction:column;gap:2px;min-width:0}
-html.look2 .hd-t b{font-size:16px}
-html.look2 .hd-t small{color:var(--mu);font-size:13px}
 html.look2 div.lx>a::after{content:"";display:block;height:6px;border-radius:4px;background:linear-gradient(to right,var(--ac) var(--p,0%),var(--bt) 0);margin:4px 14px 0}
-html.look2 .pb-big{height:8px;margin:2px 0 0}
-@media(min-width:900px){html.look2 .hd{grid-template-columns:1fr 1fr 1fr;padding:0}html.look2 .hd-cont{grid-column:1/3}html.look2 .hd-rev{grid-column:3}html.look2 .hd-work{grid-column:1}html.look2 .hd-notes{grid-column:2/4}html.look2 .hd-tiles{display:grid}}
 /* Learning lessons: Tiles, List and Cards keep the site's own layouts (no forced grid) */
 html.look2 #app div.lx{margin-left:auto;margin-right:auto}
-html.look2 .hd-nt{text-align:left;align-items:flex-start}
-html.look2 .hd-nt b{text-align:left}
-html.look2 .hd-t small{display:block!important;visibility:visible!important}
-html.look2 .hd-tile .hd-t{text-align:left}
-html.look2 .hd-note{justify-content:flex-start}
-html.look2 .hd b,html.look2 .hd small{text-align:left!important;width:100%;display:block}
-html.look2 .hd-nt,html.look2 .hd-t{align-items:flex-start!important;flex:1}
-html.look2 .hd-note{text-align:left!important}
 
 /* Level switches (A1/A2/B1, Lessons/PDF/Training) */
 html.look2 #sg2{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;max-width:1300px;margin:14px auto 0;padding:0 18px;box-sizing:border-box}
@@ -99,6 +55,15 @@ html.look2 #sp2 a.on{background:var(--acs)}
 html.look2 #sp2 a.on i{background:var(--ac);color:#fff;border-color:var(--ac)}
 html.look2 #sp2 a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* Home: hide the site's own home tiles until the dashboard is built (fallback: show after 1.5s) */
-html.look2[data-pg=home]:not(.h2r) #app{visibility:hidden;animation:h2show 0s 1.5s forwards}
-@keyframes h2show{to{visibility:visible}}
+/* Learning, Deutsch and level pages, desktop. Fill the whole area. */
+@media(min-width:900px){
+  html.look2 #app:has(>main.lx),html.look2 #app:has(>div.lx){padding-bottom:0}
+  html.look2 body #app>main.lx{box-sizing:border-box;max-width:none!important;margin:0!important;padding:16px;gap:16px;height:calc((100vh - var(--top))/var(--zm,1));grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr);justify-content:stretch}
+  html.look2 body #app>main.lx:not(:has(>a:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
+  html.look2 body #app>main.lx>a{aspect-ratio:auto!important;border-radius:18px!important;background:var(--paper)!important;border:1px solid var(--hairline)!important;box-shadow:none!important;color:var(--ink)}
+  html.look2 body #app>main.lx>a>strong{font-size:64px!important;color:var(--teal)}
+  html.look2 body #app>main.lx>a b{font-size:26px}
+  html.look2 body #app>main.lx>a small{font-size:16px;color:var(--ink-3)}
+  html.look2 body #app>main.lx>a:hover{border-color:var(--teal)}
+  html.look2 body #app>div.lx{box-sizing:border-box;max-width:none!important;margin:0!important;padding:16px 18px 24px;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important}
+}
