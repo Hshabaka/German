@@ -37,7 +37,7 @@
     ['data/registry.json', 'data/audio.json', 'sw.js'].forEach(function (f) { urls.push(BASE + f); });
     var done = function () { var q = location.search.replace(/[?&]_r=\d+/, ''); location.replace(location.pathname + (q ? q + '&' : '?') + '_r=' + Date.now() + location.hash); };
     var regs = navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }) : Promise.resolve();
-    var cs = window.caches ? caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }) : Promise.resolve();
+    var cs = window.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== 'german-media-v1'; }).map(function (x) { return caches.delete(x); })); }) : Promise.resolve();
     Promise.all([regs, cs]).catch(function () {}).then(function () {
       return Promise.all(urls.map(function (x) { return fetch(x, { cache: 'reload' }).catch(function () {}); }));
     }).then(done, done);
