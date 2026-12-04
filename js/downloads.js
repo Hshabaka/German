@@ -87,5 +87,7 @@
     app.textContent = ''; app.appendChild(css); app.appendChild(root); window.scrollTo(0, y);
   }
   app.textContent = ''; app.appendChild(h('p', 'loading', 'Loading\u2026'));
+  /* self-heal: keep the piece list in the offline copy (the worker saves what it fetches) */
+  try { fetch('data/training-media.json', { cache: 'no-cache' }).catch(function () {}); fetch('data/training-posters.json').catch(function () {}); } catch (e) {}
   fetch('data/downloads-index.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { IDX = j; return refresh(); }).then(draw).catch(function () { app.textContent = 'Could not load the list. Try again.'; });
 })();
