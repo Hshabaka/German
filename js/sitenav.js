@@ -753,7 +753,7 @@
   }
   var TK = 'german-site.theme', ZK = 'german-site.zoom';
   function getTheme() { try { if (localStorage.getItem(TK + '.v') !== '2') { localStorage.removeItem(TK); localStorage.setItem(TK + '.v', '2'); } return localStorage.getItem(TK) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
-  function getZoom() { try { if (localStorage.getItem(ZK + '.v') !== '2') { localStorage.removeItem(ZK); localStorage.setItem(ZK + '.v', '2'); } var z = parseFloat(localStorage.getItem(ZK)); return z >= 0.8 && z <= 1.8 ? z : 0.8; } catch (e) { return 0.8; } }
+  function getZoom() { try { if (localStorage.getItem(ZK + '.v') !== '2') { localStorage.removeItem(ZK); localStorage.setItem(ZK + '.v', '2'); } var z = parseFloat(localStorage.getItem(ZK)); return z >= 0.6 ? Math.min(z, 1.5) : 0.8; } catch (e) { return 0.8; } }
   function applyView() { document.documentElement.classList.toggle('sn-dark', getTheme() === 'dark'); ['list', 'cards', 'tiles'].forEach(function (m) { document.documentElement.classList.toggle('sn-lay-' + m, layMode() === m); }); var tcm = document.querySelector('meta[name=theme-color]'); if (!tcm) { tcm = document.createElement('meta'); tcm.name = 'theme-color'; document.head.appendChild(tcm); } tcm.content = getTheme() === 'dark' ? '#2a2b2e' : '#f3f3f1'; var cm = document.querySelector('meta[name=color-scheme]'); if (cm) cm.content = getTheme() === 'dark' ? 'dark' : 'light dark'; var app = document.getElementById('app'); if (app) app.style.zoom = getZoom() === 1 ? '' : String(getZoom()); }
   var LAYK = 'german-site.layout';
   function isBrowse() { return /^(home|learning|deutsch|list)$/.test(PG.kind) || (PG.kind === 'training' && /\/training\/(index\.html)?$/.test(location.pathname)); }
@@ -779,7 +779,8 @@
   }
   function markDone() { if (PG.kind !== 'list') return; [].forEach.call(document.querySelectorAll('#app div.lx > a'), function (x) { thumb(x); numTag(x); var l = x.lastElementChild; x.classList.toggle('sn-done', !!l && l.textContent.indexOf('\u2713') !== -1); }); }
   function setTheme(v) { try { localStorage.setItem(TK, v); } catch (e) {} render(); }
-  function setZoom(z) { z = Math.max(0.8, Math.min(1.8, Math.round(z * 10) / 10)); try { localStorage.setItem(ZK, String(z)); } catch (e) {} render(); }
+  function setZoom(z) { z = Math.max(0.6, Math.min(1.5, Math.round(z * 20) / 20)); try { localStorage.setItem(ZK, String(z)); } catch (e) {} render(); }
+  window.__snSet = { getZoom: getZoom, setZoom: setZoom, isBrowse: isBrowse, layMode: layMode, setLay: setLay };
   function setLang(l) { L = l; try { localStorage.setItem(KEY, l); } catch (e) {} render(); }
   function render() { homeTrainingIcon(); trimHubHead(); trimTrainingHead(); applyView(); var o = panel && panel.classList.contains('open'); applyHub(); drawHeader(); drawActions(); drawPanel(); setOpen(!!o); }
   var st = document.createElement('style');
