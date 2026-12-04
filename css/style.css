@@ -43,7 +43,7 @@ body {
   min-height: 100vh;
 }
 
-#app { padding: 0 0 92px; }
+#app { padding: 0 0 92px; zoom: .8; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 
