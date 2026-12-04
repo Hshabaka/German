@@ -3,7 +3,6 @@
   'use strict';
   try {
     var de = document.documentElement;
-    if (!de.classList.contains('look2') || de.getAttribute('data-pg') !== 'home') return;
     var SRC = (document.currentScript && document.currentScript.src) || '';
     var ROOTP = SRC.replace(/^https?:\/\/[^\/]+/, '').replace(/js\/home2\.js.*$/, '');
     function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -82,6 +81,7 @@
     }
     function tile(href, p, t, s) { var a = link(href, 'hd-tile', ''); a.appendChild(ic(p)); var b = el('span', 'hd-t'); b.appendChild(el('b', '', t)); b.appendChild(el('small', '', s)); a.appendChild(b); return a; }
     function build() {
+      if (!de.classList.contains('look2') || de.getAttribute('data-pg') !== 'home') return;
       var main = document.querySelector('#app main.lx'); if (!main || main.getAttribute('data-hd')) return;
       main.setAttribute('data-hd', '1');
       var w = el('div', 'hd');
@@ -93,7 +93,7 @@
       w.appendChild(tl);
       main.parentNode.insertBefore(w, main);
     }
+    window.__home2 = build;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
-    setTimeout(build, 600); setTimeout(build, 1800);
   } catch (e) {}
 })();
