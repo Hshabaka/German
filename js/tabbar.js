@@ -76,6 +76,9 @@
     + 'body .nt-dk>.nt-lt,body .nt-dk>.nt-dv:nth-child(2){display:none!important}body .nt-dk{grid-template-columns:minmax(280px,1fr) 8px var(--wr,360px)!important}body .nt-dk.two{grid-template-columns:minmax(280px,1fr)!important}'
     + '#app main.lx:has(>a[href="learning/"]):has(>a[href="training/"])>*:not(.gsu-view){display:none!important}}'
     + 'body:has(.nt-gv,.nt-ov) header.hdr{z-index:101!important}body:has(.nt-gv,.nt-ov) .np-pop{z-index:120!important}body:has(.nt-gv,.nt-ov) .nt-gv,body:has(.nt-gv,.nt-ov) .nt-ov{top:48px!important}'
+    + 'html body .nt-top .nt-bar.dk{position:fixed!important;top:auto!important;bottom:14px!important;left:calc(50% + 108px)!important;transform:translateX(-50%)!important;padding:0!important;gap:8px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}'
+    + 'html body .nt-top .nt-bar.dk button{height:32px!important;min-width:32px!important;padding:0 12px!important;gap:6px!important;border-radius:999px!important;background:var(--chipbg)!important;color:var(--chipfg)!important;border:1px solid var(--hairline)!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;font-size:14px!important;font-weight:600!important}'
+    + 'html body .nt-top .nt-bar.dk button svg{width:19px!important;height:19px!important}html body .nt-top .nt-bar.dk button.on{border-color:var(--teal,#0b625b)!important}'
     + '@media (max-width:899px){html body{padding-bottom:calc(54px + env(safe-area-inset-bottom))}}';
     var bar = document.createElement('nav'); bar.id = 'sbar'; bar.setAttribute('aria-label', 'Main');
   var nt = document.createElement('div'); nt.className = 'ntree';
