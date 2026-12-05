@@ -140,10 +140,11 @@
     }).then(function (res) {
       if (!res || my !== R.id) return;
       var fu = res[0], doc = new DOMParser().parseFromString(res[1], 'text/html');
+      var np0 = window.__np;
       var scripts = [].slice.call(doc.querySelectorAll('script'));
       var hasNav = scripts.some(function (s) { return /js\/sitenav\.js/.test(s.getAttribute('src') || ''); });
       if (!hasNav || doc.querySelector('meta[http-equiv="refresh" i]') || !doc.body) throw new Error('unswappable');
-      if (cspNeeds(cspOf(doc))) throw new Error('csp');
+      if (cspNeeds(cspOf(doc)) && !(np0 && np0.st && ((np0.cur && !np0.cur.paused) || (np0.ghost && !np0.ghost.paused)))) throw new Error('csp');
       /* Hub pages get their raw h1 + intro paragraph hidden (sn-gone) by the page script only after it re-runs,
          so on slow devices they paint for a moment during the swap. Mark them in the fetched document instead,
          before anything is inserted. Mirrors trimHubHead() in the page script. */
@@ -477,7 +478,6 @@
     function tbn(name, aria, fn, pressed) { var b = el('button', 'tbn'); b.type = 'button'; b.setAttribute('aria-label', aria); b.title = aria; if (name.length > 1 && I[name]) b.appendChild(icon(name)); if (pressed != null) b.setAttribute('aria-pressed', pressed ? 'true' : 'false'); b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); return b; }
     var zg = el('div', 'tbz'); zg.appendChild(tbn('minus', t.zout, function () { setZoom(getZoom() - 0.1); })); zg.appendChild(el('span', 'tbv', String(Math.round(getZoom() * 100)))); zg.appendChild(tbn('plus', t.zin, function () { setZoom(getZoom() + 0.1); })); bar.appendChild(zg);
     if (document.getElementById('lock-btn')) bar.appendChild(tbn('refresh', t.upd, function () { var o = document.getElementById('upd-btn'); if (o) o.click(); }));
-    if (isBrowse()) { var lm = layMode(), nx = lm === 'list' ? 'cards' : (lm === 'cards' ? 'tiles' : 'list'); bar.appendChild(tbn('lay_' + lm, 'Layout: ' + lm, function () { setLay(nx); })); }
     if (document.getElementById('lock-btn')) bar.appendChild(tbn('lock', t.lock, function () { var o = document.getElementById('lock-btn'); if (o) o.click(); }));
     var gb = tbn('guser', 'User settings', function () { var base = location.href.replace(/(\/Jarvis\/).*$/, '$1'); if (/^https?:\/\/[^/]+\/Jarvis\/(index\.html)?(#.*)?$/.test(location.href)) { location.hash = '#user'; setOpen(false); } else location.href = base + '#user'; }); gb.className += ' gsu-mu'; bar.appendChild(gb);
     var cx = el('button', 'mi mclose'); cx.type = 'button'; cx.setAttribute('aria-label', 'Close'); cx.appendChild(el('span', 'mt', 'Close')); cx.appendChild(el('span', 'mx', '\u2715')); cx.addEventListener('click', function (e) { e.stopPropagation(); setOpen(false); }); panel.appendChild(cx);
@@ -773,7 +773,6 @@
   var LAYK = 'german-site.layout';
   function isBrowse() { return /^(home|learning|deutsch|list)$/.test(PG.kind) || (PG.kind === 'training' && /\/training\/(index\.html)?$/.test(location.pathname)); }
   function layMode() { var v = null; try { v = ppGet().l || localStorage.getItem(LAYK); } catch (e) {} if (v === 'list' || v === 'cards' || v === 'tiles') return v; return PG.kind === 'list' ? 'cards' : 'tiles'; }
-  function setLay(v) { try { localStorage.setItem(LAYK, v); } catch (e) {} ppSet('l', v); render(); }
   var TB = (function () { try { var sc = [].filter.call(document.scripts, function (q) { return /sitenav\.js/.test(q.src); })[0]; return sc ? new URL('../thumbs/', sc.src).href : null; } catch (e) { return null; } })();
   function thumb(a) {
     if (!TB || a.getAttribute('data-th')) return; a.setAttribute('data-th', '1');
@@ -795,7 +794,7 @@
   function markDone() { if (PG.kind !== 'list') return; [].forEach.call(document.querySelectorAll('#app div.lx > a'), function (x) { thumb(x); numTag(x); var l = x.lastElementChild; x.classList.toggle('sn-done', !!l && l.textContent.indexOf('\u2713') !== -1); }); }
   function setTheme(v) { try { localStorage.setItem(TK, v); } catch (e) {} render(); }
   function setZoom(z) { z = Math.max(0.6, Math.min(1.5, Math.round(z * 20) / 20)); try { localStorage.setItem(ZK, String(z)); } catch (e) {} ppSet('z', z); render(); }
-  window.__snSet = { pageLay: function (p) { return ppGet(p).l || null; }, getZoom: getZoom, setZoom: setZoom, isBrowse: isBrowse, layMode: layMode, setLay: setLay };
+  window.__snSet = { pageLay: function (p) { return ppGet(p).l || null; }, getZoom: getZoom, setZoom: setZoom, isBrowse: isBrowse, layMode: layMode };
   function setLang(l) { L = l; try { localStorage.setItem(KEY, l); } catch (e) {} render(); }
   function render() { homeTrainingIcon(); trimHubHead(); trimTrainingHead(); applyView(); var o = panel && panel.classList.contains('open'); applyHub(); drawHeader(); drawActions(); drawPanel(); setOpen(!!o); }
   var st = document.createElement('style');
