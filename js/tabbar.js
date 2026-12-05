@@ -60,7 +60,8 @@
     + '#sbar #sgear{margin-top:4px}#sbar:not(.seton) #sgear{margin-top:auto}'
     + 'html body{padding-bottom:0;padding-left:216px}'
     + 'body .nt-dk>.nt-lt,body .nt-dk>.nt-dv:nth-child(2){display:none!important}body .nt-dk{grid-template-columns:minmax(280px,1fr) 8px var(--wr,360px)!important}body .nt-dk.two{grid-template-columns:minmax(280px,1fr)!important}'
-    + '#app main.lx:has(>a[href="learning/"]):has(>a[href="training/"])>*{display:none!important}}'
+    + '#app main.lx:has(>a[href="learning/"]):has(>a[href="training/"])>*:not(.gsu-view){display:none!important}}'
+    + 'body:has(.nt-gv,.nt-ov) header.hdr{z-index:101!important}body:has(.nt-gv,.nt-ov) .np-pop{z-index:120!important}body:has(.nt-gv,.nt-ov) .nt-gv,body:has(.nt-gv,.nt-ov) .nt-ov{top:48px!important}'
     + '@media (max-width:899px){html body{padding-bottom:calc(54px + env(safe-area-inset-bottom))}}';
     var bar = document.createElement('nav'); bar.id = 'sbar'; bar.setAttribute('aria-label', 'Main');
   var nt = document.createElement('div'); nt.className = 'ntree';
