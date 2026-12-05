@@ -772,6 +772,7 @@
   function applyView() { document.documentElement.classList.toggle('sn-dark', getTheme() === 'dark'); ['list', 'cards', 'tiles'].forEach(function (m) { document.documentElement.classList.toggle('sn-lay-' + m, layMode() === m); }); var tcm = document.querySelector('meta[name=theme-color]'); if (!tcm) { tcm = document.createElement('meta'); tcm.name = 'theme-color'; document.head.appendChild(tcm); } tcm.content = getTheme() === 'dark' ? '#2a2b2e' : '#f3f3f1'; var cm = document.querySelector('meta[name=color-scheme]'); if (cm) cm.content = getTheme() === 'dark' ? 'dark' : 'light dark'; var app = document.getElementById('app'); if (app) app.style.zoom = String(getZoom()); }
   var LAYK = 'german-site.layout';
   function isBrowse() { return /^(home|learning|deutsch|list)$/.test(PG.kind) || (PG.kind === 'training' && /\/training\/(index\.html)?$/.test(location.pathname)); }
+  function setLay(v) { try { localStorage.setItem(LAYK, v); } catch (e) {} ppSet('l', v); render(); }
   function layMode() { var v = null; try { v = ppGet().l || localStorage.getItem(LAYK); } catch (e) {} if (v === 'list' || v === 'cards' || v === 'tiles') return v; return PG.kind === 'list' ? 'cards' : 'tiles'; }
   var TB = (function () { try { var sc = [].filter.call(document.scripts, function (q) { return /sitenav\.js/.test(q.src); })[0]; return sc ? new URL('../thumbs/', sc.src).href : null; } catch (e) { return null; } })();
   function thumb(a) {
@@ -794,7 +795,7 @@
   function markDone() { if (PG.kind !== 'list') return; [].forEach.call(document.querySelectorAll('#app div.lx > a'), function (x) { thumb(x); numTag(x); var l = x.lastElementChild; x.classList.toggle('sn-done', !!l && l.textContent.indexOf('\u2713') !== -1); }); }
   function setTheme(v) { try { localStorage.setItem(TK, v); } catch (e) {} render(); }
   function setZoom(z) { z = Math.max(0.6, Math.min(1.5, Math.round(z * 20) / 20)); try { localStorage.setItem(ZK, String(z)); } catch (e) {} ppSet('z', z); render(); }
-  window.__snSet = { pageLay: function (p) { return ppGet(p).l || null; }, getZoom: getZoom, setZoom: setZoom, isBrowse: isBrowse, layMode: layMode };
+  window.__snSet = { pageLay: function (p) { return ppGet(p).l || null; }, getZoom: getZoom, setZoom: setZoom, isBrowse: isBrowse, layMode: layMode, setLay: setLay };
   function setLang(l) { L = l; try { localStorage.setItem(KEY, l); } catch (e) {} render(); }
   function render() { homeTrainingIcon(); trimHubHead(); trimTrainingHead(); applyView(); var o = panel && panel.classList.contains('open'); applyHub(); drawHeader(); drawActions(); drawPanel(); setOpen(!!o); }
   var st = document.createElement('style');
