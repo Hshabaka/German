@@ -29,7 +29,7 @@
   function renSheet() {
     var old = document.getElementById('sren-sheet'); if (old) { old.remove(); return; }
     var sh = document.createElement('div'); sh.id = 'sren-sheet';
-    sh.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(54px + env(safe-area-inset-bottom));max-height:60vh;overflow:auto;z-index:80;padding:10px;border-radius:14px;background:var(--paper,#fff);border:1px solid var(--hairline,#d3d3d0);box-shadow:0 6px 24px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:6px';
+    sh.style.cssText = 'position:fixed;left:8px;right:8px;bottom:var(--sbh);max-height:60vh;overflow:auto;z-index:80;padding:10px;border-radius:14px;background:var(--paper,#fff);border:1px solid var(--hairline,#d3d3d0);box-shadow:0 6px 24px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:6px';
     [].forEach.call(bar.querySelectorAll('.sl[data-k]'), function (sp) {
       var key = sp.getAttribute('data-k'), def = sp.getAttribute('data-d'), i = document.createElement('input');
       i.value = sp.textContent; i.maxLength = 40; i.setAttribute('aria-label', 'Rename ' + def); i.style.cssText = 'height:38px;box-sizing:border-box;padding:0 10px;border:1px solid var(--hairline,#d3d3d0);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:15px';
@@ -41,7 +41,7 @@
   }
   var SET_ON = false;
   var st = document.createElement('style'); st.id = 'sbar-css';
-  st.textContent = '#sbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;height:calc(46px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--paper,#e9e9e6);border-top:1px solid var(--hairline,#d3d3d0)}'
+  st.textContent = ':root{--sbh:calc(60px + env(safe-area-inset-bottom))}#sbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;height:var(--sbh);padding-bottom:env(safe-area-inset-bottom);background:var(--paper,#e9e9e6);border-top:1px solid var(--hairline,#d3d3d0)}'
     + '#sbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;font:600 11px/1.1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink-3,#5a5d62);text-decoration:none;-webkit-tap-highlight-color:transparent}'
     + '#sbar a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
     + '#sbar a[aria-current]{color:var(--teal,#0b625b)}html.locked #sbar{display:none}'
@@ -77,9 +77,9 @@
     + '#app main.lx:has(>a[href="learning/"]):has(>a[href="training/"])>*:not(.gsu-view){display:none!important}}'
     + 'body:has(.nt-gv,.nt-ov) header.hdr{z-index:101!important}body:has(.nt-gv,.nt-ov) .np-pop{z-index:120!important}body:has(.nt-gv,.nt-ov) .nt-gv,body:has(.nt-gv,.nt-ov) .nt-ov{top:48px!important}'
     + 'html body .nt-top .nt-bar.dk{position:fixed!important;top:auto!important;bottom:14px!important;left:calc(50% - 56px)!important;transform:translateX(-50%)!important;padding:0!important;gap:8px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}'
-    + 'html body .nt-top .nt-bar.dk button{height:32px!important;min-width:32px!important;padding:0 12px!important;gap:6px!important;border-radius:999px!important;background:var(--chipbg)!important;color:var(--chipfg)!important;border:1px solid var(--hairline)!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;font-size:14px!important;font-weight:600!important}'
+    + 'html body .nt-top .nt-bar.dk button{width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:50%!important;background:var(--chipbg)!important;color:var(--chipfg)!important;border:1px solid var(--hairline)!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;font-size:14px!important;font-weight:600!important}'
     + 'html body .nt-top .nt-bar.dk button svg{width:19px!important;height:19px!important}html body .nt-top .nt-bar.dk button.on{border-color:var(--teal,#0b625b)!important}'
-    + '@media (max-width:899px){html body{padding-bottom:calc(54px + env(safe-area-inset-bottom))}}';
+    + '@media (max-width:899px){html body{padding-bottom:var(--sbh)}#sbar{border-top:0}#sbar a,#sbar .sg{gap:3px;min-height:52px}#sbar a .sl{flex:none}#sbar .sg{font-size:12px}#sbar a svg,#sbar .sg svg{box-sizing:content-box;width:24px;height:24px;padding:7px;border-radius:50%;background:var(--chipbg,#e4e4e1);color:var(--chipfg,#1b1c1e);border:1px solid var(--hairline,#d3d3d0);box-shadow:0 1px 4px rgba(0,0,0,.12)}#sbar a[aria-current] svg,#sbar.seton #sgear svg{border-color:var(--teal,#0b625b);color:var(--teal,#0b625b)}}';
     var bar = document.createElement('nav'); bar.id = 'sbar'; bar.setAttribute('aria-label', 'Main');
   var nt = document.createElement('div'); nt.className = 'ntree';
   TABS.forEach(function (t) {
