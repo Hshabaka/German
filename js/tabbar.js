@@ -143,6 +143,37 @@
   function setPaint() { zv.textContent = zv2.textContent = String(zoomNow()); var s1 = S(); if (s1) { var lm2 = s1.layMode(); pLay.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC['lay_' + lm2] + '</svg>'; pLay.title = 'Layout: ' + lm2; pLay.setAttribute('aria-label', 'Layout: ' + lm2); } pr2.style.display = pr1.style.display = document.getElementById('lock-btn') ? '' : 'none'; bRef.style.display = bLock.style.display = document.getElementById('lock-btn') ? '' : 'none'; var s = S(); bLay.style.display = ''; if (s) bLay.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC['lay_' + s.layMode()] + '</svg>'; }
   gear.addEventListener('click', function () { var rs = document.getElementById('sren-sheet'); if (rs) rs.remove(); SET_ON = !SET_ON; bar.classList.toggle('seton', SET_ON); gear.setAttribute('aria-pressed', SET_ON ? 'true' : 'false'); setPaint(); });
   setInterval(function () { if (SET_ON) setPaint(); }, 700);
+  /* Notes (desktop): divider reaches the page bottom, + sits at the top of the list, tab row centred between sidebar edge and divider */
+  function notesLay() {
+    try {
+      var dk = document.querySelector('.nt-dk'), fab = document.querySelector('.nt-fab'), bar2 = document.querySelector('.nt-top .nt-bar.dk'), app = document.getElementById('app');
+      if (!dk || !app || window.innerWidth < 900) { if (fab) { fab.style.removeProperty('left'); fab.style.removeProperty('top'); } return; }
+      var z = parseFloat(getComputedStyle(app).zoom) || 1, dvs = dk.querySelectorAll(':scope>.nt-dv'), dv = dvs[dvs.length - 1], mp = dk.querySelector(':scope>.nt-mp');
+      var dr = dv ? dv.getBoundingClientRect() : null, mr = mp ? mp.getBoundingClientRect() : null, side = 216;
+      var bottomV = window.innerHeight;
+      var hh = Math.max(200, (bottomV - (dr ? dr.top : 56)) / z);
+      dk.style.minHeight = hh + 'px';
+      var rightEdge = dr && dr.width > 0 ? dr.left : window.innerWidth;
+      if (bar2) { bar2.style.setProperty('left', ((side + rightEdge) / 2 / z) + 'px', 'important'); }
+      if (fab && mr && dr) {
+        var hb = document.querySelector('.hb:not(.hb-th)'), bc = dk.querySelector('.nt-mp .nt-bc'), bcr = bc ? bc.getBoundingClientRect() : mr, fs = 36 / z;
+        var P = function (k, v) { fab.style.setProperty(k, v, 'important'); };
+        if (hb) { var c = getComputedStyle(hb); P('background', c.backgroundColor); P('border', c.border); P('box-shadow', c.boxShadow); P('color', c.color); }
+        P('width', fs + 'px'); P('height', fs + 'px'); P('font-size', (22 / z) + 'px'); P('padding', '0'); P('line-height', '1'); P('display', 'flex'); P('align-items', 'center'); P('justify-content', 'center');
+        P('right', 'auto'); P('bottom', 'auto');
+        P('left', ((dr.left - 36 - 12) / z) + 'px'); P('top', ((bcr.top + 3) / z) + 'px');
+      }
+    } catch (e) {}
+  }
+  setInterval(notesLay, 250);
+  (function () {
+    var st = document.createElement('style'); st.id = 'nt-cal-css';
+    st.textContent = '@media(min-width:900px){html body .nt-mp .nt-bc{min-height:56px;box-sizing:border-box;align-items:flex-start}}html body input[type=datetime-local]::-webkit-calendar-picker-indicator{opacity:.75;cursor:pointer;filter:none}html[data-ntdark] body input[type=datetime-local]::-webkit-calendar-picker-indicator{filter:none;opacity:1}html[data-ntdark] body input[type=datetime-local]{color-scheme:dark}';
+    (document.head || document.documentElement).appendChild(st);
+    function th() { try { var m = (getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [255, 255, 255]).map(Number); var dk = (m[0] * 299 + m[1] * 587 + m[2] * 114) / 1000 < 128; if (dk) document.documentElement.setAttribute('data-ntdark', ''); else document.documentElement.removeAttribute('data-ntdark'); } catch (e) {} }
+    th(); setInterval(th, 500);
+  })();
+
   var pnl = document.createElement('div'); pnl.id = 'spanel';
   function pb(txt, ic, fn) { var b = document.createElement('button'); b.type = 'button'; if (ic) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[ic] + '</svg>'; if (txt) b.appendChild(document.createTextNode(txt)); b.addEventListener('click', fn); return b; }
   var pz = document.createElement('div'); pz.className = 'pr'; var pzl = document.createElement('span'); pzl.className = 'pzi'; pzl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC.zoom + '</svg>'; pzl.title = 'Zoom'; var pzg = document.createElement('div'); pzg.className = 'pg'; var zv2 = document.createElement('span'); zv2.className = 'zv'; zv2.style.alignSelf = 'center';
