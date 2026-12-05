@@ -2,7 +2,7 @@
 (function () {
   if (window.__sbar) return; window.__sbar = 1;
   var ROOT = new URL('./', document.baseURI).pathname;
-  var IC = { home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', learning: '<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/>', health: '<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>', notes: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', minus: '<path d="M5 12h14"/>', plus: '<path d="M12 5v14M5 12h14"/>', refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', download: '<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>', layout: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>' };
+  var IC = { lay_list: '<path d="M4 6h16M4 12h16M4 18h16"/>', lay_cards: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/>', lay_tiles: '<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>', zoom: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/>', home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', learning: '<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/>', health: '<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>', notes: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', minus: '<path d="M5 12h14"/>', plus: '<path d="M12 5v14M5 12h14"/>', refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', download: '<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>', layout: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>' };
   var TABS = [['home', 'Home', './'], ['learning', 'Learning', 'learning/'], ['health', 'Health', 'training/'], ['notes', 'Notes', 'notes/']];
   var SUBS = { learning: [['Deutsch', 'learning/deutsch/', [['A1', 'learning/deutsch/a1/'], ['A2', 'learning/deutsch/a2/'], ['B1', 'learning/deutsch/b1/'], ['Training & Exam', 'learning/deutsch/exam/']]]], health: [['Exercise Library', 'training/'], ['Workout plan', 'training/program/']] };
   var DESK = window.matchMedia ? window.matchMedia('(min-width:900px)') : { matches: false };
@@ -11,6 +11,7 @@
   function setOpen(k, v) { OPEN[k] = v ? 1 : 0; try { localStorage.setItem('german-site.sbopen', JSON.stringify(OPEN)); } catch (e) {} }
   function saveLB() { try { if (Object.keys(LB).length) localStorage.setItem('german-site.sblabels', JSON.stringify(LB)); else localStorage.removeItem('german-site.sblabels'); } catch (e) {} }
   var ICN = { chev: '<path d="M9 6l6 6-6 6"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>' };
+  IC.pen = ICN.pen;
   function mkSl(key, def) { var sp = document.createElement('span'); sp.className = 'sl'; sp.setAttribute('data-k', key); sp.setAttribute('data-d', def); sp.textContent = LB[key] || def; return sp; }
   function mkBtn(cls, label, ic, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.title = label; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICN[ic] + '</svg>'; b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); fn(b); }); return b; }
   function edit(row) {
@@ -25,6 +26,19 @@
   function mkRow(a, grp, tg) { var r = document.createElement('div'); r.className = 'srow'; r.appendChild(a); r.appendChild(mkBtn('sed', 'Rename', 'pen', function () { edit(r); })); if (tg) r.appendChild(tg); a.addEventListener('dblclick', function (e) { e.preventDefault(); edit(r); }); return r; }
   function mkTg(key, grp) { function pa() { var o = isOpen(key); b.setAttribute('aria-expanded', o ? 'true' : 'false'); grp.classList.toggle('shut', !o); } var b = mkBtn('stg', 'Show or hide', 'chev', function () { setOpen(key, !isOpen(key)); pa(); }); pa(); return b; }
   function mkSub(u, key) { var a = document.createElement('a'); a.href = u[1]; a.setAttribute('data-p', u[1]); a.appendChild(mkSl(key || 'p:' + u[1], u[0])); return a; }
+  function renSheet() {
+    var old = document.getElementById('sren-sheet'); if (old) { old.remove(); return; }
+    var sh = document.createElement('div'); sh.id = 'sren-sheet';
+    sh.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(54px + env(safe-area-inset-bottom));max-height:60vh;overflow:auto;z-index:80;padding:10px;border-radius:14px;background:var(--paper,#fff);border:1px solid var(--hairline,#d3d3d0);box-shadow:0 6px 24px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:6px';
+    [].forEach.call(bar.querySelectorAll('.sl[data-k]'), function (sp) {
+      var key = sp.getAttribute('data-k'), def = sp.getAttribute('data-d'), i = document.createElement('input');
+      i.value = sp.textContent; i.maxLength = 40; i.setAttribute('aria-label', 'Rename ' + def); i.style.cssText = 'height:38px;box-sizing:border-box;padding:0 10px;border:1px solid var(--hairline,#d3d3d0);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:15px';
+      function save() { var v = i.value.trim(); if (!v || v === def) delete LB[key]; else LB[key] = v; saveLB(); sp.textContent = LB[key] || def; nSig = ''; nDirty = true; }
+      i.addEventListener('change', save); i.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); save(); i.blur(); } }); i.addEventListener('keyup', function (e) { e.stopPropagation(); });
+      sh.appendChild(i);
+    });
+    document.body.appendChild(sh);
+  }
   var SET_ON = false;
   var st = document.createElement('style'); st.id = 'sbar-css';
   st.textContent = '#sbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;height:calc(46px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--paper,#e9e9e6);border-top:1px solid var(--hairline,#d3d3d0)}'
@@ -33,7 +47,7 @@
     + '#sbar a[aria-current]{color:var(--teal,#0b625b)}html.locked #sbar{display:none}'
     + '#sbar a,#sbar .sg{flex:1}#sbar .sg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;background:none;border:0;padding:0;font:600 11px/1.1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink-3,#5a5d62);-webkit-tap-highlight-color:transparent;cursor:pointer}'
     + '#sbar .sg svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
-    + '#sbar #sset{display:none;flex:4;align-items:center;justify-content:space-around}#sbar #sset .sg{flex:0 0 auto;width:44px}#sbar #sset a.sg{text-decoration:none}#sbar #sset .zv{min-width:30px;text-align:center;font:700 14px system-ui,sans-serif;color:var(--ink,#222)}'
+    + '#sbar #sset{display:none;flex:4;align-items:center;justify-content:space-around}#sbar #sset .sg{flex:0 0 auto;width:38px}#sbar #sset a.sg{text-decoration:none}#sbar #sset .zv{min-width:30px;text-align:center;font:700 14px system-ui,sans-serif;color:var(--ink,#222)}'
     + '#sbar.seton a[data-t]{display:none}#sbar.seton #sset{display:flex}#sbar.seton #sgear{color:var(--teal,#0b625b)}#sbar.seton #sgear span{display:none}'
     + '@media (min-width:700px){#sbar{left:50%;right:auto;width:440px;transform:translateX(-50%);border:1px solid var(--hairline,#d3d3d0);border-bottom:0;border-radius:14px 14px 0 0}}'
     + '#sbar .ssub,#sbar .stg,#sbar .sed,#sbar #spanel{display:none}#sbar .sgrp,#sbar .srow{display:contents}'
@@ -119,19 +133,23 @@
   sset.appendChild(sb('szm', 'minus', 'Smaller', function () { zoomTo(Math.max(60, zoomNow() - 5)); }));
   sset.appendChild(zv);
   sset.appendChild(sb('szp', 'plus', 'Bigger', function () { zoomTo(Math.min(150, zoomNow() + 5)); }));
+  var bLay = sb('slay', 'layout', 'Layout', function () { var s = S(); if (!s) return; var o = ['list', 'cards', 'tiles'], m = s.layMode(); s.setLay(o[(o.indexOf(m) + 1) % 3]); });
+  var bRen = sb('sren', 'pen', 'Rename', function () { renSheet(); });
   var bDl = document.createElement('a'); bDl.className = 'sg'; bDl.id = 'sdl'; bDl.href = 'downloads/'; bDl.setAttribute('aria-label', 'Download Manager'); bDl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC.download + '</svg>';
-  sset.appendChild(bRef); sset.appendChild(bLock); sset.appendChild(bDl);
-  function setPaint() { zv.textContent = zv2.textContent = String(zoomNow()); var s1 = S(); pr2.style.display = pr1.style.display = document.getElementById('lock-btn') ? '' : 'none'; bRef.style.display = bLock.style.display = document.getElementById('lock-btn') ? '' : 'none'; var s = S(); bLay.style.display = s && s.isBrowse() ? '' : 'none'; }
-  gear.addEventListener('click', function () { SET_ON = !SET_ON; bar.classList.toggle('seton', SET_ON); gear.setAttribute('aria-pressed', SET_ON ? 'true' : 'false'); setPaint(); });
+  sset.appendChild(bRef); sset.appendChild(bLock); sset.appendChild(bDl); sset.appendChild(bLay); sset.appendChild(bRen);
+  function setPaint() { zv.textContent = zv2.textContent = String(zoomNow()); var s1 = S(); if (s1) { var lm2 = s1.layMode(); pLay.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC['lay_' + lm2] + '</svg>'; pLay.title = 'Layout: ' + lm2; pLay.setAttribute('aria-label', 'Layout: ' + lm2); } pr2.style.display = pr1.style.display = document.getElementById('lock-btn') ? '' : 'none'; bRef.style.display = bLock.style.display = document.getElementById('lock-btn') ? '' : 'none'; var s = S(); bLay.style.display = ''; if (s) bLay.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC['lay_' + s.layMode()] + '</svg>'; }
+  gear.addEventListener('click', function () { var rs = document.getElementById('sren-sheet'); if (rs) rs.remove(); SET_ON = !SET_ON; bar.classList.toggle('seton', SET_ON); gear.setAttribute('aria-pressed', SET_ON ? 'true' : 'false'); setPaint(); });
   setInterval(function () { if (SET_ON) setPaint(); }, 700);
   var pnl = document.createElement('div'); pnl.id = 'spanel';
   function pb(txt, ic, fn) { var b = document.createElement('button'); b.type = 'button'; if (ic) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[ic] + '</svg>'; if (txt) b.appendChild(document.createTextNode(txt)); b.addEventListener('click', fn); return b; }
-  var pz = document.createElement('div'); pz.className = 'pr'; var pzl = document.createElement('span'); pzl.textContent = 'Zoom'; var pzg = document.createElement('div'); pzg.className = 'pg'; var zv2 = document.createElement('span'); zv2.className = 'zv'; zv2.style.alignSelf = 'center';
-  var zmb = pb('', 'minus', function () { zoomTo(Math.max(60, zoomNow() - 5)); zv2.textContent = String(zoomNow()); }); zmb.setAttribute('aria-label', 'Smaller'); var zpb = pb('', 'plus', function () { zoomTo(Math.min(150, zoomNow() + 5)); zv2.textContent = String(zoomNow()); }); zpb.setAttribute('aria-label', 'Bigger');
+  var pz = document.createElement('div'); pz.className = 'pr'; var pzl = document.createElement('span'); pzl.className = 'pzi'; pzl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC.zoom + '</svg>'; pzl.title = 'Zoom'; var pzg = document.createElement('div'); pzg.className = 'pg'; var zv2 = document.createElement('span'); zv2.className = 'zv'; zv2.style.alignSelf = 'center';
+  var zmb = pb('', 'minus', function () { zoomTo(Math.max(60, zoomNow() - 5)); zv2.textContent = String(zoomNow()); }); zmb.setAttribute('aria-label', 'Smaller'); zmb.title = 'Smaller'; var zpb = pb('', 'plus', function () { zoomTo(Math.min(150, zoomNow() + 5)); zv2.textContent = String(zoomNow()); }); zpb.setAttribute('aria-label', 'Bigger'); zpb.title = 'Bigger';
   pzg.appendChild(zmb); pzg.appendChild(zv2); pzg.appendChild(zpb); pz.appendChild(pzl); pz.appendChild(pzg); pnl.appendChild(pz);
-  var pr1 = pb('Refresh', 'refresh', function () { clickId('upd-btn'); }), pr2 = pb('Lock', 'lock', function () { clickId('lock-btn'); });
-  var pdl = document.createElement('a'); pdl.className = 'pb'; pdl.href = 'downloads/'; pdl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC.download + '</svg>Downloads';
-  var prw = document.createElement('div'); prw.className = 'pg'; prw.appendChild(pr1); prw.appendChild(pr2); pnl.appendChild(prw); pnl.appendChild(pdl);
+  function ib(ic, label, fn) { var b = pb('', ic, fn); b.setAttribute('aria-label', label); b.title = label; b.style.flex = '1'; return b; }
+  var pLay = ib('lay_tiles', 'Layout', function () { var s0 = S(); if (!s0) return; var o = ['list', 'cards', 'tiles']; s0.setLay(o[(o.indexOf(s0.layMode()) + 1) % 3]); setPaint(); });
+  var pr1 = ib('refresh', 'Refresh', function () { clickId('upd-btn'); }), pr2 = ib('lock', 'Lock', function () { clickId('lock-btn'); });
+  var pdl = document.createElement('a'); pdl.className = 'pb'; pdl.href = 'downloads/'; pdl.setAttribute('aria-label', 'Downloads'); pdl.title = 'Downloads'; pdl.style.flex = '1'; pdl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC.download + '</svg>';
+  var prw = document.createElement('div'); prw.className = 'pg'; prw.appendChild(pLay); prw.appendChild(pr1); prw.appendChild(pr2); prw.appendChild(pdl); pnl.appendChild(prw);
   bar.appendChild(sset); bar.appendChild(pnl); bar.appendChild(gear);
   bar.appendChild(st);
   document.body.appendChild(bar);
