@@ -171,7 +171,8 @@
         }
       } catch (e) {}
       /* Apply the user's zoom to the fetched page BEFORE it is inserted, so it never paints at 100% first. */
-      try { var zS = window.__snSet && window.__snSet.getZoom && window.__snSet.getZoom(), zA = doc.getElementById('app'); if (zA && zS) zA.style.zoom = String(zS); } catch (e) {}
+      try { var zS = window.__snSet && window.__snSet.getZoom && window.__snSet.getZoom(fu.pathname), zA = doc.getElementById('app'); if (zA && zS) zA.style.zoom = String(zS); } catch (e) {}
+      try { var lS = window.__snSet && window.__snSet.pageLay && window.__snSet.pageLay(fu.pathname); if (lS) ['list', 'cards', 'tiles'].forEach(function (m) { document.documentElement.classList.toggle('sn-lay-' + m, m === lS); }); } catch (e) {}
       var key = fu.pathname, st = R.stash[key], np = window.__np;
       var useStash = !!(st && np && np.cur && st.els.some(function (e) { return e.el === np.cur; }) && scripts.some(function (s) { return /js\/playlist\.js/.test(s.getAttribute('src') || ''); }));
       return swapHead(doc, fu).then(function () {
@@ -187,7 +188,7 @@
         var hPh = null; try { var oH = document.querySelector('header.hdr'); if (oH) { hPh = oH.cloneNode(true); hPh.setAttribute('data-sn-ph', '1'); hPh.setAttribute('aria-hidden', 'true'); hPh.style.pointerEvents = 'none'; [].forEach.call(hPh.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); }); } } catch (e) {}
         var persist = [document.getElementById('np-hold'), np && np.pop, document.getElementById('sbar')];
         [].slice.call(b.childNodes).forEach(function (n) { if (persist.indexOf(n) < 0) b.removeChild(n); });
-        copyAttrs(doc.documentElement, document.documentElement, /^(sn-|np-)/);
+        copyAttrs(doc.documentElement, document.documentElement, /^(sn-|np-)/); try { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; } catch (e) {}
         copyAttrs(nb, b, /^(has-sn)$/);
         scripts.forEach(function (s) { s.parentNode && s.parentNode.removeChild(s); });
         [].slice.call(nb.childNodes).forEach(function (n) { b.appendChild(document.importNode(n, true)); });
@@ -761,12 +762,18 @@
   }
   var TK = 'german-site.theme', ZK = 'german-site.zoom';
   function getTheme() { try { if (localStorage.getItem(TK + '.v') !== '2') { localStorage.removeItem(TK); localStorage.setItem(TK + '.v', '2'); } return localStorage.getItem(TK) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
-  function getZoom() { try { if (localStorage.getItem(ZK + '.v') !== '2') { localStorage.removeItem(ZK); localStorage.setItem(ZK + '.v', '2'); } var z = parseFloat(localStorage.getItem(ZK)); return z >= 0.6 ? Math.min(z, 1.5) : 0.8; } catch (e) { return 0.8; } }
+  /* layout and zoom are remembered per page (this device), with the last-used value as the fallback for pages not set yet */
+  var PPK = 'german-site.pp';
+  function ppKey(p) { return String(p || location.pathname).replace(/index\.html$/, ''); }
+  function ppGet(p) { try { var o = JSON.parse(localStorage.getItem(PPK) || '{}'); return (o && o[ppKey(p)]) || {}; } catch (e) { return {}; } }
+  function ppSet(k, v, p) { try { var o = JSON.parse(localStorage.getItem(PPK) || '{}'); if (!o || typeof o !== 'object') o = {}; var kk = ppKey(p); o[kk] = o[kk] || {}; o[kk][k] = v; localStorage.setItem(PPK, JSON.stringify(o)); } catch (e) {} }
+  function getZoom(p) { try { var pz = ppGet(p).z; if (pz >= 0.6) return Math.min(pz, 1.5); } catch (e) {} return getZoomG(); }
+  function getZoomG() { try { if (localStorage.getItem(ZK + '.v') !== '2') { localStorage.removeItem(ZK); localStorage.setItem(ZK + '.v', '2'); } var z = parseFloat(localStorage.getItem(ZK)); return z >= 0.6 ? Math.min(z, 1.5) : 0.8; } catch (e) { return 0.8; } }
   function applyView() { document.documentElement.classList.toggle('sn-dark', getTheme() === 'dark'); ['list', 'cards', 'tiles'].forEach(function (m) { document.documentElement.classList.toggle('sn-lay-' + m, layMode() === m); }); var tcm = document.querySelector('meta[name=theme-color]'); if (!tcm) { tcm = document.createElement('meta'); tcm.name = 'theme-color'; document.head.appendChild(tcm); } tcm.content = getTheme() === 'dark' ? '#2a2b2e' : '#f3f3f1'; var cm = document.querySelector('meta[name=color-scheme]'); if (cm) cm.content = getTheme() === 'dark' ? 'dark' : 'light dark'; var app = document.getElementById('app'); if (app) app.style.zoom = String(getZoom()); }
   var LAYK = 'german-site.layout';
   function isBrowse() { return /^(home|learning|deutsch|list)$/.test(PG.kind) || (PG.kind === 'training' && /\/training\/(index\.html)?$/.test(location.pathname)); }
-  function layMode() { var v = null; try { v = localStorage.getItem(LAYK); } catch (e) {} if (v === 'list' || v === 'cards' || v === 'tiles') return v; return PG.kind === 'list' ? 'cards' : 'tiles'; }
-  function setLay(v) { try { localStorage.setItem(LAYK, v); } catch (e) {} render(); }
+  function layMode() { var v = null; try { v = ppGet().l || localStorage.getItem(LAYK); } catch (e) {} if (v === 'list' || v === 'cards' || v === 'tiles') return v; return PG.kind === 'list' ? 'cards' : 'tiles'; }
+  function setLay(v) { try { localStorage.setItem(LAYK, v); } catch (e) {} ppSet('l', v); render(); }
   var TB = (function () { try { var sc = [].filter.call(document.scripts, function (q) { return /sitenav\.js/.test(q.src); })[0]; return sc ? new URL('../thumbs/', sc.src).href : null; } catch (e) { return null; } })();
   function thumb(a) {
     if (!TB || a.getAttribute('data-th')) return; a.setAttribute('data-th', '1');
@@ -787,8 +794,8 @@
   }
   function markDone() { if (PG.kind !== 'list') return; [].forEach.call(document.querySelectorAll('#app div.lx > a'), function (x) { thumb(x); numTag(x); var l = x.lastElementChild; x.classList.toggle('sn-done', !!l && l.textContent.indexOf('\u2713') !== -1); }); }
   function setTheme(v) { try { localStorage.setItem(TK, v); } catch (e) {} render(); }
-  function setZoom(z) { z = Math.max(0.6, Math.min(1.5, Math.round(z * 20) / 20)); try { localStorage.setItem(ZK, String(z)); } catch (e) {} render(); }
-  window.__snSet = { getZoom: getZoom, setZoom: setZoom, isBrowse: isBrowse, layMode: layMode, setLay: setLay };
+  function setZoom(z) { z = Math.max(0.6, Math.min(1.5, Math.round(z * 20) / 20)); try { localStorage.setItem(ZK, String(z)); } catch (e) {} ppSet('z', z); render(); }
+  window.__snSet = { pageLay: function (p) { return ppGet(p).l || null; }, getZoom: getZoom, setZoom: setZoom, isBrowse: isBrowse, layMode: layMode, setLay: setLay };
   function setLang(l) { L = l; try { localStorage.setItem(KEY, l); } catch (e) {} render(); }
   function render() { homeTrainingIcon(); trimHubHead(); trimTrainingHead(); applyView(); var o = panel && panel.classList.contains('open'); applyHub(); drawHeader(); drawActions(); drawPanel(); setOpen(!!o); }
   var st = document.createElement('style');
