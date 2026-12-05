@@ -68,7 +68,7 @@
     var grp = document.createElement('div'); grp.className = 'sgrp'; grp.setAttribute('data-g', t[0]);
     var a = document.createElement('a'); a.href = t[2]; a.setAttribute('data-t', t[0]); a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[t[0]] + '</svg>'; a.appendChild(mkSl('t:' + t[0], t[1]));
     if (t[0] === 'health') { var hf = function () { a.setAttribute('href', DESK.matches ? 'health/' : 'training/'); }; hf(); try { DESK.addEventListener('change', hf); } catch (e) { try { DESK.addListener(hf); } catch (e2) {} } }
-    var has = !!(SUBS[t[0]] || t[0] === 'notes');
+    var has = !!(SUBS[t[0]] || t[0] === 'notes'); if (t[0] === 'notes') { a.setAttribute('href', 'notes/#home'); a.setAttribute('data-drop', ''); }
     grp.appendChild(mkRow(a, grp, has ? mkTg('t:' + t[0], grp) : null));
     if (has) {
       var sd = document.createElement('div'); sd.className = 'ssub';
@@ -97,7 +97,7 @@
       if (kids.length) { var sd = document.createElement('div'); sd.className = 'ssub'; kids.forEach(function (f) { node(f.id, tt(f), sd, kidsOf(f.id)); }); g.appendChild(sd); }
       host.appendChild(g);
     }
-    node('', 'Root', nt, kidsOf(''));
+    kidsOf('').forEach(function (f) { node(f.id, tt(f), nt, kidsOf(f.id)); });
     paintN();
   }
   function paintN() { var c = cur() === 'notes' ? nId() : null; [].forEach.call(nt.querySelectorAll('a.nf'), function (a) { if (c !== null && a.getAttribute('data-nid') === c) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
